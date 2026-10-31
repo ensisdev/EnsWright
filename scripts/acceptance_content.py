@@ -50,7 +50,7 @@ ROWS = [
     ("paper", "1.20.4", [("chunky", "paper")], [], True, True, {}),
     ("purpur", "1.21.4", [("chunky", "paper")], [], True, False, {}),
     ("pufferfish", "1.20.4", [("chunky", "paper")], [], False, False, {}),
-    ("folia", "1.21.4", [], [], True, False, {}),
+    ("folia", "1.21.4", [], [], True, False, {"allow_experimental": True}),
     ("paper", "26.3", [], [], True, True, {}),
     ("vanilla", "26.3", [], [], True, False, {}),
     ("vanilla", "1.13.2", [], [], True, False, {}),

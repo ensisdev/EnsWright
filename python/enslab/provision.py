@@ -14,7 +14,7 @@ import time
 import uuid
 from .errors import LabError
 
-USER_AGENT = "EnsLab/0.9.0 (local Minecraft development laboratory)"
+USER_AGENT = "EnsLab/0.11.0 (local Minecraft development laboratory)"
 
 
 def fetch(url, path, digest=None, algorithm="sha256"):

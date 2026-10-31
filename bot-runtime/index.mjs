@@ -2,6 +2,20 @@ import {clickWithConfirmation} from './click.mjs';
 import {componentText as text} from './components.mjs';
 import {simplifyNbt, signLines, positionKey} from './sign.mjs';
 import {registerChannelName} from './protocol.mjs';
+import vec3 from 'vec3';
+
+const FACES = {up: [0, 1, 0], down: [0, -1, 0], north: [0, 0, -1], south: [0, 0, 1], east: [1, 0, 0], west: [-1, 0, 0]};
+function position(p) {
+  for (const axis of ['x', 'y', 'z']) if (!Number.isInteger(p[axis]) || Math.abs(p[axis]) > 30000000) throw new Error('x, y and z must be block integers');
+  return vec3(p.x, p.y, p.z);
+}
+function describeBlock(block) {
+  return block ? {name: block.name, position: block.position, properties: block.getProperties ? block.getProperties() : null} : null;
+}
+function describeEntity(bot, entity) {
+  return {id: entity.id, name: entity.name, type: entity.type, username: entity.username || null,
+    position: entity.position, distance: Number(entity.position.distanceTo(bot.entity.position).toFixed(2))};
+}
 import mineflayer from 'mineflayer';
 import mcProtocol from 'minecraft-protocol';
 import readline from 'node:readline';
@@ -54,7 +68,15 @@ async function createBot(p) {
     options.fakeHost = p.virtualHost;
   }
   const bot = mineflayer.createBot(options);
-  const entry = {bot, messages: [], connected: false, kick: null, signs: new Map(), signEditor: null}; bots.set(p.name, entry);
+  const entry = {bot, messages: [], connected: false, kick: null, signs: new Map(), signEditor: null, resourcePack: null}; bots.set(p.name, entry);
+  // Raw packets: mineflayer's resourcePack event changes argument order between protocol versions.
+  for (const packet of ['resource_pack_send', 'add_resource_pack']) {
+    bot._client.on(packet, data => {
+      entry.resourcePack = {url: data.url, hash: data.hash || null, forced: data.forced ?? null,
+        prompt: data.promptMessage ? text(data.promptMessage) : null, offeredAt: Date.now()};
+      record('resourcepack.offer', {player: p.name, ...entry.resourcePack});
+    });
+  }
   bot.on('messagestr', text => { if (entry.messages.length === 1000) entry.messages.shift(); entry.messages.push(text); record('message', {player: p.name, text}); });
   bot.on('windowOpen', () => record('inventory.open', {player: p.name, inventory: snapshot(entry)}));
   bot.on('windowClose', () => record('inventory.close', {player: p.name}));
@@ -90,7 +112,8 @@ async function handle(method, p) {
   switch (method) {
     case 'capabilities': return {backend: 'bot', supportedVersions: mcProtocol.supportedVersions || [], operations: ['capabilities', 'scenario.begin', 'bot.create', 'bot.createMany', 'bot.disconnect',
       'bot.registerChannels', 'player.list', 'player.command', 'player.messages', 'player.state', 'inventory.snapshot', 'inventory.click', 'inventory.close',
-      'player.look', 'player.move', 'sign.state', 'sign.respond', 'events', 'report'],
+      'player.look', 'player.move', 'player.chat', 'player.dig', 'player.place', 'player.equip', 'player.useItem', 'player.attack',
+      'player.respawn', 'world.block', 'entities.nearby', 'resourcepack.state', 'resourcepack.respond', 'sign.state', 'sign.respond', 'events', 'report'],
       limits: ['No visual rendering or resource-pack fidelity', 'Local lab connections only',
         'brand/channels emulate client declarations only; no Forge/Fabric mod-list handshake',
         'sign.respond renders components from a caller-supplied translation table, not a real client language']};
@@ -107,6 +130,65 @@ async function handle(method, p) {
         failed: results.flatMap((r, i) => r.status === 'rejected' ? [{name: p.prefix + i, error: String(r.reason)}] : [])};
     }
     case 'bot.registerChannels': { const e = get(p); const channels = validChannels(p.channels); registerChannels(e.bot, channels); record('bot.channels', {player: p.player, channels}); return {registered: channels}; }
+    case 'world.block': { const e = get(p); return describeBlock(e.bot.blockAt(position(p))); }
+    case 'entities.nearby': {
+      const e = get(p), radius = p.radius ?? 16;
+      if (!(radius > 0 && radius <= 64)) throw new Error('radius must be 1..64');
+      return Object.values(e.bot.entities).filter(en => en !== e.bot.entity && en.position.distanceTo(e.bot.entity.position) <= radius)
+        .map(en => describeEntity(e.bot, en)).sort((a, b) => a.distance - b.distance).slice(0, 200);
+    }
+    case 'player.dig': {
+      const e = get(p), block = e.bot.blockAt(position(p));
+      if (!block || block.name === 'air') throw new Error('No block to dig at that position');
+      await e.bot.dig(block, true);
+      record('player.dig', {player: p.player, block: block.name, position: block.position});
+      return {dug: block.name, now: describeBlock(e.bot.blockAt(block.position))};
+    }
+    case 'player.place': {
+      const e = get(p), reference = e.bot.blockAt(position(p)), face = FACES[p.face || 'up'];
+      if (!reference || !face) throw new Error('A reference block and face (up/down/north/south/east/west) are required');
+      await e.bot.placeBlock(reference, vec3(...face));
+      const placed = e.bot.blockAt(reference.position.plus(vec3(...face)));
+      record('player.place', {player: p.player, block: placed?.name, position: placed?.position});
+      return {placed: describeBlock(placed)};
+    }
+    case 'player.equip': {
+      const e = get(p), destination = p.destination || 'hand';
+      if (!['hand', 'off-hand', 'head', 'torso', 'legs', 'feet'].includes(destination)) throw new Error('Unknown equipment destination');
+      const item = e.bot.inventory.items().find(i => i.name === p.item);
+      if (!item) throw new Error(`No ${p.item} in the inventory`);
+      await e.bot.equip(item, destination);
+      return {equipped: item.name, destination};
+    }
+    case 'player.useItem': {
+      const e = get(p);
+      e.bot.activateItem(p.offhand === true);
+      if (p.releaseAfterTicks) { await e.bot.waitForTicks(Math.min(200, p.releaseAfterTicks)); e.bot.deactivateItem(); }
+      return {used: e.bot.heldItem?.name || null};
+    }
+    case 'player.attack': {
+      const e = get(p);
+      const target = p.entityId != null ? e.bot.entities[p.entityId]
+        : e.bot.nearestEntity(en => en !== e.bot.entity && (!p.name || en.name === p.name || en.username === p.name));
+      if (!target) throw new Error('No matching entity to attack');
+      e.bot.attack(target);
+      record('player.attack', {player: p.player, target: target.name, id: target.id});
+      return describeEntity(e.bot, target);
+    }
+    case 'player.chat': {
+      if (typeof p.message !== 'string' || !p.message || p.message.length > 256 || p.message.startsWith('/')) throw new Error('message must be 1..256 characters and not a command');
+      get(p).bot.chat(p.message);
+      return {sent: true};
+    }
+    case 'player.respawn': { get(p).bot.respawn(); return {requested: true}; }
+    case 'resourcepack.state': return get(p).resourcePack;
+    case 'resourcepack.respond': {
+      const e = get(p);
+      if (!e.resourcePack) throw new Error('The server has not offered a resource pack');
+      if (p.accept === true) e.bot.acceptResourcePack(); else e.bot.denyResourcePack();
+      record('resourcepack.respond', {player: p.player, accepted: p.accept === true});
+      return {accepted: p.accept === true, url: e.resourcePack.url};
+    }
     case 'sign.state': {
       const e = get(p);
       return {open: e.signEditor != null, editor: e.signEditor,

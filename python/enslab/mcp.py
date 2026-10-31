@@ -61,7 +61,7 @@ def serve(root, java):
                     continue
                 if method == "initialize":
                     result = {"protocolVersion": "2024-11-05", "capabilities": {"tools": {}},
-                        "serverInfo": {"name": "EnsLab", "version": "0.9.0"}}
+                        "serverInfo": {"name": "EnsLab", "version": "0.11.0"}}
                 elif method == "ping":
                     result = {}
                 elif method == "tools/list":

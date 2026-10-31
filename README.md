@@ -1,9 +1,15 @@
-# RedstoneTest 0.10
+# RedstoneTest 0.11
+
+**Yeni:** plugin dışında mod, data pack, resource pack, Skript, `.mcfunction`, YAML/JSON/TOML denetimi
+(`enslab lint`) ve bunları gerçek sunucuda açıp yüklendiğini kanıtlayan `smoke`; Forge, NeoForge, Quilt,
+Pufferfish, Mohist, Arclight, SpongeVanilla aileleri (toplam 23); 1.8 → 26.3 için doğrulanmış Temurin JDK
+indirme (`enslab java`); bloklar, eşyalar, varlıklar, sohbet ve resource pack teklifleriyle etkileşen botlar;
+forced-host'lu çok sürümlü proxy ağları. Ayrıntı: [docs/REDSTONETEST-0.11.md](docs/REDSTONETEST-0.11.md).
 
 Ajanlar için Sandbox / Scenario / Suite framework, unittest ve pytest entegrasyonu.
 Mevcut EnsLab komutları ve MCP araçları korunur.
 
-Kurulum: `python -m pip install -e ".[test]"`
+Kurulum: `python -m pip install -e ".[test,content]"`
 
 Başlangıç: [RedstoneTest kullanım belgesi](docs/REDSTONETEST-0.10.md).
 Referans plugin: `dist/RedstoneReference.jar`; bilerek hatalı varyant ayrı JAR’dır.

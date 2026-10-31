@@ -84,7 +84,9 @@ class RuntimeTests(unittest.TestCase):
                 self.assertIn('bungeecord: true',(tmp/'legacy'/'spigot.yml').read_text())
                 properties=(tmp/'legacy'/'server.properties').read_text()
                 self.assertTrue(properties.endswith('max-players=200\nview-distance=4\n'))
-                for bad in ({'server-port':1},{'online-mode':True},{'motd':'x'}):
+                prepare('paper','1.21.4',tmp/'cache',tmp/'pack',accept_eula=True,bootstrap=False,server_options={'resource-pack':'https://example.invalid/p.zip','require-resource-pack':True})
+                self.assertIn('resource-pack=https\\://example.invalid/p.zip\n',(tmp/'pack'/'server.properties').read_text())
+                for bad in ({'server-port':1},{'online-mode':True},{'motd':'x\nonline-mode=true'},{'motd':'x'*600}):
                     with self.assertRaises(ValueError,msg=str(bad)):prepare('paper','1.21.4',tmp/'cache',tmp/'bad2',accept_eula=True,server_options=bad,bootstrap=False)
     def test_mod_plugin_and_eula_guards(self):
         with self.assertRaises(ValueError):prepare('vanilla','1.21.8','.cache','unused',accept_eula=True,plugins=['x.jar'])

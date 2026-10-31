@@ -199,7 +199,10 @@ def _server_lines(server_options):
         if not isinstance(key,str) or not re.fullmatch(r'[a-z][a-z0-9.-]{0,39}',key) or key in MANAGED_SERVER_KEYS:raise ValueError('Unsupported or managed server option: '+str(key))
         if isinstance(value,bool):lines.append(f'{key}={str(value).lower()}\n')
         elif isinstance(value,int) and 0<=value<=10**9:lines.append(f'{key}={value}\n')
-        else:raise ValueError('Server option values must be booleans or integers 0..1e9: '+key)
+        # Text values cannot carry line breaks or control characters, so they cannot inject further properties.
+        elif isinstance(value,str) and len(value)<=512 and not re.search(r'[\x00-\x1f\x7f]',value):
+            lines.append(f'{key}='+value.replace('\\','\\\\').replace(':','\\:').replace('=','\\=')+'\n')
+        else:raise ValueError('Server option values must be booleans, integers 0..1e9 or single-line text: '+key)
     return ''.join(lines)
 PAPER_LIKE=('paper','purpur','leaf','folia')
 def _proxy_lines(proxy_options):
