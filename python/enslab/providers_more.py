@@ -114,11 +114,16 @@ def resolve(provider, version, build, cache, *, loader=None, allow_experimental=
         builds = get_json(f"{MOHIST_API}/mohist/{_plain(version, 'version')}/builds").get("builds") or []
         if not builds:
             raise ValueError(f"Mohist publishes no build for {version}")
-        chosen = builds[-1] if build == "latest" else next((b for b in builds if str(b["number"]) == str(build)), None)
+        # Older builds carry a Jenkins "number"; newer GitHub builds only a commit "id".
+        ident = lambda b: str(b.get("number") or b.get("id"))
+        chosen = builds[-1] if build == "latest" else next((b for b in builds if ident(b) == str(build)), None)
         if chosen is None:
             raise ValueError(f"Mohist {version} has no build {build}")
-        path = fetch(chosen["url"], cache / "mohist" / f"mohist-{version}-{chosen['number']}.jar", chosen["fileSha256"])
-        return path, str(chosen["number"]), _digest(chosen["fileSha256"], "Mohist API fileSha256"), {
+        url = chosen.get("url") or chosen.get("originUrl")
+        if not url or not url.startswith("https://mohistmc.com/"):
+            raise ValueError("Unexpected Mohist download origin")
+        path = fetch(url, cache / "mohist" / f"mohist-{version}-{_plain(ident(chosen)[:40], 'build')}.jar", chosen["fileSha256"])
+        return path, ident(chosen), _digest(chosen["fileSha256"], "Mohist API fileSha256"), {
             "forge": chosen.get("forgeVersion"), "hybrid": True, "additional_downloads_on_launch": True}
     if provider == "sponge":
         query = f"{SPONGE_API}/spongevanilla/versions?tags=minecraft:{quote(_plain(version, 'version'))}&limit=1" + ("" if allow_experimental else "&recommended=true")
@@ -201,7 +206,7 @@ def run_installer(artifact, output, java, timeout=1800):
     if installer["kind"] in ("forge", "neoforge"):
         command = [java, "-jar", str(jar), "--installServer"]
     else:
-        command = [java, "-jar", str(jar), "install", "server", artifact["version"], installer["loader"], "--download-server", "--install-dir=" + str(output)]
+        command = [java, "-jar", str(jar), "install", "server", artifact["version"], installer["loader"], "--download-server", "--install-dir=."]  # cwd is output; the Quilt installer splits option values on spaces
     with log.open("w", encoding="utf-8") as out:
         result = subprocess.run(command, cwd=output, stdout=out, stderr=subprocess.STDOUT, timeout=timeout)
     if result.returncode != 0:

@@ -141,7 +141,8 @@ def smoke(family, version, cache, output, *, accept_eula=False, plugins=(), mods
                 enabled = re.search(re.escape(name), out) is not None and not re.search(r"(?i)" + re.escape(name) + r".{0,40}disabled", log)
                 check(f"Plugin {name} is listed by the server", enabled, out[-400:])
         if mods:
-            loaded = console.text()
+            # Modern Forge/NeoForge print the mod list to logs/debug.log, not the console.
+            loaded = console.text() + "".join(f.read_text(encoding="utf-8", errors="replace") for f in (server / "logs").glob("*.log"))
             for mod in mods:
                 ident = _mod_id(mod)
                 if ident:
