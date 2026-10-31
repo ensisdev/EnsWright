@@ -10,7 +10,7 @@ class RuntimeTests(unittest.TestCase):
         with zipfile.ZipFile(path,'w') as z:z.writestr('META-INF/MANIFEST.MF','Manifest-Version: 1.0\n\n')
         return path
     def test_catalog_separates_provider_and_bridge_support(self):
-        c=catalog()['families'];self.assertGreaterEqual(len(c),12);self.assertTrue(c['purpur']['bridge']);self.assertFalse(c['folia']['bridge']);self.assertEqual(c['forge']['provider'],'external');self.assertEqual(c['fabric']['content'],'mods')
+        c=catalog()['families'];self.assertGreaterEqual(len(c),12);self.assertTrue(c['purpur']['bridge']);self.assertFalse(c['folia']['bridge']);self.assertEqual(c['forge']['provider'],'forge');self.assertEqual(c['canvas']['provider'],'external');self.assertEqual(c['mohist']['content'],'hybrid');self.assertEqual(c['fabric']['content'],'mods')
     def test_fill_resolution_pins_build_and_verifies_provider_digest(self):
         with tempfile.TemporaryDirectory() as tmp:
             jar=self.jar(Path(tmp)/'download.jar')

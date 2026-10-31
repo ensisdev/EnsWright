@@ -19,11 +19,21 @@ FAMILIES={
  'vanilla':{'provider':'mojang','content':None,'bridge':False,'stop':'stop','hooks':['jdbc']},
  'fabric':{'provider':'fabric','content':'mods','bridge':False,'stop':'stop','hooks':['jdbc','cache']},
  **{name:{'provider':'external','content':'plugins','bridge':False,'stop':'stop','hooks':['jdbc','cache']} for name in ('canvas',)},
- **{name:{'provider':'external','content':'mods','bridge':False,'stop':'stop','hooks':['jdbc','cache']} for name in ('forge','neoforge','quilt')},
+ 'forge':{'provider':'forge','content':'mods','bridge':False,'stop':'stop','hooks':['jdbc','cache'],'installer':True},
+ 'neoforge':{'provider':'neoforge','content':'mods','bridge':False,'stop':'stop','hooks':['jdbc','cache'],'installer':True},
+ 'quilt':{'provider':'quilt','content':'mods','bridge':False,'stop':'stop','hooks':['jdbc','cache'],'installer':True},
+ 'pufferfish':{'provider':'pufferfish','content':'plugins','bridge':False,'stop':'stop','hooks':['listener','task','packet','world']},
+ 'mohist':{'provider':'mohist','content':'hybrid','bridge':False,'stop':'stop','hooks':['jdbc','cache']},
+ 'arclight':{'provider':'arclight','content':'hybrid','bridge':False,'stop':'stop','hooks':['jdbc','cache']},
+ 'spongevanilla':{'provider':'sponge','content':'mods','bridge':False,'stop':'stop','hooks':['jdbc','cache']},
  'custom':{'provider':'external','content':None,'bridge':False,'stop':None,'hooks':['jdbc']}}
-ALIASES={'bukkit':'craftbukkit','bungeecords':'bungeecord','leafmc':'leaf'}
+ALIASES={'bukkit':'craftbukkit','bungeecords':'bungeecord','leafmc':'leaf','sponge':'spongevanilla','neoforged':'neoforge','minecraftforge':'forge'}
+MORE_PROVIDERS=('forge','neoforge','quilt','pufferfish','mohist','arclight','sponge')
 SOURCES={'leaf':'https://www.leafmc.one/en/download','jenkins':'https://www.spigotmc.org/wiki/bungeecord/','buildtools':'https://www.spigotmc.org/wiki/buildtools/','fill':'https://docs.papermc.io/misc/downloads-service/','purpur':'https://purpurmc.org/docs/purpur/',
-         'mojang':'https://www.minecraft.net/en-us/download/server','fabric':'https://fabricmc.net/use/server/'}
+         'mojang':'https://www.minecraft.net/en-us/download/server','fabric':'https://fabricmc.net/use/server/',
+         'forge':'https://files.minecraftforge.net/','neoforge':'https://neoforged.net/','quilt':'https://quiltmc.org/en/install/server/',
+         'pufferfish':'https://ci.pufferfish.host/','mohist':'https://mohistmc.com/','arclight':'https://github.com/IzzelAliz/Arclight/releases',
+         'sponge':'https://spongepowered.org/downloads/spongevanilla'}
 
 def canonical_family(family):
     if not isinstance(family,str):raise ValueError('Runtime family must be text')
@@ -77,6 +87,9 @@ def versions(family,*,stable_only=True):
     elif provider=='purpur':values=get_json('https://api.purpurmc.org/v2/purpur')['versions']
     elif provider=='mojang':values=[r['id'] for r in get_json('https://piston-meta.mojang.com/mc/game/version_manifest_v2.json')['versions'] if not stable_only or r['type']=='release']
     elif provider=='fabric':values=[r['version'] for r in get_json('https://meta.fabricmc.net/v2/versions/game') if not stable_only or r['stable']]
+    elif provider in MORE_PROVIDERS:
+        from .providers_more import versions as more_versions
+        values=more_versions(provider)
     else:return {'family':family,'versions':[],'availability':'external-only','source':None}
     return {'family':family,'versions':values,'availability':'provider-listed-unverified','source':SOURCES[provider],
             'limits':['For Fill/Purpur, stable_only does not filter build channels; resolve enforces the chosen build channel','Version availability does not mean bridge or plugin support']}
@@ -92,7 +105,8 @@ def _mojang(version,cache):
 
 def resolve(family,version,cache,*,build='latest',allow_experimental=False,loader=None,installer=None,jar=None,sha256=None,launch_files=None,argv=None,build_java=None,build_timeout=1800,build_jvm_args=()):
     family=canonical_family(family);spec=family_info(family);version_key(version);cache=Path(cache).resolve()
-    if not (str(build).isdigit() or build=='latest'):raise ValueError('Build must be a number or latest')
+    if not (build=='latest' or re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._+/-]{0,79}',str(build)) and '..' not in str(build)):raise ValueError('Build must be latest or a plain build identifier')
+    if spec['provider'] not in MORE_PROVIDERS and not (str(build).isdigit() or build=='latest') and jar is None and spec['provider']!='external':raise ValueError('Build must be a number or latest')
     provider=spec['provider'];integrity=[];extras={};java=java_policy(family,version)
     if jar is not None and provider!='external':
         path=Path(jar).resolve()
@@ -127,6 +141,9 @@ def resolve(family,version,cache,*,build='latest',allow_experimental=False,loade
         if row['type']!='release' and not allow_experimental:raise ValueError('Snapshot requires allow_experimental=True')
         dl=meta['downloads']['server'];path=fetch(dl['url'],cache/family/f'server-{version}.jar',dl['sha1'],'sha1');build=version
         java=meta.get('javaVersion',{}).get('majorVersion',java);integrity=[{'algorithm':'sha1','expected':dl['sha1'],'basis':'Mojang metadata; legacy integrity hash'}]
+    elif provider in MORE_PROVIDERS and not launch_files and argv is None:
+        from .providers_more import resolve as more_resolve
+        path,build,integrity,extras=more_resolve(provider,version,build,cache,loader=loader,allow_experimental=allow_experimental)
     elif provider=='fabric':
         _,game=_mojang(version,cache);java=game.get('javaVersion',{}).get('majorVersion',java)
         if loader is None:loader=next(r['version'] for r in get_json('https://meta.fabricmc.net/v2/versions/loader') if r['stable'])
@@ -206,13 +223,13 @@ def _backend_forwarding(family,forwarding,secret,output):
     else:
         (output/'config').mkdir(exist_ok=True)
         (output/'config'/'paper-global.yml').write_text('proxies:\n  velocity:\n    enabled: true\n    online-mode: false\n    secret: '+json.dumps(secret)+'\n',encoding='utf-8')
-def prepare(family,version,cache,output,*,accept_eula=False,plugins=(),mods=(),memory='1G',game_port=None,bootstrap=True,backends=None,forwarding='none',forwarding_secret=None,proxy_options=None,server_options=None,**options):
+def prepare(family,version,cache,output,*,accept_eula=False,plugins=(),mods=(),memory='1G',game_port=None,bootstrap=True,backends=None,forwarding='none',forwarding_secret=None,proxy_options=None,server_options=None,installer_java=None,**options):
     from .lab import unused_port
     family=canonical_family(family);spec=family_info(family)
     if not spec.get('proxy') and accept_eula is not True:raise LabError('EULA_REQUIRED','Explicit accept_eula=True is required for a prepared game server')
     if not re.fullmatch(r'[1-9][0-9]*[MG]',memory):raise ValueError('Invalid JVM memory size')
     if len(plugins)+len(mods)>128:raise ValueError('Too many plugins/mods')
-    if plugins and spec['content']!='plugins' or mods and spec['content']!='mods':raise ValueError('This runtime does not load the supplied content type')
+    if plugins and spec['content'] not in ('plugins','hybrid') or mods and spec['content'] not in ('mods','hybrid'):raise ValueError('This runtime does not load the supplied content type')
     if backends is not None:
         if not spec.get('proxy') or not isinstance(backends,dict) or not 1<=len(backends)<=32:raise ValueError('Backends require a proxy and 1..32 local entries')
         if not all(re.fullmatch(r'[A-Za-z0-9_-]{1,40}',name) and re.fullmatch(r'(?:127\.0\.0\.1|localhost):[0-9]{1,5}',address) and 1<=int(address.rsplit(':',1)[1])<=65535 for name,address in backends.items()):raise ValueError('Backends must be named loopback endpoints')
@@ -232,13 +249,17 @@ def prepare(family,version,cache,output,*,accept_eula=False,plugins=(),mods=(),m
         target=output/rel
         if target.exists():raise ValueError('Duplicate runtime input '+str(rel))
         target.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(source,target);files.append({'path':rel.as_posix(),'sha256':_sha(target),'bytes':target.stat().st_size})
-    if artifact['server_jar']:copy(artifact['server_jar'],'server.jar')
+    if artifact['server_jar'] and not artifact.get('installer'):copy(artifact['server_jar'],'server.jar')
     for name in ('plugins','mods'):
         for i,source in enumerate(plugins if name=='plugins' else mods):copy(source,f'{name}/{i:03d}-{Path(source).name}')
     for entry in artifact.get('launch_files',[]):
         if str(entry['target']) in ('server.jar','server.properties','eula.txt','velocity.toml','config.yml','enslab-runtime.json','modules.yml'):raise ValueError('Launch file collides with managed runtime configuration')
         copy(entry['path'],entry['target'])
-    if artifact.get('external_argv'):
+    if artifact.get('installer'):
+        from .providers_more import run_installer
+        java_for_installer=installer_java or os.environ.get('ENSLAB_JAVA'+str(artifact['java_recommended'])) or os.environ.get('ENSLAB_JAVA') or 'java'
+        argv=[f'-Xmx{memory}',*run_installer(artifact,output,str(java_for_installer))]
+    elif artifact.get('external_argv'):
         argv=[x.replace('{runtime}',str(output)) for x in artifact['external_argv']]
     elif artifact['server_jar']:argv=[f'-Xmx{memory}','-jar',str(output/'server.jar'),*([] if spec.get('proxy') else ['--nojline'] if family in ('paper','spigot','craftbukkit','purpur') and java_policy(family,version)<16 else ['nogui' if family=='fabric' else '--nogui'])]
     else:raise ValueError('External launch_files require explicit argv')
@@ -264,7 +285,7 @@ def prepare(family,version,cache,output,*,accept_eula=False,plugins=(),mods=(),m
         properties=output/'server.properties';text=properties.read_text();text=re.sub(r'generator-settings=.*', 'generator-settings=3;minecraft:bedrock,2*minecraft:dirt,minecraft:grass;1;',text);properties.write_text(text,encoding='utf-8')
     if bootstrap and family=='fabric':
         boot=fabric_bootstrap(artifact,output,cache);artifact['additional_downloads_on_launch']=False
-    else:boot=paperclip_bootstrap(output/'server.jar',output,Path(cache)/'bootstrap') if bootstrap and artifact['server_jar'] else {'prepared':False}
+    else:boot=paperclip_bootstrap(output/'server.jar',output,Path(cache)/'bootstrap') if bootstrap and artifact['server_jar'] and not artifact.get('installer') else {'prepared':bool(artifact.get('installer')),'installer':artifact.get('installer')}
     # Include generated configuration and prefetched bootstrap bytes in verification.
     recorded={r['path'] for r in files}
     for file in sorted(output.rglob('*')):

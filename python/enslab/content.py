@@ -567,14 +567,16 @@ def lint_resourcepack(files, report, expected, version_tuple=None):
 
 
 SKRIPT_STRUCTURES = re.compile(r"(on |command /|function |options|variables|every |at |aliases|import|local function |load:|"
-                               r"\[on |on\s)", re.I)
+                               r"\[on |on\s|example:)", re.I)
 
 
 def lint_skript(text, report, name):
     """Structural checks matching Skript's own indentation and string rules; not the Skript parser."""
     report.kinds.append("skript")
-    indent_kind, stack, header_line = None, [], None
+    indent_kind, levels, header_line, in_structure, header_optional = None, [0], None, False, False
     lines = text.splitlines()
+    # Skript 2.10+: `using <experiment>` lines; `using examples` also permits free documentation text at top level.
+    prose_allowed = any(re.fullmatch(r"using\s+examples\s*", l.strip()) for l in lines)
     for number, raw in enumerate(lines, 1):
         stripped = raw.strip()
         if not stripped or stripped.startswith("#"):
@@ -589,25 +591,31 @@ def lint_skript(text, report, name):
                 report.add("error", "SKRIPT_MIXED_INDENT", f"File indents with {indent_kind}s elsewhere but {kind}s here", name, number)
             indent_kind = indent_kind or kind
         width = len(prefix.expandtabs(4))
+        # Each section has one body indentation, set by its first line after a ':' header.
+        if header_line is not None:
+            if width <= levels[-1]:
+                if not header_optional:
+                    report.add("error", "SKRIPT_EMPTY_SECTION", "Section header has no indented body", name, header_line)
+            else:
+                levels.append(width)
         if width == 0:
-            if stack and header_line:
-                report.add("error", "SKRIPT_EMPTY_SECTION", "Section header has no indented body", name, header_line)
-            if not code.endswith(":") and not stripped.startswith("import "):
+            levels = [0]
+            if not code.endswith(":") and not stripped.startswith(("import ", "using ")) and not prose_allowed:
                 report.add("error", "SKRIPT_TOP_LEVEL", f"Top-level line is not a structure (event, command, function, options…): {stripped[:60]!r}", name, number)
-            elif code.endswith(":") and not SKRIPT_STRUCTURES.match(stripped):
+            elif code.endswith(":") and not SKRIPT_STRUCTURES.match(stripped) and not prose_allowed:
                 report.add("warning", "SKRIPT_UNKNOWN_STRUCTURE", f"Unrecognised structure {stripped[:60]!r}", name, number)
-            stack = [(0, number)]
+            in_structure = True
+        elif not in_structure:
+            report.add("error", "SKRIPT_INDENT", "Indented line outside of any structure", name, number)
+        elif width > levels[-1]:
+            report.add("error", "SKRIPT_INDENT", "Line is indented more than its section without a ':' header", name, number)
+        elif width not in levels:
+            report.add("error", "SKRIPT_INDENT", "Indentation does not match any enclosing section", name, number)
         else:
-            if not stack:
-                report.add("error", "SKRIPT_INDENT", "Indented line outside of any structure", name, number)
-            elif width <= stack[-1][0]:
-                while stack and width < stack[-1][0]:
-                    stack.pop()
-            elif header_line is None:
-                report.add("error", "SKRIPT_INDENT", "Line is indented more than its section without a ':' header", name, number)
+            while levels[-1] > width:
+                levels.pop()
         header_line = number if code.endswith(":") else None
-        if code.endswith(":"):
-            stack.append((width, number))
+        header_optional = width == 0 and prose_allowed and not SKRIPT_STRUCTURES.match(stripped)
         body = re.sub(r'""', "", code)
         if body.count('"') % 2:
             report.add("error", "SKRIPT_UNCLOSED_STRING", "Unclosed string (escape quotes inside strings as \"\")", name, number)
@@ -620,7 +628,7 @@ def lint_skript(text, report, name):
                     report.add("warning", "SKRIPT_PERCENT", "Odd number of % in a string: expressions must be wrapped as %expr% (use %% for a literal)", name, number)
         if re.match(r"command /", stripped) and not any(re.match(r"\s+trigger:", l) for l in lines[number:number + 40]):
             report.add("error", "SKRIPT_COMMAND_TRIGGER", "Command has no trigger: section", name, number)
-    if header_line:
+    if header_line and not header_optional:
         report.add("error", "SKRIPT_EMPTY_SECTION", "Section header has no indented body", name, header_line)
 
 
@@ -785,8 +793,10 @@ def lint(path, *, version=None, cache=None, facts=None, family=None):
             summary["datapack"] = lint_datapack(files, report, version_tuple, facts.get("data_pack"))
         if standalone and any(n.startswith("assets/") for n in names):
             summary["resourcepack"] = lint_resourcepack(files, report, facts.get("resource_pack"), version_tuple)
-        for script in sorted(n for n in names if n.endswith(".sk")):
-            lint_skript(text_of(script), report, script)
+        # .sk files inside plugin JARs are Skript's own alias definitions, not scripts.
+        if not report.kinds and not loaders:
+            for script in sorted(n for n in names if n.endswith(".sk")):
+                lint_skript(text_of(script), report, script)
         if classes and version:
             from .runtimes import java_policy
             majors = []
