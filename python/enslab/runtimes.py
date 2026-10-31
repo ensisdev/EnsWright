@@ -172,7 +172,41 @@ def _relative(value):
     return Path(value)
 
 
-def prepare(family,version,cache,output,*,accept_eula=False,plugins=(),mods=(),memory='1G',game_port=None,bootstrap=True,backends=None,forwarding='none',**options):
+MANAGED_PROXY_KEYS={'config-version','bind','online-mode','player-info-forwarding-mode','forwarding-secret-file'}
+MANAGED_SERVER_KEYS={'server-ip','server-port','online-mode','level-type','generator-settings'}
+def _server_lines(server_options):
+    if not server_options:return ''
+    if not isinstance(server_options,dict) or len(server_options)>32:raise ValueError('server_options must be a small mapping')
+    lines=[]
+    for key,value in server_options.items():
+        if not isinstance(key,str) or not re.fullmatch(r'[a-z][a-z0-9.-]{0,39}',key) or key in MANAGED_SERVER_KEYS:raise ValueError('Unsupported or managed server option: '+str(key))
+        if isinstance(value,bool):lines.append(f'{key}={str(value).lower()}\n')
+        elif isinstance(value,int) and 0<=value<=10**9:lines.append(f'{key}={value}\n')
+        else:raise ValueError('Server option values must be booleans or integers 0..1e9: '+key)
+    return ''.join(lines)
+PAPER_LIKE=('paper','purpur','leaf','folia')
+def _proxy_lines(proxy_options):
+    """Returns (top-level lines, section tables). Velocity nests many settings, e.g. 'advanced.login-ratelimit'."""
+    if not proxy_options:return '',''
+    if not isinstance(proxy_options,dict) or len(proxy_options)>32:raise ValueError('proxy_options must be a small mapping')
+    top=[];sections={}
+    for key,value in proxy_options.items():
+        if not isinstance(key,str) or not re.fullmatch(r'(?:[a-z][a-z0-9-]{0,19}\.)?[a-z][a-z0-9-]{0,39}',key) or key in MANAGED_PROXY_KEYS:raise ValueError('Unsupported or managed proxy option: '+str(key))
+        section,_,name=key.rpartition('.')
+        if section in ('servers','forced-hosts'):raise ValueError('Server routing is managed by backends: '+key)
+        if isinstance(value,bool):line=f'{name} = {str(value).lower()}\n'
+        elif isinstance(value,int) and 0<=value<=10**9:line=f'{name} = {value}\n'
+        else:raise ValueError('Proxy option values must be booleans or integers 0..1e9: '+key)
+        (sections.setdefault(section,[]) if section else top).append(line)
+    return ''.join(top),''.join(f'[{section}]\n'+''.join(lines) for section,lines in sections.items())
+def _backend_forwarding(family,forwarding,secret,output):
+    if forwarding=='none':return
+    if family not in PAPER_LIKE:raise ValueError('Backend forwarding templates exist only for Paper-like servers')
+    if forwarding=='legacy':(output/'spigot.yml').write_text('settings:\n  bungeecord: true\n',encoding='utf-8')
+    else:
+        (output/'config').mkdir(exist_ok=True)
+        (output/'config'/'paper-global.yml').write_text('proxies:\n  velocity:\n    enabled: true\n    online-mode: false\n    secret: '+json.dumps(secret)+'\n',encoding='utf-8')
+def prepare(family,version,cache,output,*,accept_eula=False,plugins=(),mods=(),memory='1G',game_port=None,bootstrap=True,backends=None,forwarding='none',forwarding_secret=None,proxy_options=None,server_options=None,**options):
     from .lab import unused_port
     family=canonical_family(family);spec=family_info(family)
     if not spec.get('proxy') and accept_eula is not True:raise LabError('EULA_REQUIRED','Explicit accept_eula=True is required for a prepared game server')
@@ -182,7 +216,13 @@ def prepare(family,version,cache,output,*,accept_eula=False,plugins=(),mods=(),m
     if backends is not None:
         if not spec.get('proxy') or not isinstance(backends,dict) or not 1<=len(backends)<=32:raise ValueError('Backends require a proxy and 1..32 local entries')
         if not all(re.fullmatch(r'[A-Za-z0-9_-]{1,40}',name) and re.fullmatch(r'(?:127\.0\.0\.1|localhost):[0-9]{1,5}',address) and 1<=int(address.rsplit(':',1)[1])<=65535 for name,address in backends.items()):raise ValueError('Backends must be named loopback endpoints')
-    if forwarding not in ('none','legacy'):raise ValueError('Only none/legacy forwarding is supported by this lab template')
+    if forwarding not in ('none','legacy','modern'):raise ValueError('Forwarding must be none, legacy or modern')
+    if forwarding=='modern' and (family not in ('velocity',*PAPER_LIKE)):raise ValueError('Modern forwarding is a Velocity → Paper-like template')
+    if forwarding=='modern' and not (isinstance(forwarding_secret,str) and re.fullmatch(r'[A-Za-z0-9_-]{12,128}',forwarding_secret)):raise ValueError('Modern forwarding requires a shared forwarding_secret of 12..128 URL-safe characters')
+    if proxy_options and family!='velocity':raise ValueError('proxy_options apply to Velocity only')
+    extra_proxy,proxy_tables=_proxy_lines(proxy_options)
+    if server_options and spec.get('proxy'):raise ValueError('server_options apply to game servers, not proxies')
+    extra_server=_server_lines(server_options)
     artifact=resolve(family,version,cache,**options);output=Path(output).resolve()
     if output.exists():raise ValueError('Preparation output must be a new directory')
     output.mkdir(parents=True);files=[]
@@ -208,8 +248,9 @@ def prepare(family,version,cache,output,*,accept_eula=False,plugins=(),mods=(),m
         if family=='velocity':
             entries=backends or {}
             server_lines=''.join(name+' = '+json.dumps(address)+'\n' for name,address in entries.items())
-            text=f'config-version = "2.7"\nbind = "127.0.0.1:{port}"\nonline-mode = false\nplayer-info-forwarding-mode = "{forwarding}"\nforwarding-secret-file = "forwarding.secret"\n[servers]\n'+server_lines+'try = '+json.dumps(list(entries))+'\n[forced-hosts]\n'
+            text=f'config-version = "2.7"\nbind = "127.0.0.1:{port}"\nonline-mode = false\nplayer-info-forwarding-mode = "{forwarding}"\nforwarding-secret-file = "forwarding.secret"\n'+extra_proxy+'[servers]\n'+server_lines+'try = '+json.dumps(list(entries))+'\n[forced-hosts]\n'+proxy_tables
             (output/'velocity.toml').write_text(text,encoding='utf-8')
+            if forwarding=='modern':(output/'forwarding.secret').write_text(forwarding_secret,encoding='utf-8')
         if family in ('waterfall','bungeecord'):
             entries=backends or {'lobby':'127.0.0.1:9'}
             server_lines=''.join('  '+name+':\n    address: '+address+'\n    restricted: false\n' for name,address in entries.items())
@@ -217,7 +258,8 @@ def prepare(family,version,cache,output,*,accept_eula=False,plugins=(),mods=(),m
             (output/'modules.yml').write_text('version: 2\nmodules: []\n',encoding='utf-8')
     else:
         (output/'eula.txt').write_text('eula=true\n',encoding='utf-8')
-        (output/'server.properties').write_text(f'server-ip=127.0.0.1\nserver-port={port}\nonline-mode=false\nspawn-protection=0\nview-distance=3\nsimulation-distance=3\nlevel-type={"minecraft:flat" if java_policy(family,version)>=17 else "FLAT"}\ngenerator-settings={{"layers":[{{"block":"minecraft:bedrock","height":1}}],"biome":"minecraft:plains","structures":{{"structures":{{}}}}}}\n',encoding='utf-8')
+        _backend_forwarding(family,forwarding,forwarding_secret,output)
+        (output/'server.properties').write_text(f'server-ip=127.0.0.1\nserver-port={port}\nonline-mode=false\nspawn-protection=0\nview-distance=3\nsimulation-distance=3\nlevel-type={"minecraft:flat" if java_policy(family,version)>=17 else "FLAT"}\ngenerator-settings={{"layers":[{{"block":"minecraft:bedrock","height":1}}],"biome":"minecraft:plains","structures":{{"structures":{{}}}}}}\n'+extra_server,encoding='utf-8')
     if not spec.get('proxy') and re.fullmatch(r'1\.(?:[8-9]|1[0-2])(?:\.\d+)?',version):
         properties=output/'server.properties';text=properties.read_text();text=re.sub(r'generator-settings=.*', 'generator-settings=3;minecraft:bedrock,2*minecraft:dirt,minecraft:grass;1;',text);properties.write_text(text,encoding='utf-8')
     if bootstrap and family=='fabric':

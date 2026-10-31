@@ -40,6 +40,37 @@ class RuntimeTests(unittest.TestCase):
             r=verify(prepared['manifest']);self.assertTrue(r['passed']);self.assertIn('127.0.0.1',(out/'server.properties').read_text());self.assertEqual(r['runtime']['launch_state'],'prepared-not-started')
             (out/'server.jar').write_bytes(b'changed')
             with self.assertRaisesRegex(ValueError,'changed'):verify(prepared['manifest'])
+    def _artifact(self,family,jar):
+        return {'schema':'enslab.runtime-artifact/v1','family':family,'version':'1.21.4' if family=='paper' else '3.4.0-SNAPSHOT','server_jar':str(jar),'java_recommended':21}
+    def test_modern_forwarding_writes_matching_proxy_and_backend_secrets(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp=Path(tmp);jar=self.jar(tmp/'x.jar');secret='lab-secret-0123456789'
+            with patch('enslab.runtimes.resolve',return_value=self._artifact('velocity',jar)):
+                proxy=prepare('velocity','3.4.0-SNAPSHOT',tmp/'cache',tmp/'proxy',backends={'lobby':'127.0.0.1:25566'},forwarding='modern',forwarding_secret=secret,proxy_options={'advanced.login-ratelimit':0,'kick-existing-players':True},bootstrap=False)
+            toml=(tmp/'proxy'/'velocity.toml').read_text()
+            self.assertIn('player-info-forwarding-mode = "modern"',toml);self.assertIn('kick-existing-players = true\n',toml)
+            self.assertLess(toml.index('kick-existing-players'),toml.index('[servers]'))
+            self.assertTrue(toml.endswith('[advanced]\nlogin-ratelimit = 0\n'),toml)
+            self.assertEqual((tmp/'proxy'/'forwarding.secret').read_text(),secret);self.assertTrue(verify(proxy['manifest'])['passed'])
+            with patch('enslab.runtimes.resolve',return_value=self._artifact('paper',jar)):
+                prepare('paper','1.21.4',tmp/'cache',tmp/'paper',accept_eula=True,forwarding='modern',forwarding_secret=secret,bootstrap=False)
+            global_yml=(tmp/'paper'/'config'/'paper-global.yml').read_text()
+            self.assertIn('enabled: true',global_yml);self.assertIn(json.dumps(secret),global_yml)
+    def test_forwarding_and_proxy_option_guards(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp=Path(tmp);jar=self.jar(tmp/'x.jar')
+            with patch('enslab.runtimes.resolve',return_value=self._artifact('velocity',jar)):
+                for bad in ({'bind':1},{'online-mode':True},{'Login':1},{'advanced.login-ratelimit':-1},{'motd':'text'},{'servers.lobby':1},{'a.b.c':1}):
+                    with self.assertRaises(ValueError,msg=str(bad)):prepare('velocity','3.4.0-SNAPSHOT',tmp/'cache',tmp/'bad',proxy_options=bad,bootstrap=False)
+                with self.assertRaises(ValueError):prepare('velocity','3.4.0-SNAPSHOT',tmp/'cache',tmp/'bad',forwarding='modern',forwarding_secret='short',bootstrap=False)
+            with patch('enslab.runtimes.resolve',return_value=self._artifact('paper',jar)):
+                with self.assertRaises(ValueError):prepare('paper','1.21.4',tmp/'cache',tmp/'bad',accept_eula=True,proxy_options={'advanced.login-ratelimit':0},bootstrap=False)
+                prepare('paper','1.21.4',tmp/'cache',tmp/'legacy',accept_eula=True,forwarding='legacy',bootstrap=False,server_options={'max-players':200,'view-distance':4})
+                self.assertIn('bungeecord: true',(tmp/'legacy'/'spigot.yml').read_text())
+                properties=(tmp/'legacy'/'server.properties').read_text()
+                self.assertTrue(properties.endswith('max-players=200\nview-distance=4\n'))
+                for bad in ({'server-port':1},{'online-mode':True},{'motd':'x'}):
+                    with self.assertRaises(ValueError,msg=str(bad)):prepare('paper','1.21.4',tmp/'cache',tmp/'bad2',accept_eula=True,server_options=bad,bootstrap=False)
     def test_mod_plugin_and_eula_guards(self):
         with self.assertRaises(ValueError):prepare('vanilla','1.21.8','.cache','unused',accept_eula=True,plugins=['x.jar'])
         with self.assertRaises(ValueError):prepare('paper','1.21.8','.cache','unused',accept_eula=True,mods=['x.jar'])
