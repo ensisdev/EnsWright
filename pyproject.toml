@@ -12,7 +12,8 @@ license = "MIT"
 
 [project.optional-dependencies]
 visual = ["Pillow>=10"]
-test = ["pytest>=8"]
+test = ["pytest>=8", "PyYAML>=6"]
+content = ["PyYAML>=6"]
 
 [project.scripts]
 enslab = "enslab.cli:main"

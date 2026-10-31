@@ -16,6 +16,14 @@ def main():
     inspect = commands.add_parser("inspect")
     inspect.add_argument("jar")
     commands.add_parser("mcp")
+    lint_cmd = commands.add_parser("lint", help="Static checks for plugins, mods, data/resource packs, Skript, functions, YAML and JSON")
+    lint_cmd.add_argument("path", nargs="+")
+    lint_cmd.add_argument("--version", help="Target Minecraft version, e.g. 1.21.4 or 1.8.8")
+    lint_cmd.add_argument("--family", help="Target server family; selects which mod metadata is binding")
+    lint_cmd.add_argument("--cache", help="Download cache for official pack formats (Mojang server JAR)")
+    java_cmd = commands.add_parser("java", help="Download a checksum-verified Eclipse Temurin JDK")
+    java_cmd.add_argument("major", type=int, nargs="+")
+    java_cmd.add_argument("--cache", required=True)
     workbench = commands.add_parser("workbench")
     workbench.add_argument("plan",help="JSON {action, arguments}; use catalog to list actions")
     workbench.add_argument("--output")
@@ -65,6 +73,14 @@ def main():
     try:
         if args.command == "inspect":
             result = inspect_jar(args.jar)
+        elif args.command == "lint":
+            from .content import lint, version_facts
+            facts = version_facts(args.version, args.cache) if args.version and args.cache else None
+            results = [lint(p, version=args.version, family=args.family, facts=facts) for p in args.path]
+            result = results[0] if len(results) == 1 else {"passed": all(r["passed"] for r in results), "results": results}
+        elif args.command == "java":
+            from .jdks import provision as provision_java
+            result = {"jdks": [provision_java(major, args.cache) for major in args.major]}
         elif args.command in ("experiment", "mutate"):
             from .experiments import run_experiment, run_mutations
             result = (run_experiment if args.command == "experiment" else run_mutations)(json.loads(Path(args.plan).read_text()), args.output)
