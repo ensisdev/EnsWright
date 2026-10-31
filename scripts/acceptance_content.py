@@ -44,13 +44,13 @@ ROWS = [
     ("paper", "1.21.4", [("chunky", "paper")], [], True, True, {}),
     ("paper", "1.8.8", [("luckperms", "bukkit")], [], False, False, {}),
     ("paper", "1.12.2", [("luckperms", "bukkit")], [], False, False, {}),
-    ("paper", "1.16.5", [("luckperms", "bukkit")], [], True, False, {}),
+    ("paper", "1.16.5", [("luckperms", "bukkit")], [], True, False, {"java_major": 16}),
     # Negative control: Chunky 1.3.38 is listed for 1.16.5 but compiled for Java 17; the server must reject it.
     ("paper", "1.16.5", [("chunky", "paper")], [], False, False, {"expect": "fail", "key": "paper-1.16.5-java17-plugin"}),
     ("paper", "1.20.4", [("chunky", "paper")], [], True, True, {}),
     ("purpur", "1.21.4", [("chunky", "paper")], [], True, False, {}),
     ("pufferfish", "1.20.4", [("chunky", "paper")], [], False, False, {}),
-    ("folia", "1.21.4", [], [], True, False, {"allow_experimental": True}),
+    ("folia", "1.21.4", [("chunky", "folia")], [], False, False, {"allow_experimental": True}),
     ("paper", "26.3", [], [], True, True, {}),
     ("vanilla", "26.3", [], [], True, False, {}),
     ("vanilla", "1.13.2", [], [], True, False, {}),
@@ -73,6 +73,7 @@ def main():
     parser.add_argument("--cache", required=True)
     parser.add_argument("--output", required=True)
     parser.add_argument("--only", default="")
+    parser.add_argument("--memory", default="1G", help="Server heap; keep low on memory-constrained machines")
     args = parser.parse_args()
     cache, out = Path(args.cache).resolve(), Path(args.output).resolve()
     out.mkdir(parents=True, exist_ok=True)
@@ -84,6 +85,7 @@ def main():
         extra = dict(extra)
         key = extra.pop("key", f"{family}-{version}")
         expect_fail = extra.pop("expect", None) == "fail"
+        java_major = extra.pop("java_major", None)
         if only and key not in only:
             continue
         print(f"== {key}", flush=True)
@@ -105,7 +107,8 @@ def main():
                 commands.append({"command": "labping", "expect": "lab-skript-pong"})
             run_dir = out / "runs" / f"{key}-{int(time.time())}"
             report = smoke(family, version, cache, run_dir, accept_eula=True, plugins=plugins, mods=mods, datapacks=packs,
-                           scripts=scripts, commands=commands, java_runtimes=java, server_options={"max-players": 20}, **extra)
+                           scripts=scripts, commands=commands, java_runtimes=java, server_options={"max-players": 20},
+                           memory=args.memory, java=java[str(java_major)] if java_major else None, **extra)
             attributed = [p for p in report["problems"] if p["attributed_to"]]
             # A negative control passes only when the tool detects the failure and pins it on the right content.
             verdict = (not report["passed"] and bool(attributed)) if expect_fail else report["passed"]

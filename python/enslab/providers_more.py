@@ -83,7 +83,7 @@ def resolve(provider, version, build, cache, *, loader=None, allow_experimental=
         url = f"{FORGE_MAVEN}/{coordinate}/forge-{coordinate}-installer.jar"
         expected = _maven_digest(url)
         path = fetch(url, cache / "forge" / f"forge-{coordinate}-installer.jar", expected, "sha256" if expected else "sha256")
-        return path, build, _digest(expected, "Forge Maven .sha256"), {"installer": {"kind": "forge", "coordinate": coordinate, "url": url}}
+        return path, build, _digest(expected, "Forge Maven .sha256"), {"installer_run": {"kind": "forge", "coordinate": coordinate, "url": url}}
     if provider == "neoforge":
         if build == "latest":
             listed = get_json("https://maven.neoforged.net/api/maven/versions/releases/net/neoforged/neoforge")["versions"]
@@ -97,7 +97,7 @@ def resolve(provider, version, build, cache, *, loader=None, allow_experimental=
         url = f"{NEOFORGE_MAVEN}/{build}/neoforge-{build}-installer.jar"
         expected = _maven_digest(url)
         path = fetch(url, cache / "neoforge" / f"neoforge-{build}-installer.jar", expected)
-        return path, build, _digest(expected, "NeoForge Maven .sha256"), {"installer": {"kind": "neoforge", "coordinate": build, "url": url}}
+        return path, build, _digest(expected, "NeoForge Maven .sha256"), {"installer_run": {"kind": "neoforge", "coordinate": build, "url": url}}
     if provider == "quilt":
         installer = next(v for v in get_json(QUILT_META + "/installer"))
         loaders = [l["version"] for l in get_json(QUILT_META + "/loader") if allow_experimental or not re.search(r"beta|rc|alpha|pre", l["version"])]
@@ -109,7 +109,7 @@ def resolve(provider, version, build, cache, *, loader=None, allow_experimental=
         if not url.startswith("https://maven.quiltmc.org/"):
             raise ValueError("Unexpected Quilt installer origin")
         path = fetch(url, cache / "quilt" / Path(url).name)
-        return path, f"{loader}+installer.{installer['version']}", LOCAL, {"installer": {"kind": "quilt", "loader": loader, "url": url}}
+        return path, f"{loader}+installer.{installer['version']}", LOCAL, {"installer_run": {"kind": "quilt", "loader": loader, "url": url}}
     if provider == "mohist":
         builds = get_json(f"{MOHIST_API}/mohist/{_plain(version, 'version')}/builds").get("builds") or []
         if not builds:
@@ -195,7 +195,7 @@ def _pufferfish_jobs():
 
 def run_installer(artifact, output, java, timeout=1800):
     """Runs the loader's official installer inside the runtime directory and returns the launch argv (without -Xmx)."""
-    installer = artifact["installer"]
+    installer = artifact["installer_run"]
     jar = Path(artifact["server_jar"])
     log = output / "installer.log"
     if installer["kind"] in ("forge", "neoforge"):

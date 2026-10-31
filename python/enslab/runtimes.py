@@ -175,6 +175,12 @@ def resolve(family,version,cache,*,build='latest',allow_experimental=False,loade
             'limits':['Resolved/downloaded artifact only; this is not a game, bridge or plugin acceptance result']}
 
 
+def _has_launcher_agent(jar):
+    try:
+        with zipfile.ZipFile(jar) as z:return b'Launcher-Agent-Class' in z.read('META-INF/MANIFEST.MF')
+    except (OSError,KeyError,zipfile.BadZipFile):return False
+
+
 def _sha(path):
     with Path(path).open('rb') as stream:return hashlib.file_digest(stream,'sha256').hexdigest()
 
@@ -263,13 +269,13 @@ def prepare(family,version,cache,output,*,accept_eula=False,plugins=(),mods=(),m
         target=output/rel
         if target.exists():raise ValueError('Duplicate runtime input '+str(rel))
         target.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(source,target);files.append({'path':rel.as_posix(),'sha256':_sha(target),'bytes':target.stat().st_size})
-    if artifact['server_jar'] and not artifact.get('installer'):copy(artifact['server_jar'],'server.jar')
+    if artifact['server_jar'] and not artifact.get('installer_run'):copy(artifact['server_jar'],'server.jar')
     for name in ('plugins','mods'):
         for i,source in enumerate(plugins if name=='plugins' else mods):copy(source,f'{name}/{i:03d}-{Path(source).name}')
     for entry in artifact.get('launch_files',[]):
         if str(entry['target']) in ('server.jar','server.properties','eula.txt','velocity.toml','config.yml','enslab-runtime.json','modules.yml'):raise ValueError('Launch file collides with managed runtime configuration')
         copy(entry['path'],entry['target'])
-    if artifact.get('installer'):
+    if artifact.get('installer_run'):
         from .providers_more import run_installer
         java_for_installer=installer_java or os.environ.get('ENSLAB_JAVA'+str(artifact['java_recommended'])) or os.environ.get('ENSLAB_JAVA') or 'java'
         argv=[f'-Xmx{memory}',*run_installer(artifact,output,str(java_for_installer))]
@@ -299,7 +305,7 @@ def prepare(family,version,cache,output,*,accept_eula=False,plugins=(),mods=(),m
         properties=output/'server.properties';text=properties.read_text();text=re.sub(r'generator-settings=.*', 'generator-settings=3;minecraft:bedrock,2*minecraft:dirt,minecraft:grass;1;',text);properties.write_text(text,encoding='utf-8')
     if bootstrap and family=='fabric':
         boot=fabric_bootstrap(artifact,output,cache);artifact['additional_downloads_on_launch']=False
-    else:boot=paperclip_bootstrap(output/'server.jar',output,Path(cache)/'bootstrap') if bootstrap and artifact['server_jar'] and not artifact.get('installer') else {'prepared':bool(artifact.get('installer')),'installer':artifact.get('installer')}
+    else:boot=paperclip_bootstrap(output/'server.jar',output,Path(cache)/'bootstrap') if bootstrap and artifact['server_jar'] and not artifact.get('installer_run') else {'prepared':bool(artifact.get('installer_run')),'installer':artifact.get('installer_run')}
     # Include generated configuration and prefetched bootstrap bytes in verification.
     recorded={r['path'] for r in files}
     for file in sorted(output.rglob('*')):
@@ -339,6 +345,9 @@ def start(lab,manifest,*,agent=None,bridge=None,mode='auto',java=None,ready_time
     maximum=8 if match and int(match[1])<=11 else 16 if match and int(match[1])<=16 else 17 if match and int(match[1])==17 else None
     if spec.get('proxy'):maximum=None
     if not allow_java_mismatch and (major is None or major<needed or maximum is not None and major>maximum):raise LabError('JAVA_VERSION_MISMATCH',f'Runtime Java policy: minimum {needed}, maximum {maximum}; detected {major}; select an explicit versioned Java runtime')
+    if major and 9<=major<=16 and not str(m['cwd']).isascii() and _has_launcher_agent(Path(m['cwd'])/'server.jar'):
+        # Observed with Paper 1.16.5 on Temurin 16 under a Turkish-named folder: "error loading java agent" and exit.
+        raise LabError('NON_ASCII_PATH_JAVA_AGENT',f'Java {major} cannot load this JAR\'s Launcher-Agent-Class from a non-ASCII path ({m["cwd"]}); prepare the runtime under an ASCII-only directory or use Java 8/17+')
     if mode not in ('auto','agent','bridge','native','console','legacy'):raise ValueError('Unknown runtime launch mode')
     # The bundled plugin descriptor starts at API 1.21; older servers use agent mode.
     bridge_candidate=spec['bridge'] and bool(re.fullmatch(r'1\.21(?:\.\d+)?',artifact['version']))
