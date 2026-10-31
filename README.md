@@ -10,6 +10,24 @@ Referans plugin: `dist/RedstoneReference.jar`; bilerek hatalı varyant ayrı JAR
 Mock kabulü: 3 sağlam + 3 hatalı koşu, toplam 48 kontrol.
 Bu sürüm yeni çok sürümlü Bukkit emülatörü değildir; MockBukkit 1.21.4 kullanır.
 
+## Proxy eklentisi testi (yayımlanmamış geliştirmeler)
+
+Protokol botları artık istemci beyanlarını taklit edebilir ve proxy→backend ağı gerçekçi kurulabilir:
+
+- `bot.create` için `brand` ve `channels` (`minecraft:register`); `bot.createMany` ile eşzamanlı giriş
+  yoğunluğu (`prefix`, `count`, `staggerMs`); `bot.registerChannels`.
+- Giriş sonrası atılma `player.state.kick` ve `player.kicked` olayıyla kaydedilir.
+- `sign.state` / `sign.respond`: sunucunun açtığı tabela editörü okunur; bileşenler verilen
+  `translations` tablosuyla (eksik anahtar → `fallback` → ham anahtar) çevrilip `update_sign` ile
+  yanıtlanır, ya da `lines` ile dört satır doğrudan verilir.
+- `runtimes.prepare(..., forwarding='modern', forwarding_secret=...)`: Velocity `forwarding.secret` ve
+  Paper `config/paper-global.yml`; `legacy` Paper tarafında `spigot.yml` yazar.
+- `proxy_options` (ör. `{'advanced.login-ratelimit': 0}`) ve `server_options` (ör. `{'max-players': 200}`);
+  yönetilen bağlantı/forwarding anahtarları ezilemez, değerler yalnız tam sayı veya boolean olabilir.
+
+Botlar mod yüklü bir istemci değildir: Forge/Fabric mod listesi el sıkışması, gerçek dil dosyaları ve
+istemci davranışı taklit edilmez. Kullanım örneği: EnsModGuard `labtest/ensmodguard_lab.py`.
+
 # EnsLab
 
 EnsStudios tarafından geliştirilen, ajanların Minecraft eklentilerini çalıştırıp
