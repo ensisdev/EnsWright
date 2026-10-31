@@ -64,10 +64,16 @@ def _fabric_predicate(predicate, version):
     predicate = predicate.strip()
     if predicate in ("", "*"):
         return True
-    match = re.fullmatch(r"(>=|<=|>|<|=|~|\^)?\s*([0-9][0-9.xX*]*)(?:[-+].*)?", predicate)
+    match = re.fullmatch(r"(>=|<=|>|<|=|~|\^)?\s*([0-9][0-9.xX*]*)([-+].*)?", predicate)
     if not match:
         return None
-    op, raw = match.group(1) or "=", match.group(2)
+    op, raw, suffix = match.group(1) or "=", match.group(2), match.group(3) or ""
+    if suffix.startswith("-"):
+        # "1.21.4-" is a pre-release of 1.21.4: below the release, above 1.21.3. Releases never equal it.
+        target = parse_version(raw)
+        if target is None:
+            return None
+        return {">": version >= target, ">=": version >= target, "<": version < target, "<=": version < target}.get(op, False if op == "=" else None)
     if any(c in raw for c in "xX*"):
         prefix = [p for p in raw.split(".") if p not in ("x", "X", "*")]
         return list(version[:len(prefix)]) == [int(p) for p in prefix]

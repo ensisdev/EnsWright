@@ -98,6 +98,40 @@ MCP: `enslab_lint`, `enslab_smoke`, `enslab_java`.
   anahtarlar), `server_options` (`max-players` …), `forwarding='modern'` (Paper 1.13–1.18 `paper.yml`,
   1.19+ `paper-global.yml`; 1.13 öncesinde açık hata).
 
+## Gerçek sunucu kabulü (31 Ekim – 1 Kasım 2026)
+
+`scripts/acceptance_content.py` her satırda yeni bir sunucu hazırlar, içeriği yükler, yüklendiğini kanıtlar ve
+kapatır. Sonuçlar: `verification/v0.11/content-acceptance.json` — **22/23 satır geçti**.
+
+| Aile | Sürüm | İçerik |
+|---|---|---|
+| Paper | 1.8.8 (Java 8), 1.12.2, 1.16.5 (Java 16), 1.20.4, 1.21.4, 26.3 (Java 25) | LuckPerms / Chunky, data pack, Skript 2.13.2 / 2.14.3 / 2.17.1 |
+| Paper | 1.16.5 **negatif kontrol** | Java 17 ile derlenmiş Chunky reddedildi ve hata doğru plugine bağlandı |
+| Purpur, Pufferfish, Folia | 1.21.4, 1.20.4, 1.21.4 | Chunky (Folia uyumlu sürüm), data pack |
+| Vanilla | 1.13.2, 26.3 | Çoğul ve tekil klasörlü data pack'ler |
+| Fabric | 1.21.4, 26.3 | fabric-api, ferrite-core, data pack |
+| Quilt | 1.20.1 | QSL |
+| Forge | 1.8.9, 1.12.2 (Java 8, resmî installer), 1.20.1 | ferrite-core, data pack |
+| NeoForge | 1.21.4, 26.3 | ferrite-core, data pack |
+| Arclight (NeoForge) | 1.21.1 | Bukkit plugin'i (Chunky) hibrit sunucuda |
+| SpongeVanilla | 1.21.4 | Önerilen build |
+| Mohist | 1.20.1 | **Sağlayıcı kesintisi:** bütün indirmeler HTTP 500 / boş gövde; EnsLab sha256 ile reddetti |
+
+Bot dünya etkileşimi (`scripts/acceptance_bots.py`): Paper 1.8.8'de 9/9, 1.21.4'te 10/10 — resource pack teklifi
+(1.8'de `resource-pack-hash`), blok okuma, koyma, kırma ve sunucu onayı, sohbet, varlık görme, hasar animasyonu,
+1.21.4'te sunucu tarafı can düşüşü, kick nedeni.
+
+Kabul sırasında bulunan ve düzeltilen/belgelenen gerçek durumlar:
+
+- Java 9–16, Paperclip'in `Launcher-Agent-Class`'ını ASCII olmayan bir Windows yolundan yükleyemez
+  ("error loading java agent"); `start()` artık bunu açık bir hatayla bildirir.
+- Quilt installer'ı seçenek değerlerini boşlukta böler; runtime göreli `--install-dir=.` kullanır.
+- Modern Forge/NeoForge mod listesini konsola değil `logs/debug.log`'a yazar; smoke günlük dosyalarını da okur.
+- Folia `/datapack` ve `/function` konsol komutlarını devre dışı bırakır; data pack'ler Folia'da komutla doğrulanamaz.
+- Fabric `">1.21.4-"` gibi ön sürüm aralıkları 1.21.4'ü kapsar (gerçek Freecam bu biçimi kullanır).
+- Mohist'in yeni build'leri sayı yerine commit kimliği taşır.
+- Uzun yollarda Windows 260 karakter sınırı Fabric kütüphanelerini kopyalarken aşılabilir; çalışma dizinini kısa tutun.
+
 ## Sınırlar
 
 - En güncel yayımlanmış sürüm 26.3'tür; npm'deki son minecraft-protocol (1.68.0) en fazla 26.1 botu destekler.

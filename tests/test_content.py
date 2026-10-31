@@ -97,7 +97,9 @@ class ContentTests(unittest.TestCase):
     def test_version_range_matchers(self):
         v = (1, 21, 4)
         for spec, expected in [("*", True), ("1.21.4", True), (">=1.21", True), ("<1.21", False), ("~1.21.2", True), ("~1.20", False),
-                               ("1.21.x", True), ("1.20.x", False), ([">=1.22", "1.21.4"], True), (">=1.20 <1.21.4", False)]:
+                               ("1.21.x", True), ("1.20.x", False), ([">=1.22", "1.21.4"], True), (">=1.20 <1.21.4", False),
+                               (">1.21.4-", True), (">=1.21.4-", True), ("<1.21.4-", False), (">1.21.5-", False), ("<1.21.5-", True),
+                               ("1.21.4-alpha.1", False)]:
             self.assertEqual(fabric_matches(spec, v), expected, spec)
         for spec, expected in [("[1.21,1.22)", True), ("[1.20.1,1.21)", False), ("[1.21.4]", True), ("[1.21.5,)", False),
                                ("(,1.21.4]", True), ("[1.19,1.20),[1.21,)", True), ("1.21.4", None)]:
