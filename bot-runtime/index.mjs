@@ -1,6 +1,7 @@
 import {clickWithConfirmation} from './click.mjs';
 import {componentText as text} from './components.mjs';
 import {simplifyNbt, signLines, positionKey} from './sign.mjs';
+import {registerChannelName} from './protocol.mjs';
 import mineflayer from 'mineflayer';
 import mcProtocol from 'minecraft-protocol';
 import readline from 'node:readline';
@@ -36,7 +37,7 @@ function validChannels(channels) {
   return channels;
 }
 function registerChannels(bot, channels) {
-  if (channels.length) bot._client.write('custom_payload', {channel: 'minecraft:register', data: Buffer.from(channels.join('\0'), 'utf8')});
+  if (channels.length) bot._client.write('custom_payload', {channel: registerChannelName(bot.version), data: Buffer.from(channels.join('\0'), 'utf8')});
 }
 async function createBot(p) {
   if (!/^[A-Za-z0-9_]{1,16}$/.test(p.name) || bots.has(p.name)) throw new Error('Invalid or duplicate bot name');
@@ -47,6 +48,11 @@ async function createBot(p) {
   const channels = validChannels(p.channels);
   const options = {host, port: p.port, username: p.name, auth: 'offline', version: p.version || '1.21.4', hideErrors: true};
   if (p.brand != null) options.brand = p.brand;
+  // Handshake hostname only (proxy forced-host routing); the TCP connection still goes to the loopback host.
+  if (p.virtualHost != null) {
+    if (typeof p.virtualHost !== 'string' || !/^[a-z0-9.-]{1,64}$/.test(p.virtualHost)) throw new Error('virtualHost must be a lowercase hostname');
+    options.fakeHost = p.virtualHost;
+  }
   const bot = mineflayer.createBot(options);
   const entry = {bot, messages: [], connected: false, kick: null, signs: new Map(), signEditor: null}; bots.set(p.name, entry);
   bot.on('messagestr', text => { if (entry.messages.length === 1000) entry.messages.shift(); entry.messages.push(text); record('message', {player: p.name, text}); });

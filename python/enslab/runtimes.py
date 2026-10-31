@@ -216,14 +216,20 @@ def _proxy_lines(proxy_options):
         else:raise ValueError('Proxy option values must be booleans or integers 0..1e9: '+key)
         (sections.setdefault(section,[]) if section else top).append(line)
     return ''.join(top),''.join(f'[{section}]\n'+''.join(lines) for section,lines in sections.items())
-def _backend_forwarding(family,forwarding,secret,output):
+def _backend_forwarding(family,forwarding,secret,output,version):
     if forwarding=='none':return
     if family not in PAPER_LIKE:raise ValueError('Backend forwarding templates exist only for Paper-like servers')
     if forwarding=='legacy':(output/'spigot.yml').write_text('settings:\n  bungeecord: true\n',encoding='utf-8')
     else:
-        (output/'config').mkdir(exist_ok=True)
-        (output/'config'/'paper-global.yml').write_text('proxies:\n  velocity:\n    enabled: true\n    online-mode: false\n    secret: '+json.dumps(secret)+'\n',encoding='utf-8')
-def prepare(family,version,cache,output,*,accept_eula=False,plugins=(),mods=(),memory='1G',game_port=None,bootstrap=True,backends=None,forwarding='none',forwarding_secret=None,proxy_options=None,server_options=None,installer_java=None,**options):
+        parsed=re.fullmatch(r'(\d+)\.(\d+)(?:\.\d+)?',version)
+        minor=(int(parsed[1]),int(parsed[2])) if parsed else (99,0)
+        if minor<(1,13):raise ValueError('Velocity modern forwarding needs Paper 1.13+; use legacy forwarding for older backends')
+        if minor<(1,19):  # Paper kept proxy settings in paper.yml until the 1.19 configuration split.
+            (output/'paper.yml').write_text('settings:\n  velocity-support:\n    enabled: true\n    online-mode: false\n    secret: '+json.dumps(secret)+'\n',encoding='utf-8')
+        else:
+            (output/'config').mkdir(exist_ok=True)
+            (output/'config'/'paper-global.yml').write_text('proxies:\n  velocity:\n    enabled: true\n    online-mode: false\n    secret: '+json.dumps(secret)+'\n',encoding='utf-8')
+def prepare(family,version,cache,output,*,accept_eula=False,plugins=(),mods=(),memory='1G',game_port=None,bootstrap=True,backends=None,forwarding='none',forwarding_secret=None,proxy_options=None,server_options=None,installer_java=None,forced_hosts=None,**options):
     from .lab import unused_port
     family=canonical_family(family);spec=family_info(family)
     if not spec.get('proxy') and accept_eula is not True:raise LabError('EULA_REQUIRED','Explicit accept_eula=True is required for a prepared game server')
@@ -237,6 +243,11 @@ def prepare(family,version,cache,output,*,accept_eula=False,plugins=(),mods=(),m
     if forwarding=='modern' and (family not in ('velocity',*PAPER_LIKE)):raise ValueError('Modern forwarding is a Velocity → Paper-like template')
     if forwarding=='modern' and not (isinstance(forwarding_secret,str) and re.fullmatch(r'[A-Za-z0-9_-]{12,128}',forwarding_secret)):raise ValueError('Modern forwarding requires a shared forwarding_secret of 12..128 URL-safe characters')
     if proxy_options and family!='velocity':raise ValueError('proxy_options apply to Velocity only')
+    if forced_hosts:
+        if family!='velocity' or not isinstance(forced_hosts,dict) or len(forced_hosts)>32:raise ValueError('forced_hosts maps Velocity hostnames to backend names')
+        for host,targets in forced_hosts.items():
+            if not re.fullmatch(r'[a-z0-9.-]{1,64}',str(host)) or not isinstance(targets,list) or not targets or any(t not in (backends or {}) for t in targets):
+                raise ValueError('forced_hosts entries need a lowercase hostname and existing backend names: '+str(host))
     extra_proxy,proxy_tables=_proxy_lines(proxy_options)
     if server_options and spec.get('proxy'):raise ValueError('server_options apply to game servers, not proxies')
     extra_server=_server_lines(server_options)
@@ -269,7 +280,7 @@ def prepare(family,version,cache,output,*,accept_eula=False,plugins=(),mods=(),m
         if family=='velocity':
             entries=backends or {}
             server_lines=''.join(name+' = '+json.dumps(address)+'\n' for name,address in entries.items())
-            text=f'config-version = "2.7"\nbind = "127.0.0.1:{port}"\nonline-mode = false\nplayer-info-forwarding-mode = "{forwarding}"\nforwarding-secret-file = "forwarding.secret"\n'+extra_proxy+'[servers]\n'+server_lines+'try = '+json.dumps(list(entries))+'\n[forced-hosts]\n'+proxy_tables
+            text=f'config-version = "2.7"\nbind = "127.0.0.1:{port}"\nonline-mode = false\nplayer-info-forwarding-mode = "{forwarding}"\nforwarding-secret-file = "forwarding.secret"\n'+extra_proxy+'[servers]\n'+server_lines+'try = '+json.dumps(list(entries))+'\n[forced-hosts]\n'+''.join(json.dumps(h)+' = '+json.dumps(t)+'\n' for h,t in (forced_hosts or {}).items())+proxy_tables
             (output/'velocity.toml').write_text(text,encoding='utf-8')
             if forwarding=='modern':(output/'forwarding.secret').write_text(forwarding_secret,encoding='utf-8')
         if family in ('waterfall','bungeecord'):
@@ -279,7 +290,7 @@ def prepare(family,version,cache,output,*,accept_eula=False,plugins=(),mods=(),m
             (output/'modules.yml').write_text('version: 2\nmodules: []\n',encoding='utf-8')
     else:
         (output/'eula.txt').write_text('eula=true\n',encoding='utf-8')
-        _backend_forwarding(family,forwarding,forwarding_secret,output)
+        _backend_forwarding(family,forwarding,forwarding_secret,output,version)
         (output/'server.properties').write_text(f'server-ip=127.0.0.1\nserver-port={port}\nonline-mode=false\nspawn-protection=0\nview-distance=3\nsimulation-distance=3\nlevel-type={"minecraft:flat" if java_policy(family,version)>=17 else "FLAT"}\ngenerator-settings={{"layers":[{{"block":"minecraft:bedrock","height":1}}],"biome":"minecraft:plains","structures":{{"structures":{{}}}}}}\n'+extra_server,encoding='utf-8')
     if not spec.get('proxy') and re.fullmatch(r'1\.(?:[8-9]|1[0-2])(?:\.\d+)?',version):
         properties=output/'server.properties';text=properties.read_text();text=re.sub(r'generator-settings=.*', 'generator-settings=3;minecraft:bedrock,2*minecraft:dirt,minecraft:grass;1;',text);properties.write_text(text,encoding='utf-8')

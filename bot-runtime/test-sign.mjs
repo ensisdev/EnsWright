@@ -35,3 +35,12 @@ test('compound messages (non-JSON NBT components) render too', () => {
 test('translation lookup ignores inherited object keys', () => {
   assert.equal(renderComponent({translate: 'constructor'}, {}), 'constructor');
 });
+
+import {registerChannelName} from './protocol.mjs';
+test('legacy clients register channels through REGISTER, modern ones through minecraft:register', () => {
+  assert.equal(registerChannelName('1.8.8'), 'REGISTER');
+  assert.equal(registerChannelName('1.12.2'), 'REGISTER');
+  assert.equal(registerChannelName('1.13.2'), 'minecraft:register');
+  assert.equal(registerChannelName('1.21.4'), 'minecraft:register');
+  assert.equal(registerChannelName('26.1'), 'minecraft:register');
+});

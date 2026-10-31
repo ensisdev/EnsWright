@@ -51,11 +51,26 @@ class RuntimeTests(unittest.TestCase):
             self.assertIn('player-info-forwarding-mode = "modern"',toml);self.assertIn('kick-existing-players = true\n',toml)
             self.assertLess(toml.index('kick-existing-players'),toml.index('[servers]'))
             self.assertTrue(toml.endswith('[advanced]\nlogin-ratelimit = 0\n'),toml)
+            with patch('enslab.runtimes.resolve',return_value=self._artifact('velocity',jar)):
+                routed=prepare('velocity','3.4.0-SNAPSHOT',tmp/'cache',tmp/'routed',backends={'v18':'127.0.0.1:25001','v121':'127.0.0.1:25002'},
+                               forced_hosts={'v1-8-8.lab':['v18'],'v1-21-4.lab':['v121']},bootstrap=False)
+                with self.assertRaises(ValueError):prepare('velocity','3.4.0-SNAPSHOT',tmp/'cache',tmp/'bad-route',backends={'a':'127.0.0.1:1'},forced_hosts={'x.lab':['missing']},bootstrap=False)
+            self.assertIn('"v1-8-8.lab" = ["v18"]\n',(tmp/'routed'/'velocity.toml').read_text())
             self.assertEqual((tmp/'proxy'/'forwarding.secret').read_text(),secret);self.assertTrue(verify(proxy['manifest'])['passed'])
             with patch('enslab.runtimes.resolve',return_value=self._artifact('paper',jar)):
                 prepare('paper','1.21.4',tmp/'cache',tmp/'paper',accept_eula=True,forwarding='modern',forwarding_secret=secret,bootstrap=False)
             global_yml=(tmp/'paper'/'config'/'paper-global.yml').read_text()
             self.assertIn('enabled: true',global_yml);self.assertIn(json.dumps(secret),global_yml)
+    def test_modern_forwarding_follows_paper_configuration_history(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp=Path(tmp);jar=self.jar(tmp/'x.jar');secret='lab-secret-0123456789'
+            for version,expected in (('1.16.5','paper.yml'),('1.20.4','config/paper-global.yml')):
+                artifact={**self._artifact('paper',jar),'version':version}
+                with patch('enslab.runtimes.resolve',return_value=artifact):
+                    prepare('paper',version,tmp/'cache',tmp/version,accept_eula=True,forwarding='modern',forwarding_secret=secret,bootstrap=False)
+                self.assertIn(json.dumps(secret),(tmp/version/expected).read_text())
+            with patch('enslab.runtimes.resolve',return_value={**self._artifact('paper',jar),'version':'1.8.8'}):
+                with self.assertRaisesRegex(ValueError,'1.13'):prepare('paper','1.8.8',tmp/'cache',tmp/'old',accept_eula=True,forwarding='modern',forwarding_secret=secret,bootstrap=False)
     def test_forwarding_and_proxy_option_guards(self):
         with tempfile.TemporaryDirectory() as tmp:
             tmp=Path(tmp);jar=self.jar(tmp/'x.jar')

@@ -42,9 +42,11 @@ def modrinth(slug, version, loader, cache):
 # family, version, plugin slugs (Modrinth, loader), mod slugs (Modrinth, loader), datapack?, skript?, extra prepare options
 ROWS = [
     ("paper", "1.21.4", [("chunky", "paper")], [], True, True, {}),
-    ("paper", "1.8.8", [("chunky", "bukkit")], [], False, False, {}),
-    ("paper", "1.12.2", [], [], False, False, {}),
-    ("paper", "1.16.5", [("chunky", "paper")], [], True, False, {}),
+    ("paper", "1.8.8", [("luckperms", "bukkit")], [], False, False, {}),
+    ("paper", "1.12.2", [("luckperms", "bukkit")], [], False, False, {}),
+    ("paper", "1.16.5", [("luckperms", "bukkit")], [], True, False, {}),
+    # Negative control: Chunky 1.3.38 is listed for 1.16.5 but compiled for Java 17; the server must reject it.
+    ("paper", "1.16.5", [("chunky", "paper")], [], False, False, {"expect": "fail", "key": "paper-1.16.5-java17-plugin"}),
     ("paper", "1.20.4", [("chunky", "paper")], [], True, True, {}),
     ("purpur", "1.21.4", [("chunky", "paper")], [], True, False, {}),
     ("pufferfish", "1.20.4", [("chunky", "paper")], [], False, False, {}),
@@ -79,7 +81,9 @@ def main():
     summary_path = out / "summary.json"
     summary = json.loads(summary_path.read_text(encoding="utf-8")) if summary_path.exists() else {}
     for family, version, plugin_specs, mod_specs, with_pack, with_skript, extra in ROWS:
-        key = f"{family}-{version}"
+        extra = dict(extra)
+        key = extra.pop("key", f"{family}-{version}")
+        expect_fail = extra.pop("expect", None) == "fail"
         if only and key not in only:
             continue
         print(f"== {key}", flush=True)
@@ -102,7 +106,11 @@ def main():
             run_dir = out / "runs" / f"{key}-{int(time.time())}"
             report = smoke(family, version, cache, run_dir, accept_eula=True, plugins=plugins, mods=mods, datapacks=packs,
                            scripts=scripts, commands=commands, java_runtimes=java, server_options={"max-players": 20}, **extra)
-            summary[key] = {"passed": report["passed"], "build": report.get("build"), "startup_seconds": report.get("startup_seconds"),
+            attributed = [p for p in report["problems"] if p["attributed_to"]]
+            # A negative control passes only when the tool detects the failure and pins it on the right content.
+            verdict = (not report["passed"] and bool(attributed)) if expect_fail else report["passed"]
+            summary[key] = {"passed": verdict, "expected": "fail" if expect_fail else "pass", "build": report.get("build"),
+                            "startup_seconds": report.get("startup_seconds"), "attributed": [p["line"][:200] for p in attributed[:3]],
                             "checks": [(c["name"], c["passed"]) for c in report["checks"]], "skript": report.get("skript"),
                             "lint_errors": sum(len(l["errors"]) for l in report["lint"]), "report": str(run_dir / "smoke-report.json")}
         except Exception as error:
