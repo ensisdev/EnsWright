@@ -83,6 +83,8 @@ async function createBot(p) {
   bot.on('kicked', reason => { entry.kick = {reason: text(reason), raw: reason}; record('player.kicked', {player: p.name, reason: entry.kick.reason}); });
   bot.on('end', reason => { entry.connected = false; record('player.disconnect', {player: p.name, reason}); });
   bot.on('error', error => record('bot.error', {player: p.name, message: String(error)}));
+  // Server-sent hurt animations confirm damage on every protocol version, including ones without /data.
+  bot.on('entityHurt', entity => record('entity.hurt', {player: p.name, id: entity.id, name: entity.name}));
   bot._client.on('tile_entity_data', packet => {
     const data = simplifyNbt(packet.nbtData);
     if (data && (data.front_text || data.back_text)) {

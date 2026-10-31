@@ -1,0 +1,107 @@
+[
+  {
+    "version": "1.8.8",
+    "checks": [
+      {
+        "name": "Server resource pack offer is captured with URL and hash",
+        "passed": true,
+        "detail": "{'url': 'https://example.invalid/lab-pack.zip', 'hash': '0123456789abcdef0123456789abcdef01234567', 'forced': None, 'prompt': None, 'offeredAt': 1793480665794}"
+      },
+      {
+        "name": "World block under the bot is readable",
+        "passed": true,
+        "detail": "{'name': 'grass', 'position': {'x': 309, 'y': 3, 'z': -571}, 'properties': {'snowy': 'false'}}"
+      },
+      {
+        "name": "Placing a held block puts it in the world",
+        "passed": true,
+        "detail": "{'placed': {'name': 'planks', 'position': {'x': 310, 'y': 4, 'z': -571}, 'properties': {}}}"
+      },
+      {
+        "name": "Digging a block removes it",
+        "passed": true,
+        "detail": "{'dug': 'planks', 'now': {'name': 'air', 'position': {'x': 310, 'y': 4, 'z': -571}, 'properties': {}}}"
+      },
+      {
+        "name": "Server confirms the break (no ghost block)",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "Plain chat reaches the server",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "Summoned entity is visible to the bot",
+        "passed": true,
+        "detail": "{'id': 908, 'name': 'Pig', 'type': 'mob', 'username': None, 'position': {'x': 311.5, 'y': 4, 'z': -570.5}, 'distance': 2}"
+      },
+      {
+        "name": "Bot observes the hurt animation of the entity it attacked",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "Kick reason is recorded",
+        "passed": true,
+        "detail": "{'reason': 'lab-kick-reason'}"
+      }
+    ]
+  },
+  {
+    "version": "1.21.4",
+    "checks": [
+      {
+        "name": "Server resource pack offer is captured with URL and hash",
+        "passed": true,
+        "detail": "{'url': 'https://example.invalid/lab-pack.zip', 'hash': '0123456789abcdef0123456789abcdef01234567', 'forced': False, 'prompt': None, 'offeredAt': 1793480614559}"
+      },
+      {
+        "name": "World block under the bot is readable",
+        "passed": true,
+        "detail": "{'name': 'bedrock', 'position': {'x': -1, 'y': -64, 'z': -6}, 'properties': {}}"
+      },
+      {
+        "name": "Placing a held block puts it in the world",
+        "passed": true,
+        "detail": "{'placed': {'name': 'oak_planks', 'position': {'x': 0, 'y': -63, 'z': -6}, 'properties': {}}}"
+      },
+      {
+        "name": "Digging a block removes it",
+        "passed": true,
+        "detail": "{'dug': 'oak_planks', 'now': {'name': 'air', 'position': {'x': 0, 'y': -63, 'z': -6}, 'properties': {}}}"
+      },
+      {
+        "name": "Server confirms the break (no ghost block)",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "Plain chat reaches the server",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "Summoned entity is visible to the bot",
+        "passed": true,
+        "detail": "{'id': 24, 'name': 'pig', 'type': 'animal', 'username': None, 'position': {'x': 1.5, 'y': -63, 'z': -5.5}, 'distance': 2}"
+      },
+      {
+        "name": "Bot observes the hurt animation of the entity it attacked",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "Attack damaged the entity (server-side health below 10)",
+        "passed": true,
+        "detail": "entity data: 9.0f"
+      },
+      {
+        "name": "Kick reason is recorded",
+        "passed": true,
+        "detail": "{'reason': 'lab-kick-reason'}"
+      }
+    ]
+  }
+]

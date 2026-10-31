@@ -1,0 +1,654 @@
+{
+  "date": "2026-10-31/11-01",
+  "rows": {
+    "paper-1.21.4": {
+      "passed": true,
+      "expected": "pass",
+      "build": "232",
+      "skript": "2.14.3",
+      "startup_seconds": 66,
+      "checks": [
+        [
+          "Server reached its ready line",
+          true
+        ],
+        [
+          "Plugin Chunky is listed by the server",
+          true
+        ],
+        [
+          "Plugin Skript is listed by the server",
+          true
+        ],
+        [
+          "Data pack lab_datapack_1_21_4.zip is enabled",
+          true
+        ],
+        [
+          "Skript lab.sk loaded without parse errors",
+          true
+        ],
+        [
+          "Command `function lab:hello` matches /lab-datapack-ok/",
+          true
+        ],
+        [
+          "Command `labping` matches /lab-skript-pong/",
+          true
+        ],
+        [
+          "No log problems attributed to the supplied content",
+          true
+        ]
+      ],
+      "error": null,
+      "blocked": null,
+      "note": null,
+      "attributed": []
+    },
+    "paper-1.8.8": {
+      "passed": true,
+      "expected": "pass",
+      "build": "445",
+      "skript": null,
+      "startup_seconds": 12.6,
+      "checks": [
+        [
+          "Server reached its ready line",
+          true
+        ],
+        [
+          "Plugin LuckPerms is listed by the server",
+          true
+        ],
+        [
+          "No log problems attributed to the supplied content",
+          true
+        ]
+      ],
+      "error": null,
+      "blocked": null,
+      "note": null,
+      "attributed": []
+    },
+    "paper-1.12.2": {
+      "passed": true,
+      "expected": "pass",
+      "build": "1620",
+      "skript": null,
+      "startup_seconds": 17.9,
+      "checks": [
+        [
+          "Server reached its ready line",
+          true
+        ],
+        [
+          "No log problems attributed to the supplied content",
+          true
+        ]
+      ],
+      "error": null,
+      "blocked": null,
+      "note": null,
+      "attributed": []
+    },
+    "paper-1.16.5": {
+      "passed": true,
+      "expected": "pass",
+      "build": "794",
+      "skript": null,
+      "startup_seconds": 29.1,
+      "checks": [
+        [
+          "Server reached its ready line",
+          true
+        ],
+        [
+          "Plugin LuckPerms is listed by the server",
+          true
+        ],
+        [
+          "Data pack lab_datapack_1_16_5.zip is enabled",
+          true
+        ],
+        [
+          "Command `function lab:hello` matches /lab-datapack-ok/",
+          true
+        ],
+        [
+          "No log problems attributed to the supplied content",
+          true
+        ]
+      ],
+      "error": null,
+      "blocked": null,
+      "note": "run from an ASCII path: Java 16 cannot load Paperclip agent from a non-ASCII path",
+      "attributed": []
+    },
+    "paper-1.20.4": {
+      "passed": true,
+      "expected": "pass",
+      "build": "499",
+      "skript": "2.13.2",
+      "startup_seconds": 49.5,
+      "checks": [
+        [
+          "Server reached its ready line",
+          true
+        ],
+        [
+          "Plugin Chunky is listed by the server",
+          true
+        ],
+        [
+          "Plugin Skript is listed by the server",
+          true
+        ],
+        [
+          "Data pack lab_datapack_1_20_4.zip is enabled",
+          true
+        ],
+        [
+          "Skript lab.sk loaded without parse errors",
+          true
+        ],
+        [
+          "Command `function lab:hello` matches /lab-datapack-ok/",
+          true
+        ],
+        [
+          "Command `labping` matches /lab-skript-pong/",
+          true
+        ],
+        [
+          "No log problems attributed to the supplied content",
+          true
+        ]
+      ],
+      "error": null,
+      "blocked": null,
+      "note": null,
+      "attributed": []
+    },
+    "purpur-1.21.4": {
+      "passed": true,
+      "expected": "pass",
+      "build": "2416",
+      "skript": null,
+      "startup_seconds": 47.6,
+      "checks": [
+        [
+          "Server reached its ready line",
+          true
+        ],
+        [
+          "Plugin Chunky is listed by the server",
+          true
+        ],
+        [
+          "Data pack lab_datapack_1_21_4.zip is enabled",
+          true
+        ],
+        [
+          "Command `function lab:hello` matches /lab-datapack-ok/",
+          true
+        ],
+        [
+          "No log problems attributed to the supplied content",
+          true
+        ]
+      ],
+      "error": null,
+      "blocked": null,
+      "note": null,
+      "attributed": []
+    },
+    "pufferfish-1.20.4": {
+      "passed": true,
+      "expected": "pass",
+      "build": "52",
+      "skript": null,
+      "startup_seconds": 20.5,
+      "checks": [
+        [
+          "Server reached its ready line",
+          true
+        ],
+        [
+          "Plugin Chunky is listed by the server",
+          true
+        ],
+        [
+          "No log problems attributed to the supplied content",
+          true
+        ]
+      ],
+      "error": null,
+      "blocked": null,
+      "note": null,
+      "attributed": []
+    },
+    "folia-1.21.4": {
+      "passed": true,
+      "expected": "pass",
+      "build": "6",
+      "skript": null,
+      "startup_seconds": 23,
+      "checks": [
+        [
+          "Server reached its ready line",
+          true
+        ],
+        [
+          "Plugin Chunky is listed by the server",
+          true
+        ],
+        [
+          "No log problems attributed to the supplied content",
+          true
+        ]
+      ],
+      "error": null,
+      "blocked": null,
+      "note": null,
+      "attributed": []
+    },
+    "paper-26.3": {
+      "passed": true,
+      "expected": "pass",
+      "build": "235",
+      "skript": "2.17.1",
+      "startup_seconds": 21,
+      "checks": [
+        [
+          "Server reached its ready line",
+          true
+        ],
+        [
+          "Plugin Skript is listed by the server",
+          true
+        ],
+        [
+          "Data pack lab_datapack_26_3.zip is enabled",
+          true
+        ],
+        [
+          "Skript lab.sk loaded without parse errors",
+          true
+        ],
+        [
+          "Command `function lab:hello` matches /lab-datapack-ok/",
+          true
+        ],
+        [
+          "Command `labping` matches /lab-skript-pong/",
+          true
+        ],
+        [
+          "No log problems attributed to the supplied content",
+          true
+        ]
+      ],
+      "error": null,
+      "blocked": null,
+      "note": null,
+      "attributed": []
+    },
+    "vanilla-26.3": {
+      "passed": true,
+      "expected": "pass",
+      "build": "26.3",
+      "skript": null,
+      "startup_seconds": 9.8,
+      "checks": [
+        [
+          "Server reached its ready line",
+          true
+        ],
+        [
+          "Data pack lab_datapack_26_3.zip is enabled",
+          true
+        ],
+        [
+          "Command `function lab:hello` matches /lab-datapack-ok/",
+          true
+        ],
+        [
+          "No log problems attributed to the supplied content",
+          true
+        ]
+      ],
+      "error": null,
+      "blocked": null,
+      "note": null,
+      "attributed": []
+    },
+    "paper-1.16.5-java17-plugin": {
+      "passed": true,
+      "expected": "fail",
+      "build": "794",
+      "skript": null,
+      "startup_seconds": 21.1,
+      "checks": [
+        [
+          "Server reached its ready line",
+          true
+        ],
+        [
+          "Plugin Chunky is listed by the server",
+          false
+        ],
+        [
+          "No log problems attributed to the supplied content",
+          false
+        ]
+      ],
+      "error": null,
+      "blocked": null,
+      "note": null,
+      "attributed": [
+        "[20:40:54 ERROR]: Could not load 'plugins\\000-Chunky-1.3.38.jar' in folder 'plugins'",
+        "org.bukkit.plugin.InvalidPluginException: java.lang.UnsupportedClassVersionError: org/popcraft/chunky/ChunkyBukkit has been compiled by a more recent version of the Java Runtime (class file version 61"
+      ]
+    },
+    "vanilla-1.13.2": {
+      "passed": true,
+      "expected": "pass",
+      "build": "1.13.2",
+      "skript": null,
+      "startup_seconds": 8.9,
+      "checks": [
+        [
+          "Server reached its ready line",
+          true
+        ],
+        [
+          "Data pack lab_datapack_1_13_2.zip is enabled",
+          true
+        ],
+        [
+          "Command `function lab:hello` matches /lab-datapack-ok/",
+          true
+        ],
+        [
+          "No log problems attributed to the supplied content",
+          true
+        ]
+      ],
+      "error": null,
+      "blocked": null,
+      "note": null,
+      "attributed": []
+    },
+    "fabric-1.21.4": {
+      "passed": true,
+      "expected": "pass",
+      "build": "0.20.1+installer.1.1.2",
+      "skript": null,
+      "startup_seconds": 22.1,
+      "checks": [
+        [
+          "Server reached its ready line",
+          true
+        ],
+        [
+          "Mod fabric-api appears in the loader log",
+          true
+        ],
+        [
+          "Mod ferritecore appears in the loader log",
+          true
+        ],
+        [
+          "Data pack lab_datapack_1_21_4.zip is enabled",
+          true
+        ],
+        [
+          "Command `function lab:hello` matches /lab-datapack-ok/",
+          true
+        ],
+        [
+          "No log problems attributed to the supplied content",
+          true
+        ]
+      ],
+      "error": null,
+      "blocked": null,
+      "note": null,
+      "attributed": []
+    },
+    "fabric-26.3": {
+      "passed": true,
+      "expected": "pass",
+      "build": "0.20.1+installer.1.1.2",
+      "skript": null,
+      "startup_seconds": 14.7,
+      "checks": [
+        [
+          "Server reached its ready line",
+          true
+        ],
+        [
+          "Mod fabric-api appears in the loader log",
+          true
+        ],
+        [
+          "No log problems attributed to the supplied content",
+          true
+        ]
+      ],
+      "error": null,
+      "blocked": null,
+      "note": null,
+      "attributed": []
+    },
+    "quilt-1.20.1": {
+      "passed": true,
+      "expected": "pass",
+      "build": "0.30.2+installer.0.15.1",
+      "skript": null,
+      "startup_seconds": 58.2,
+      "checks": [
+        [
+          "Server reached its ready line",
+          true
+        ],
+        [
+          "No log problems attributed to the supplied content",
+          true
+        ]
+      ],
+      "error": null,
+      "blocked": null,
+      "note": null,
+      "attributed": []
+    },
+    "forge-1.20.1": {
+      "passed": true,
+      "expected": "pass",
+      "build": "47.4.28",
+      "skript": null,
+      "startup_seconds": 40.9,
+      "checks": [
+        [
+          "Server reached its ready line",
+          true
+        ],
+        [
+          "Mod ferritecore appears in the loader log",
+          true
+        ],
+        [
+          "Data pack lab_datapack_1_20_1.zip is enabled",
+          true
+        ],
+        [
+          "Command `function lab:hello` matches /lab-datapack-ok/",
+          true
+        ],
+        [
+          "No log problems attributed to the supplied content",
+          true
+        ]
+      ],
+      "error": null,
+      "blocked": null,
+      "note": null,
+      "attributed": []
+    },
+    "forge-1.12.2": {
+      "passed": true,
+      "expected": "pass",
+      "build": "14.23.5.2859",
+      "skript": null,
+      "startup_seconds": 9.1,
+      "checks": [
+        [
+          "Server reached its ready line",
+          true
+        ],
+        [
+          "No log problems attributed to the supplied content",
+          true
+        ]
+      ],
+      "error": null,
+      "blocked": null,
+      "note": null,
+      "attributed": []
+    },
+    "forge-1.8.9": {
+      "passed": true,
+      "expected": "pass",
+      "build": "11.15.1.2318",
+      "skript": null,
+      "startup_seconds": 8.4,
+      "checks": [
+        [
+          "Server reached its ready line",
+          true
+        ],
+        [
+          "No log problems attributed to the supplied content",
+          true
+        ]
+      ],
+      "error": null,
+      "blocked": null,
+      "note": null,
+      "attributed": []
+    },
+    "neoforge-1.21.4": {
+      "passed": true,
+      "expected": "pass",
+      "build": "21.4.161",
+      "skript": null,
+      "startup_seconds": 33.6,
+      "checks": [
+        [
+          "Server reached its ready line",
+          true
+        ],
+        [
+          "Mod ferritecore appears in the loader log",
+          true
+        ],
+        [
+          "Data pack lab_datapack_1_21_4.zip is enabled",
+          true
+        ],
+        [
+          "Command `function lab:hello` matches /lab-datapack-ok/",
+          true
+        ],
+        [
+          "No log problems attributed to the supplied content",
+          true
+        ]
+      ],
+      "error": null,
+      "blocked": null,
+      "note": null,
+      "attributed": []
+    },
+    "neoforge-26.3": {
+      "passed": true,
+      "expected": "pass",
+      "build": "26.3.0.100",
+      "skript": null,
+      "startup_seconds": 22.8,
+      "checks": [
+        [
+          "Server reached its ready line",
+          true
+        ],
+        [
+          "No log problems attributed to the supplied content",
+          true
+        ]
+      ],
+      "error": null,
+      "blocked": null,
+      "note": null,
+      "attributed": []
+    },
+    "mohist-1.20.1": {
+      "passed": false,
+      "expected": "pass",
+      "build": null,
+      "skript": null,
+      "startup_seconds": null,
+      "checks": [],
+      "error": "LabError: mohist-1.20.1-b562929a2a69aed40a99293d84d7c210bc811705.jar",
+      "blocked": "provider-outage",
+      "note": "2026-10-31 23:5x: every Mohist 1.20.1 download (Jenkins build 824/923 via url and originUrl, latest GitHub builds) answered HTTP 500 or an empty/97-byte body; EnsLab rejected it by sha256 instead of booting a broken JAR",
+      "attributed": []
+    },
+    "arclight-1.21.1": {
+      "passed": true,
+      "expected": "pass",
+      "build": "FeudalKings/1.0.1",
+      "skript": null,
+      "startup_seconds": 108.6,
+      "checks": [
+        [
+          "Server reached its ready line",
+          true
+        ],
+        [
+          "Plugin Chunky is listed by the server",
+          true
+        ],
+        [
+          "No log problems attributed to the supplied content",
+          true
+        ]
+      ],
+      "error": null,
+      "blocked": null,
+      "note": null,
+      "attributed": []
+    },
+    "spongevanilla-1.21.4": {
+      "passed": true,
+      "expected": "pass",
+      "build": "1.21.4-14.0.0",
+      "skript": null,
+      "startup_seconds": 78,
+      "checks": [
+        [
+          "Server reached its ready line",
+          true
+        ],
+        [
+          "No log problems attributed to the supplied content",
+          true
+        ]
+      ],
+      "error": null,
+      "blocked": null,
+      "note": null,
+      "attributed": []
+    }
+  }
+}

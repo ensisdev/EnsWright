@@ -33,7 +33,7 @@ def main():
     java = jdks.runtimes(cache, (8, 17, 21, 25))
     port = __import__("enslab.lab", fromlist=["unused_port"]).unused_port()
     prepared = runtimes.prepare("paper", args.version, cache, out / "server", accept_eula=True, game_port=port,
-                                server_options={"resource-pack": "https://example.invalid/lab-pack.zip", "resource-pack-sha1": PACK_HASH,
+                                server_options={"resource-pack": "https://example.invalid/lab-pack.zip", "resource-pack-sha1": PACK_HASH, "resource-pack-hash": PACK_HASH,
                                                 "gamemode": "survival", "max-players": 10})
     (out / "server/bukkit.yml").write_text("settings:\n  connection-throttle: -1\n", encoding="utf-8")
     lab = Lab(out / "lab", java=java["21"])
@@ -56,37 +56,43 @@ def main():
 
         state = bots.call("player.state", player="Builder")
         x, y, z = (int(state["position"][k] // 1) for k in ("x", "y", "z"))
-        below = bots.call("world.block", player="Builder", x=x, y=y - 1, z=z)
+        below = until(lambda: bots.call("world.block", player="Builder", x=x, y=y - 1, z=z), 10)
         check("World block under the bot is readable", below and below["name"] not in ("air", None), below)
 
-        target = (x + 1, y - 1, z)
-        before = bots.call("world.block", player="Builder", x=target[0], y=target[1], z=target[2])
+        # The lab flat world is a single bedrock layer, so place a block on it first and dig that one.
+        legacy = tuple(int(v) for v in args.version.split(".")[:2]) < (1, 13)
+        plank = "planks" if legacy else "oak_planks"  # 1.8–1.12 used data values instead of per-wood item ids
+        console(f"give Builder minecraft:{plank} 4")
+        until(lambda: any(i["material"] == plank for i in bots.call("inventory.snapshot", player="Builder")["items"]), 10)
+        bots.call("player.equip", player="Builder", item=plank)
+        placed = bots.call("player.place", player="Builder", x=x + 1, y=y - 1, z=z, face="up")
+        check("Placing a held block puts it in the world", placed["placed"] and placed["placed"]["name"] == plank, placed)
+        target = (x + 1, y, z)
         dug = bots.call("player.dig", player="Builder", x=target[0], y=target[1], z=target[2])
         check("Digging a block removes it", dug["now"] is None or dug["now"]["name"] == "air", dug)
-        check("Server saw the block break (no ghost block)", until(lambda: (bots.call("world.block", player="Builder", x=target[0], y=target[1], z=target[2]) or {}).get("name") == "air", 5), before)
-
-        console("give Builder minecraft:oak_planks 4")
-        until(lambda: any(i["material"] == "oak_planks" for i in bots.call("inventory.snapshot", player="Builder")["items"]), 10)
-        bots.call("player.equip", player="Builder", item="oak_planks")
-        placed = bots.call("player.place", player="Builder", x=target[0], y=target[1] - 1, z=target[2], face="up")
-        check("Placing a held block puts it in the world", placed["placed"] and placed["placed"]["name"] == "oak_planks", placed)
+        check("Server confirms the break (no ghost block)", until(lambda: (bots.call("world.block", player="Builder", x=target[0], y=target[1], z=target[2]) or {}).get("name") == "air", 5))
 
         bots.call("player.chat", player="Builder", message="lab-chat-ok")
         check("Plain chat reaches the server", until(lambda: "lab-chat-ok" in log.read_text(encoding="utf-8", errors="replace"), 10))
 
-        console("execute at Builder run summon minecraft:pig ~2 ~ ~ {NoAI:1b}")
-        pig = until(lambda: next((e for e in bots.call("entities.nearby", player="Builder", radius=8) if e["name"] == "pig"), None), 10)
+        console("execute Builder ~ ~ ~ summon Pig ~2 ~ ~ {NoAI:1}" if legacy else "execute at Builder run summon minecraft:pig ~2 ~ ~ {NoAI:1b}")
+        pig = until(lambda: next((e for e in bots.call("entities.nearby", player="Builder", radius=8) if (e["name"] or "").lower() == "pig"), None), 10)
         check("Summoned entity is visible to the bot", pig, pig)
         if pig:
             bots.call("player.attack", player="Builder", entityId=pig["id"])
+            hurt = until(lambda: any(e["type"] == "entity.hurt" and e["data"]["id"] == pig["id"] for e in bots.call("events")["events"]), 10)
+            check("Bot observes the hurt animation of the entity it attacked", hurt)
             time.sleep(1)
             mark = len(log.read_text(encoding="utf-8", errors="replace"))
-            console("data get entity @e[type=minecraft:pig,limit=1,sort=nearest] Health")
-            reading = until(lambda: re.search(r"entity data: ([0-9.]+)f", log.read_text(encoding="utf-8", errors="replace")[mark:]), 10)
-            check("Attack damaged the entity (server-side health below 10)", reading and float(reading.group(1)) < 10, reading and reading.group(0))
+            if not legacy:
+                console("data get entity @e[type=minecraft:pig,limit=1,sort=nearest] Health")
+            plain = lambda: re.sub(r"\x1b\[[0-9;]*m", "", log.read_text(encoding="utf-8", errors="replace")[mark:])
+            reading = until(lambda: re.search(r"entity data: ([0-9.]+)f", plain()), 10)
+            if not legacy:  # /data does not exist before 1.13
+                check("Attack damaged the entity (server-side health below 10)", reading and float(reading.group(1)) < 10, reading and reading.group(0))
 
         console("kick Builder lab-kick-reason")
-        kicked = until(lambda: bots.call("player.state", player="Builder")["kick"], 10)
+        kicked = until(lambda: bots.call("player.state", player="Builder")["kick"], 20)  # 1.8 servers apply console kicks with a delay
         check("Kick reason is recorded", kicked and "lab-kick-reason" in kicked["reason"], kicked)
     except Exception as error:
         check("Bot acceptance completed", False, f"{type(error).__name__}: {error}")
