@@ -41,10 +41,13 @@ def serve(root, java):
         ("enslab_experiment", "Build and test candidate edits in isolated source copies, compare JMH evidence, never merge", {"plan": {"type": "object"}, "output": {"type": "string"}}, ["plan", "output"]),
         ("enslab_mutations", "Evaluate explicit mutation patches against behavior tests", {"plan": {"type": "object"}, "output": {"type": "string"}}, ["plan", "output"]),
         ("enslab_spark", "Read a local canonical spark JSON or binary/gzip sparkprofile and rank sampled hotspots", {"path": {"type": "string"}, "package_prefix": {"type": "string"}}, ["path"]),
-        ("enslab_provision", "Resolve version-pinned Paper/Purpur/Folia/Velocity/Waterfall/Vanilla/Fabric artifacts or prepare a Fabric client; runtime prepare/start is in enslab_profiler", {"kind": {"enum": ["paper", "purpur", "leaf", "folia", "velocity", "bungeecord", "spigot", "craftbukkit", "bukkit", "waterfall", "vanilla", "fabric", "client"]}, "options": {"type": "object"}}, ["kind", "options"]),
+        ("enslab_provision", "Resolve version-pinned server artifacts (Paper family, proxies, Vanilla, Fabric, Forge, NeoForge, Quilt, hybrids, Sponge) or prepare a Fabric client; runtime prepare/start is in enslab_profiler", {"kind": {"enum": ["forge", "neoforge", "quilt", "pufferfish", "mohist", "arclight", "spongevanilla", "paper", "purpur", "leaf", "folia", "velocity", "bungeecord", "spigot", "craftbukkit", "bukkit", "waterfall", "vanilla", "fabric", "client"]}, "options": {"type": "object"}}, ["kind", "options"]),
         ("enslab_explore", "Explore occupied menu slots in fresh mock sessions with explicit limits", {"runtime_jar": {"type": "string"}, "plugins": {"type": "array"}, "commands": {"type": "array"}, "max_states": {"type": "integer"}}, ["runtime_jar", "plugins", "commands"]),
         ("enslab_visual", "Compare PNG screenshots with explicit masks and thresholds (Pillow optional extra)", {"expected": {"type": "string"}, "actual": {"type": "string"}, "options": {"type": "object"}}, ["expected", "actual"]),
         ("enslab_http_fixture", "Start a local HTTP dependency fixture with delays, status failures and disconnects; owned until MCP exits", {"responses": {"type": "array", "items": {"type": "object"}}}, ["responses"]),
+        ("enslab_lint", "Static checks for a plugin/mod JAR, data or resource pack, Skript script, .mcfunction, YAML or JSON against an optional target version and server family", {"path": {"type": "string"}, "version": {"type": "string"}, "family": {"type": "string"}, "cache": {"type": "string"}}, ["path"]),
+        ("enslab_smoke", "Boot a real server of any family/version with plugins, mods, data packs, Skript scripts and config files; verify they loaded, run console commands with expected output, then stop. Accepts the Minecraft EULA for that local server only when accept_eula is true", {"family": {"type": "string"}, "version": {"type": "string"}, "cache": {"type": "string"}, "output": {"type": "string"}, "accept_eula": {"type": "boolean"}, "options": {"type": "object"}}, ["family", "version", "cache", "output", "accept_eula"]),
+        ("enslab_java", "Download checksum-verified Eclipse Temurin JDKs (8, 11, 16, 17, 21, 25) for running old and new server versions", {"majors": {"type": "array", "items": {"type": "integer"}}, "cache": {"type": "string"}}, ["majors", "cache"]),
     ]:
         tools.append({"name": name, "description": description,
             "inputSchema": {"type": "object", "properties": properties, "required": required}})
@@ -137,6 +140,18 @@ def serve(root, java):
                         elif name == "enslab_visual":
                             from .visual import compare_images
                             value = compare_images(args["expected"], args["actual"], **args.get("options", {}))
+                        elif name == "enslab_lint":
+                            from .content import lint
+                            value = lint(args["path"], version=args.get("version"), family=args.get("family"), cache=args.get("cache"))
+                        elif name == "enslab_smoke":
+                            from .content_runtime import smoke
+                            from .jdks import runtimes as jdk_runtimes
+                            options = dict(args.get("options", {}))
+                            options.setdefault("java_runtimes", jdk_runtimes(args["cache"]))
+                            value = smoke(args["family"], args["version"], args["cache"], args["output"], accept_eula=args["accept_eula"] is True, **options)
+                        elif name == "enslab_java":
+                            from .jdks import provision as provision_java
+                            value = {"jdks": [provision_java(int(m), args["cache"]) for m in args["majors"]]}
                         elif name == "enslab_http_fixture":
                             fixture = lab.http_fixture(args["responses"])
                             value = {"url": fixture.url, "lifetime": "until Lab/MCP shutdown"}

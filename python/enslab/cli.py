@@ -53,7 +53,7 @@ def main():
     gate = commands.add_parser("gate")
     gate.add_argument("before"); gate.add_argument("after"); gate.add_argument("--max-regression",type=float,default=.05)
     provision = commands.add_parser("provision")
-    provision.add_argument("kind", choices=["paper", "purpur", "leaf", "folia", "velocity", "bungeecord", "spigot", "craftbukkit", "bukkit", "waterfall", "vanilla", "fabric", "client"])
+    provision.add_argument("kind", choices=["forge", "neoforge", "quilt", "pufferfish", "mohist", "arclight", "spongevanilla", "paper", "purpur", "leaf", "folia", "velocity", "bungeecord", "spigot", "craftbukkit", "bukkit", "waterfall", "vanilla", "fabric", "client"])
     provision.add_argument("--jar")
     provision.add_argument("--build-java")
     provision.add_argument("--build",default="latest")
