@@ -1,0 +1,18 @@
+{
+  "schema": "enslab.orchestration-acceptance/v1",
+  "passed": true,
+  "mcp_tools": 23,
+  "checks": [
+    "correct-ledger",
+    "injected-duplicate-detected",
+    "real-git-first-bad",
+    "repository-preserved",
+    "historical-jmh-gate",
+    "mcp-profiles-and-gate"
+  ],
+  "limits": [
+    "No new JVM/Paper/Fabric run on this host",
+    "Ledger is a Python fixture, not Vault acceptance",
+    "JMH gate reuses historical 0.2 measurements"
+  ]
+}

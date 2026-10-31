@@ -1,0 +1,113 @@
+{
+  "passed": true,
+  "menu": {
+    "title": "{\"type\":\"string\",\"value\":\"EnsLab Market\"}",
+    "size": 63,
+    "source": "protocol-bot",
+    "windowId": 1,
+    "items": [
+      {
+        "slot": 13,
+        "material": "diamond_sword",
+        "amount": 1,
+        "name": {
+          "type": "compound",
+          "value": {
+            "extra": {
+              "type": "list",
+              "value": {
+                "type": "string",
+                "value": [
+                  "Special Sword"
+                ]
+              }
+            },
+            "text": {
+              "type": "string",
+              "value": ""
+            }
+          }
+        },
+        "components": [
+          {
+            "type": "custom_name",
+            "data": {
+              "type": "compound",
+              "value": {
+                "extra": {
+                  "type": "list",
+                  "value": {
+                    "type": "string",
+                    "value": [
+                      "Special Sword"
+                    ]
+                  }
+                },
+                "text": {
+                  "type": "string",
+                  "value": ""
+                }
+              }
+            }
+          },
+          {
+            "type": "lore",
+            "data": [
+              {
+                "type": "compound",
+                "value": {
+                  "extra": {
+                    "type": "list",
+                    "value": {
+                      "type": "string",
+                      "value": [
+                        "Price: 1000"
+                      ]
+                    }
+                  },
+                  "text": {
+                    "type": "string",
+                    "value": ""
+                  }
+                }
+              },
+              {
+                "type": "compound",
+                "value": {
+                  "extra": {
+                    "type": "list",
+                    "value": {
+                      "type": "string",
+                      "value": [
+                        "Click to purchase"
+                      ]
+                    }
+                  },
+                  "text": {
+                    "type": "string",
+                    "value": ""
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "slotScope": "full protocol window including player inventory"
+  },
+  "messages": [
+    "EnsLabBot joined the game",
+    "Purchase accepted",
+    "Market closed"
+  ],
+  "player_items": [
+    {
+      "slot": 0,
+      "material": "DIAMOND_SWORD",
+      "amount": 1,
+      "enchantments": {},
+      "pdcKeys": []
+    }
+  ]
+}

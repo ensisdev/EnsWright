@@ -1,0 +1,1 @@
+{"action":"analyze.behavior","arguments":{"jar":"dist/EnsLab-Fixture.jar","source":"fixture-plugin/src","package_prefix":"dev.ensisdev."}}

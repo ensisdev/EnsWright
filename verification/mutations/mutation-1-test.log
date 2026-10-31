@@ -1,0 +1,3 @@
+Exception in thread "main" java.lang.AssertionError: Input -100: 1 != 0
+	at dev.ensisdev.enslab.example.BehaviorCheck.check(BehaviorCheck.java:17)
+	at dev.ensisdev.enslab.example.BehaviorCheck.main(BehaviorCheck.java:9)

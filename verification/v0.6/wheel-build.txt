@@ -1,0 +1,9 @@
+Processing ./.
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: enslab
+  Building wheel for enslab (pyproject.toml): started
+  Building wheel for enslab (pyproject.toml): finished with status 'done'
+  Created wheel for enslab: filename=enslab-0.6.0-py3-none-any.whl size=134601 sha256=3647f9dc8d43d3debac0846aae1d0094d24b17a600d01b69abd3074f04725039
+  Stored in directory: /tmp/pip-ephem-wheel-cache-35ishcog/wheels/6e/fe/ef/81bfe2ff92d1559d68437703fa6559c9c35b54275f9984ea8f
+Successfully built enslab

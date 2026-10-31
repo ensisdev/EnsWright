@@ -1,0 +1,298 @@
+[
+  {
+    "fixture_duplicate": false,
+    "result": {
+      "schema": "enslab.model-result/v1",
+      "passed": true,
+      "seed": 42,
+      "trace": [
+        {
+          "step": 0,
+          "action": "buy",
+          "delta": {
+            "buyer": "-.10",
+            "merchant": ".10",
+            "items": 1,
+            "stock": -1
+          },
+          "expected": {
+            "buyer": "9.90",
+            "merchant": "0.10",
+            "items": "1",
+            "stock": "19"
+          },
+          "actual": {
+            "buyer": "9.90",
+            "merchant": "0.10",
+            "items": "1",
+            "stock": "19"
+          }
+        },
+        {
+          "step": 1,
+          "action": "buy",
+          "delta": {
+            "buyer": "-.10",
+            "merchant": ".10",
+            "items": 1,
+            "stock": -1
+          },
+          "expected": {
+            "buyer": "9.80",
+            "merchant": "0.20",
+            "items": "2",
+            "stock": "18"
+          },
+          "actual": {
+            "buyer": "9.80",
+            "merchant": "0.20",
+            "items": "2",
+            "stock": "18"
+          }
+        },
+        {
+          "step": 2,
+          "action": "buy",
+          "delta": {
+            "buyer": "-.10",
+            "merchant": ".10",
+            "items": 1,
+            "stock": -1
+          },
+          "expected": {
+            "buyer": "9.70",
+            "merchant": "0.30",
+            "items": "3",
+            "stock": "17"
+          },
+          "actual": {
+            "buyer": "9.70",
+            "merchant": "0.30",
+            "items": "3",
+            "stock": "17"
+          }
+        },
+        {
+          "step": 3,
+          "action": "buy",
+          "delta": {
+            "buyer": "-.10",
+            "merchant": ".10",
+            "items": 1,
+            "stock": -1
+          },
+          "expected": {
+            "buyer": "9.60",
+            "merchant": "0.40",
+            "items": "4",
+            "stock": "16"
+          },
+          "actual": {
+            "buyer": "9.60",
+            "merchant": "0.40",
+            "items": "4",
+            "stock": "16"
+          }
+        },
+        {
+          "step": 4,
+          "action": "buy",
+          "delta": {
+            "buyer": "-.10",
+            "merchant": ".10",
+            "items": 1,
+            "stock": -1
+          },
+          "expected": {
+            "buyer": "9.50",
+            "merchant": "0.50",
+            "items": "5",
+            "stock": "15"
+          },
+          "actual": {
+            "buyer": "9.50",
+            "merchant": "0.50",
+            "items": "5",
+            "stock": "15"
+          }
+        },
+        {
+          "step": 5,
+          "action": "buy",
+          "delta": {
+            "buyer": "-.10",
+            "merchant": ".10",
+            "items": 1,
+            "stock": -1
+          },
+          "expected": {
+            "buyer": "9.40",
+            "merchant": "0.60",
+            "items": "6",
+            "stock": "14"
+          },
+          "actual": {
+            "buyer": "9.40",
+            "merchant": "0.60",
+            "items": "6",
+            "stock": "14"
+          }
+        },
+        {
+          "step": 6,
+          "action": "buy",
+          "delta": {
+            "buyer": "-.10",
+            "merchant": ".10",
+            "items": 1,
+            "stock": -1
+          },
+          "expected": {
+            "buyer": "9.30",
+            "merchant": "0.70",
+            "items": "7",
+            "stock": "13"
+          },
+          "actual": {
+            "buyer": "9.30",
+            "merchant": "0.70",
+            "items": "7",
+            "stock": "13"
+          }
+        },
+        {
+          "step": 7,
+          "action": "buy",
+          "delta": {
+            "buyer": "-.10",
+            "merchant": ".10",
+            "items": 1,
+            "stock": -1
+          },
+          "expected": {
+            "buyer": "9.20",
+            "merchant": "0.80",
+            "items": "8",
+            "stock": "12"
+          },
+          "actual": {
+            "buyer": "9.20",
+            "merchant": "0.80",
+            "items": "8",
+            "stock": "12"
+          }
+        },
+        {
+          "step": 8,
+          "action": "buy",
+          "delta": {
+            "buyer": "-.10",
+            "merchant": ".10",
+            "items": 1,
+            "stock": -1
+          },
+          "expected": {
+            "buyer": "9.10",
+            "merchant": "0.90",
+            "items": "9",
+            "stock": "11"
+          },
+          "actual": {
+            "buyer": "9.10",
+            "merchant": "0.90",
+            "items": "9",
+            "stock": "11"
+          }
+        },
+        {
+          "step": 9,
+          "action": "buy",
+          "delta": {
+            "buyer": "-.10",
+            "merchant": ".10",
+            "items": 1,
+            "stock": -1
+          },
+          "expected": {
+            "buyer": "9.00",
+            "merchant": "1.00",
+            "items": "10",
+            "stock": "10"
+          },
+          "actual": {
+            "buyer": "9.00",
+            "merchant": "1.00",
+            "items": "10",
+            "stock": "10"
+          }
+        }
+      ],
+      "failure": [],
+      "replay": [
+        "buy",
+        "buy",
+        "buy",
+        "buy",
+        "buy",
+        "buy",
+        "buy",
+        "buy",
+        "buy",
+        "buy"
+      ],
+      "limits": [
+        "Oracle covers only declared observations and expected deltas",
+        "Sequential checkpoints require settled transactions; concurrent actions belong inside one action scenario",
+        "Replay requires the same clean fixture and initial state"
+      ]
+    }
+  },
+  {
+    "fixture_duplicate": true,
+    "result": {
+      "schema": "enslab.model-result/v1",
+      "passed": false,
+      "seed": 42,
+      "trace": [
+        {
+          "step": 0,
+          "action": "buy",
+          "delta": {
+            "buyer": "-.10",
+            "merchant": ".10",
+            "items": 1,
+            "stock": -1
+          },
+          "expected": {
+            "buyer": "9.90",
+            "merchant": "0.10",
+            "items": "1",
+            "stock": "19"
+          },
+          "actual": {
+            "buyer": "9.90",
+            "merchant": "0.10",
+            "items": "2",
+            "stock": "19"
+          }
+        }
+      ],
+      "failure": [
+        {
+          "quantity": "items",
+          "expected": "1",
+          "actual": "2",
+          "rule": "state"
+        }
+      ],
+      "replay": [
+        "buy"
+      ],
+      "limits": [
+        "Oracle covers only declared observations and expected deltas",
+        "Sequential checkpoints require settled transactions; concurrent actions belong inside one action scenario",
+        "Replay requires the same clean fixture and initial state"
+      ]
+    }
+  }
+]

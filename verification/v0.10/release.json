@@ -1,0 +1,12 @@
+{
+  "version": "0.10.0",
+  "passed": true,
+  "regression_tests": 196,
+  "pytest_integration_tests": 1,
+  "reference_runs": 6,
+  "reference_checks": 48,
+  "scope": "MockBukkit/Paper API 1.21.4; new framework and reference plugin acceptance",
+  "limits": [
+    "No new real-server, graphical-client, Docker or Folia ownership acceptance in this release"
+  ]
+}

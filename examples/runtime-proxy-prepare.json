@@ -1,0 +1,12 @@
+{
+  "action": "runtime.prepare",
+  "arguments": {
+    "family": "bungeecord",
+    "version": "latest",
+    "cache": ".enslab-downloads",
+    "output": "fresh-proxy",
+    "backends": {
+      "lobby": "127.0.0.1:25566"
+    }
+  }
+}

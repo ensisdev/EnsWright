@@ -1,0 +1,18 @@
+{
+  "schema": "enslab.profiler-acceptance/v1",
+  "passed": true,
+  "profiler_actions": 28,
+  "mcp_tools": 24,
+  "historical_spark_samples": 1413,
+  "historical_jfr_samples": 4833,
+  "historical_jfr_spans": 6471,
+  "fresh_fixture_cache_hit_ratio": 0.75,
+  "fresh_fixture_packet_bytes": 1024,
+  "fresh_fixture_region_events": 8,
+  "viewer": "/workspace/scratch/d89925f3354d/EnsLab-Profiler-Demo.html",
+  "limits": [
+    "Historical Paper evidence was re-imported, not a newly launched game test",
+    "Fresh custom events are JVM fixtures, not SQL/packet/Folia instrumentation on a production Minecraft server",
+    "Browser rendering was not exercised; HTTP endpoints, UI core JS and syntax were tested separately"
+  ]
+}

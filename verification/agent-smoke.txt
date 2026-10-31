@@ -1,0 +1,2 @@
+@enslab {"result":{"loaded":true},"id":1,"ok":true}
+@enslab {"result":{"threadAllocatedBytes":69640,"elapsedNs":1527268,"value":4950,"measurement":"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"},"id":2,"ok":true}

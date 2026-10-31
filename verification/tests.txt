@@ -1,0 +1,35 @@
+test_bad_candidate_rejected_original_unchanged (test_advanced.ExperimentTests.test_bad_candidate_rejected_original_unchanged) ... ok
+test_mutation_score_distinguishes_invalid_and_surviving (test_advanced.ExperimentTests.test_mutation_score_distinguishes_invalid_and_surviving) ... ok
+test_path_escape_rejected (test_advanced.ExperimentTests.test_path_escape_rejected) ... ok
+test_declared_rule (test_advanced.PropertyTests.test_declared_rule) ... ok
+test_finds_and_shrinks_boundary_failure (test_advanced.PropertyTests.test_finds_and_shrinks_boundary_failure) ... ok
+test_infrastructure_is_not_a_plugin_counterexample (test_advanced.PropertyTests.test_infrastructure_is_not_a_plugin_counterexample) ... ok
+test_invalid_oracle_is_not_a_plugin_bug (test_advanced.PropertyTests.test_invalid_oracle_is_not_a_plugin_bug) ... ok
+test_seed_replays_identical_cases (test_advanced.PropertyTests.test_seed_replays_identical_cases) ... ok
+test_empty_scenario_does_not_pass (test_advanced.ScenarioTests.test_empty_scenario_does_not_pass) ... ok
+test_expected_error_and_repeat (test_advanced.ScenarioTests.test_expected_error_and_repeat) ... ok
+test_local_http_failure_then_recovery (test_advanced.ScenarioTests.test_local_http_failure_then_recovery) ... ok
+test_visual_difference_and_mask (test_advanced.ScenarioTests.test_visual_difference_and_mask) ... /workspace/scratch/d89925f3354d/enslab/python/enslab/visual.py:14: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pixels = list(changed.getdata())
+ok
+test_bad_reference_is_not_silently_accepted (test_advanced.SparkTests.test_bad_reference_is_not_silently_accepted) ... ok
+test_jmh_nan_strings_are_inconclusive (test_advanced.SparkTests.test_jmh_nan_strings_are_inconclusive) ... ok
+test_real_wire_format_gzip_and_self_weight (test_advanced.SparkTests.test_real_wire_format_gzip_and_self_weight) ... ok
+test_jar_inspection_never_runs_entrypoint (test_controller.ControllerTests.test_jar_inspection_never_runs_entrypoint) ... ok
+test_jmh_overlapping_confidence_is_inconclusive (test_controller.ControllerTests.test_jmh_overlapping_confidence_is_inconclusive) ... ok
+test_mcp_initialize_and_unknown_tool (test_controller.ControllerTests.test_mcp_initialize_and_unknown_tool) ... ok
+test_protocol_rejects_wrong_response (test_controller.ControllerTests.test_protocol_rejects_wrong_response) ... ok
+test_render_escapes_plugin_text (test_controller.ControllerTests.test_render_escapes_plugin_text) ... ok
+test_scenario_failure_keeps_evidence (test_controller.ControllerTests.test_scenario_failure_keeps_evidence) ... ok
+test_stdio_ignores_unframed_plugin_logs (test_controller.ControllerTests.test_stdio_ignores_unframed_plugin_logs) ... ok
+test_timeout_poisoning_prevents_misattribution (test_controller.ControllerTests.test_timeout_poisoning_prevents_misattribution) ... ok
+test_unmeasured_does_not_receive_score (test_controller.ControllerTests.test_unmeasured_does_not_receive_score) ... ok
+test_unsupported_never_passes (test_controller.ControllerTests.test_unsupported_never_passes) ... ok
+test_static_method_real_bytecode_executes (test_runtime.MethodIntegration.test_static_method_real_bytecode_executes) ... ok
+test_jar_menu_click_close_and_message (test_runtime.MockIntegration.test_jar_menu_click_close_and_message) ... ok
+test_jfr_recording_is_real_file (test_runtime.MockIntegration.test_jfr_recording_is_real_file) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 7.420s
+
+OK

@@ -1,0 +1,16 @@
+{
+  "action": "hooks.plan",
+  "arguments": {
+    "agent": "dist/EnsLab-Agent.jar",
+    "output": ".enslab/automatic-hooks",
+    "categories": [
+      "jdbc",
+      "cache",
+      "listener",
+      "task",
+      "packet",
+      "world"
+    ],
+    "max_events": 200000
+  }
+}

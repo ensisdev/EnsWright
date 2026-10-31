@@ -1,0 +1,1 @@
+{"action":"heap.analyze","arguments":{"path":"/absolute/path/to/recording.hprof","class_contains":"Player","limit":20}}

@@ -1,0 +1,10 @@
+{
+  "state_independent": true,
+  "class": "dev.ensisdev.enslab.benchmark.SampleTarget",
+  "method": "calculate",
+  "parameterTypes": ["long"],
+  "domains": [{"type": "int", "min": 0, "max": 10000}],
+  "rules": [{"path": "value", "op": "gte", "value": 0}],
+  "seed": 42,
+  "cases": 100
+}

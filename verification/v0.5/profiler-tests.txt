@@ -1,0 +1,34 @@
+test_independent_trial_gate_and_small_samples (test_profiler.AnalysisTests.test_independent_trial_gate_and_small_samples) ... ok
+test_profile_diff_is_not_a_speed_claim (test_profiler.AnalysisTests.test_profile_diff_is_not_a_speed_claim) ... ok
+test_randomized_controlled_runner (test_profiler.AnalysisTests.test_randomized_controlled_runner) ... ok
+test_specialized_counters_require_real_adapter_data (test_profiler.AnalysisTests.test_specialized_counters_require_real_adapter_data) ... ok
+test_thread_wait_for_cycle (test_profiler.AnalysisTests.test_thread_wait_for_cycle) ... ok
+test_timing_quantiles_and_attribution (test_profiler.AnalysisTests.test_timing_quantiles_and_attribution) ... ok
+test_owner_mapping_requires_actual_class_presence (test_profiler.DirectionAndOwnershipTests.test_owner_mapping_requires_actual_class_presence) ... ok
+test_throughput_direction_is_explicit (test_profiler.DirectionAndOwnershipTests.test_throughput_direction_is_explicit) ... ok
+test_real_historical_jmh_import_and_comparison (test_profiler.JmhWorkspaceTests.test_real_historical_jmh_import_and_comparison) ... ok
+test_captures_stop_before_owned_sessions (test_profiler.LiveTests.test_captures_stop_before_owned_sessions) ... ok
+test_existing_recording_is_not_stopped_by_monitor (test_profiler.LiveTests.test_existing_recording_is_not_stopped_by_monitor) ... ok
+test_live_trigger_prelude_and_owned_jfr_stop (test_profiler.LiveTests.test_live_trigger_prelude_and_owned_jfr_stop) ... ok
+test_probe_and_clock_calibration_import (test_profiler.LiveTests.test_probe_and_clock_calibration_import) ... ok
+test_actual_agent_trace_field_names_and_drops (test_profiler.ProfileTests.test_actual_agent_trace_field_names_and_drops) ... ok
+test_hotspots_and_tree_preserve_exclusive_weights (test_profiler.ProfileTests.test_hotspots_and_tree_preserve_exclusive_weights) ... ok
+test_incomparable_dimensions_are_rejected (test_profiler.ProfileTests.test_incomparable_dimensions_are_rejected) ... ok
+test_invalid_measurement_and_frame_references (test_profiler.ProfileTests.test_invalid_measurement_and_frame_references) ... ok
+test_jfr_event_types_keep_units_separate (test_profiler.ProfileTests.test_jfr_event_types_keep_units_separate) ... ok
+test_recursive_frame_is_not_double_counted_in_hotspots (test_profiler.ProfileTests.test_recursive_frame_is_not_double_counted_in_hotspots) ... ok
+test_spark_graph_self_weights_and_cycles (test_profiler.ProfileTests.test_spark_graph_self_weights_and_cycles) ... ok
+test_time_window_does_not_fabricate_untimed_samples (test_profiler.ProfileTests.test_time_window_does_not_fabricate_untimed_samples) ... ok
+test_live_plan_rejects_excessive_record_budget_before_start (test_profiler.RegressionTests.test_live_plan_rejects_excessive_record_budget_before_start) ... ok
+test_multi_dimension_evidence_bundle_keeps_metrics_separate (test_profiler.RegressionTests.test_multi_dimension_evidence_bundle_keeps_metrics_separate) ... ok
+test_browser_core_matches_python_and_script_syntax (test_profiler.WorkspaceTests.test_browser_core_matches_python_and_script_syntax) ... ok
+test_export_cannot_break_out_of_embedded_json (test_profiler.WorkspaceTests.test_export_cannot_break_out_of_embedded_json) ... ok
+test_local_api_auth_origin_and_import (test_profiler.WorkspaceTests.test_local_api_auth_origin_and_import) ... ok
+test_parameter_sweep_has_behavior_gate_and_keeps_source (test_profiler.WorkspaceTests.test_parameter_sweep_has_behavior_gate_and_keeps_source) ... ok
+test_source_linking_and_unmeasured_specialized_report (test_profiler.WorkspaceTests.test_source_linking_and_unmeasured_specialized_report) ... ok
+test_store_annotations_export_and_bundle (test_profiler.WorkspaceTests.test_store_annotations_export_and_bundle) ... ok
+
+----------------------------------------------------------------------
+Ran 29 tests in 1.180s
+
+OK

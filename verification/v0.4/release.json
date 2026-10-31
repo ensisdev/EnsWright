@@ -1,0 +1,30 @@
+{
+  "schema": "enslab.release-acceptance/v1",
+  "version": "0.4.0",
+  "python_tests": 85,
+  "failures": 0,
+  "errors": 0,
+  "skipped_in_selected_suite": 0,
+  "not_run": [
+    "3 existing JDK21 runtime tests",
+    "new Paper/Fabric/Folia acceptance",
+    "OCI container execution"
+  ],
+  "runtime_jars": "unchanged 0.2.0",
+  "workbench_actions": 60,
+  "mcp_tools": 23,
+  "heap_fixture_java": 17,
+  "profiler_foundation": [
+    "experiment IDs",
+    "event spans",
+    "collector units/scope/cost",
+    "provenance manifest",
+    "markers",
+    "paged query and JSONL"
+  ],
+  "profiler_ui_implemented": false,
+  "limits": [
+    "Feature engines and adapter contracts are not universal plugin acceptance",
+    "No embedded LLM; agent supplies reasoning and independent business oracles"
+  ]
+}

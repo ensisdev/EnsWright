@@ -1,0 +1,739 @@
+<!doctype html><meta charset="utf-8"><title>EnsLab report</title><style>body{background:#11131b;color:#e3e5f0;font:14px ui-monospace,monospace;padding:32px}pre{white-space:pre-wrap;overflow-wrap:anywhere}h1{font-family:system-ui;color:#b6a1ff}</style><h1>EnsLab execution evidence</h1><pre>{
+  &quot;schema&quot;: &quot;enslab.report/v1&quot;,
+  &quot;session&quot;: &quot;20261022-121139-4fe517e3&quot;,
+  &quot;backend&quot;: &quot;mock&quot;,
+  &quot;remote&quot;: {
+    &quot;backend&quot;: &quot;mock&quot;,
+    &quot;capabilities&quot;: {
+      &quot;schema&quot;: &quot;enslab.rpc/v1&quot;,
+      &quot;backend&quot;: &quot;mock&quot;,
+      &quot;serverVersion&quot;: &quot;MockBukkit (MC: 1.21.4)&quot;,
+      &quot;operations&quot;: [
+        &quot;capabilities&quot;,
+        &quot;discover&quot;,
+        &quot;scenario.begin&quot;,
+        &quot;player.list&quot;,
+        &quot;player.state&quot;,
+        &quot;player.command&quot;,
+        &quot;player.permission&quot;,
+        &quot;player.op&quot;,
+        &quot;player.teleport&quot;,
+        &quot;player.give&quot;,
+        &quot;inventory.snapshot&quot;,
+        &quot;inventory.close&quot;,
+        &quot;console.command&quot;,
+        &quot;world.block.get&quot;,
+        &quot;world.block.set&quot;,
+        &quot;world.entities&quot;,
+        &quot;world.entity.spawn&quot;,
+        &quot;events&quot;,
+        &quot;metrics&quot;,
+        &quot;report&quot;,
+        &quot;object.get&quot;,
+        &quot;object.methods&quot;,
+        &quot;object.invoke&quot;,
+        &quot;object.construct&quot;,
+        &quot;object.elements&quot;,
+        &quot;object.release&quot;,
+        &quot;player.create&quot;,
+        &quot;plugin.load&quot;,
+        &quot;time.advance&quot;,
+        &quot;player.messages&quot;,
+        &quot;inventory.click&quot;
+      ],
+      &quot;limits&quot;: [
+        &quot;No universal API emulation&quot;,
+        &quot;Synthetic mock click dispatches events; it does not implement vanilla item movement&quot;,
+        &quot;Tick interval is wall time between scheduler observations, not MSPT&quot;,
+        &quot;No arbitrary world snapshot or deterministic real-thread replay&quot;
+      ]
+    },
+    &quot;journal&quot;: {
+      &quot;events&quot;: [
+        {
+          &quot;seq&quot;: 1,
+          &quot;timeNs&quot;: 3905150018968,
+          &quot;scenario&quot;: &quot;interactive&quot;,
+          &quot;source&quot;: &quot;server&quot;,
+          &quot;type&quot;: &quot;operation&quot;,
+          &quot;data&quot;: {
+            &quot;method&quot;: &quot;plugin.load&quot;,
+            &quot;params&quot;: {
+              &quot;path&quot;: &quot;/workspace/scratch/d89925f3354d/enslab/dist/EnsLab-Fixture.jar&quot;
+            },
+            &quot;elapsedNs&quot;: 44074478
+          }
+        },
+        {
+          &quot;seq&quot;: 2,
+          &quot;timeNs&quot;: 3905416259600,
+          &quot;scenario&quot;: &quot;interactive&quot;,
+          &quot;source&quot;: &quot;server&quot;,
+          &quot;type&quot;: &quot;player.join&quot;,
+          &quot;data&quot;: &quot;EnsisDev&quot;
+        },
+        {
+          &quot;seq&quot;: 3,
+          &quot;timeNs&quot;: 3905416677659,
+          &quot;scenario&quot;: &quot;interactive&quot;,
+          &quot;source&quot;: &quot;server&quot;,
+          &quot;type&quot;: &quot;operation&quot;,
+          &quot;data&quot;: {
+            &quot;method&quot;: &quot;player.create&quot;,
+            &quot;params&quot;: {
+              &quot;name&quot;: &quot;EnsisDev&quot;
+            },
+            &quot;elapsedNs&quot;: 263188552
+          }
+        },
+        {
+          &quot;seq&quot;: 4,
+          &quot;timeNs&quot;: 3905440174830,
+          &quot;scenario&quot;: &quot;interactive&quot;,
+          &quot;source&quot;: &quot;server&quot;,
+          &quot;type&quot;: &quot;inventory.open&quot;,
+          &quot;data&quot;: {
+            &quot;player&quot;: &quot;EnsisDev&quot;,
+            &quot;title&quot;: &quot;EnsLab Market&quot;,
+            &quot;cancelled&quot;: false
+          }
+        },
+        {
+          &quot;seq&quot;: 5,
+          &quot;timeNs&quot;: 3905440275227,
+          &quot;scenario&quot;: &quot;interactive&quot;,
+          &quot;source&quot;: &quot;server&quot;,
+          &quot;type&quot;: &quot;operation&quot;,
+          &quot;data&quot;: {
+            &quot;method&quot;: &quot;player.command&quot;,
+            &quot;params&quot;: {
+              &quot;player&quot;: &quot;EnsisDev&quot;,
+              &quot;command&quot;: &quot;labmenu&quot;
+            },
+            &quot;elapsedNs&quot;: 22701017
+          }
+        },
+        {
+          &quot;seq&quot;: 6,
+          &quot;timeNs&quot;: 3905442368841,
+          &quot;scenario&quot;: &quot;interactive&quot;,
+          &quot;source&quot;: &quot;server&quot;,
+          &quot;type&quot;: &quot;operation&quot;,
+          &quot;data&quot;: {
+            &quot;method&quot;: &quot;inventory.snapshot&quot;,
+            &quot;params&quot;: {
+              &quot;player&quot;: &quot;EnsisDev&quot;
+            },
+            &quot;elapsedNs&quot;: 1365776
+          }
+        },
+        {
+          &quot;seq&quot;: 7,
+          &quot;timeNs&quot;: 3905444542835,
+          &quot;scenario&quot;: &quot;interactive&quot;,
+          &quot;source&quot;: &quot;server&quot;,
+          &quot;type&quot;: &quot;operation&quot;,
+          &quot;data&quot;: {
+            &quot;method&quot;: &quot;inventory.snapshot&quot;,
+            &quot;params&quot;: {
+              &quot;player&quot;: &quot;EnsisDev&quot;
+            },
+            &quot;elapsedNs&quot;: 1200579
+          }
+        },
+        {
+          &quot;seq&quot;: 8,
+          &quot;timeNs&quot;: 3905447317708,
+          &quot;scenario&quot;: &quot;interactive&quot;,
+          &quot;source&quot;: &quot;server&quot;,
+          &quot;type&quot;: &quot;inventory.click&quot;,
+          &quot;data&quot;: {
+            &quot;player&quot;: &quot;EnsisDev&quot;,
+            &quot;slot&quot;: 13,
+            &quot;click&quot;: &quot;LEFT&quot;,
+            &quot;cancelled&quot;: true
+          }
+        },
+        {
+          &quot;seq&quot;: 9,
+          &quot;timeNs&quot;: 3905447372611,
+          &quot;scenario&quot;: &quot;interactive&quot;,
+          &quot;source&quot;: &quot;server&quot;,
+          &quot;type&quot;: &quot;operation&quot;,
+          &quot;data&quot;: {
+            &quot;method&quot;: &quot;inventory.click&quot;,
+            &quot;params&quot;: {
+              &quot;player&quot;: &quot;EnsisDev&quot;,
+              &quot;slot&quot;: 13,
+              &quot;button&quot;: 0,
+              &quot;action&quot;: &quot;PICKUP&quot;
+            },
+            &quot;elapsedNs&quot;: 1297770
+          }
+        },
+        {
+          &quot;seq&quot;: 10,
+          &quot;timeNs&quot;: 3905448622561,
+          &quot;scenario&quot;: &quot;interactive&quot;,
+          &quot;source&quot;: &quot;server&quot;,
+          &quot;type&quot;: &quot;inventory.close&quot;,
+          &quot;data&quot;: {
+            &quot;player&quot;: &quot;EnsisDev&quot;,
+            &quot;title&quot;: &quot;EnsLab Market&quot;
+          }
+        },
+        {
+          &quot;seq&quot;: 11,
+          &quot;timeNs&quot;: 3905448668677,
+          &quot;scenario&quot;: &quot;interactive&quot;,
+          &quot;source&quot;: &quot;server&quot;,
+          &quot;type&quot;: &quot;operation&quot;,
+          &quot;data&quot;: {
+            &quot;method&quot;: &quot;inventory.close&quot;,
+            &quot;params&quot;: {
+              &quot;player&quot;: &quot;EnsisDev&quot;
+            },
+            &quot;elapsedNs&quot;: 824928
+          }
+        },
+        {
+          &quot;seq&quot;: 12,
+          &quot;timeNs&quot;: 3905450321268,
+          &quot;scenario&quot;: &quot;interactive&quot;,
+          &quot;source&quot;: &quot;server&quot;,
+          &quot;type&quot;: &quot;operation&quot;,
+          &quot;data&quot;: {
+            &quot;method&quot;: &quot;player.messages&quot;,
+            &quot;params&quot;: {
+              &quot;player&quot;: &quot;EnsisDev&quot;
+            },
+            &quot;elapsedNs&quot;: 155039
+          }
+        }
+      ],
+      &quot;latest&quot;: 12,
+      &quot;oldest&quot;: 1,
+      &quot;truncated&quot;: false
+    },
+    &quot;metrics&quot;: {
+      &quot;heapUsedBytes&quot;: 81123840,
+      &quot;heapMaxBytes&quot;: 2147483648,
+      &quot;threadCount&quot;: 7,
+      &quot;observedTicks&quot;: 0,
+      &quot;tickIntervalMs&quot;: {},
+      &quot;gc&quot;: [
+        {
+          &quot;name&quot;: &quot;G1 Young Generation&quot;,
+          &quot;count&quot;: 2,
+          &quot;timeMs&quot;: 16
+        },
+        {
+          &quot;name&quot;: &quot;G1 Concurrent GC&quot;,
+          &quot;count&quot;: 2,
+          &quot;timeMs&quot;: 3
+        },
+        {
+          &quot;name&quot;: &quot;G1 Old Generation&quot;,
+          &quot;count&quot;: 0,
+          &quot;timeMs&quot;: 0
+        }
+      ]
+    },
+    &quot;players&quot;: [
+      {
+        &quot;name&quot;: &quot;EnsisDev&quot;,
+        &quot;snapshotError&quot;: &quot;java.lang.NullPointerException: Cannot invoke \&quot;org.bukkit.inventory.Inventory.getType()\&quot; because the return value of \&quot;org.bukkit.inventory.InventoryView.getTopInventory()\&quot; is null&quot;
+      }
+    ]
+  },
+  &quot;calls&quot;: [
+    {
+      &quot;seq&quot;: 1,
+      &quot;scenario&quot;: &quot;interactive&quot;,
+      &quot;backend&quot;: &quot;mock&quot;,
+      &quot;method&quot;: &quot;capabilities&quot;,
+      &quot;params&quot;: {},
+      &quot;ok&quot;: true,
+      &quot;result&quot;: {
+        &quot;schema&quot;: &quot;enslab.rpc/v1&quot;,
+        &quot;backend&quot;: &quot;mock&quot;,
+        &quot;serverVersion&quot;: &quot;MockBukkit (MC: 1.21.4)&quot;,
+        &quot;operations&quot;: [
+          &quot;capabilities&quot;,
+          &quot;discover&quot;,
+          &quot;scenario.begin&quot;,
+          &quot;player.list&quot;,
+          &quot;player.state&quot;,
+          &quot;player.command&quot;,
+          &quot;player.permission&quot;,
+          &quot;player.op&quot;,
+          &quot;player.teleport&quot;,
+          &quot;player.give&quot;,
+          &quot;inventory.snapshot&quot;,
+          &quot;inventory.close&quot;,
+          &quot;console.command&quot;,
+          &quot;world.block.get&quot;,
+          &quot;world.block.set&quot;,
+          &quot;world.entities&quot;,
+          &quot;world.entity.spawn&quot;,
+          &quot;events&quot;,
+          &quot;metrics&quot;,
+          &quot;report&quot;,
+          &quot;object.get&quot;,
+          &quot;object.methods&quot;,
+          &quot;object.invoke&quot;,
+          &quot;object.construct&quot;,
+          &quot;object.elements&quot;,
+          &quot;object.release&quot;,
+          &quot;player.create&quot;,
+          &quot;plugin.load&quot;,
+          &quot;time.advance&quot;,
+          &quot;player.messages&quot;,
+          &quot;inventory.click&quot;
+        ],
+        &quot;limits&quot;: [
+          &quot;No universal API emulation&quot;,
+          &quot;Synthetic mock click dispatches events; it does not implement vanilla item movement&quot;,
+          &quot;Tick interval is wall time between scheduler observations, not MSPT&quot;,
+          &quot;No arbitrary world snapshot or deterministic real-thread replay&quot;
+        ]
+      },
+      &quot;controller_elapsed_ns&quot;: 2030164115
+    },
+    {
+      &quot;seq&quot;: 2,
+      &quot;scenario&quot;: &quot;interactive&quot;,
+      &quot;backend&quot;: &quot;mock&quot;,
+      &quot;method&quot;: &quot;plugin.load&quot;,
+      &quot;params&quot;: {
+        &quot;path&quot;: &quot;/workspace/scratch/d89925f3354d/enslab/dist/EnsLab-Fixture.jar&quot;
+      },
+      &quot;ok&quot;: true,
+      &quot;result&quot;: {
+        &quot;name&quot;: &quot;EnsLabFixture&quot;,
+        &quot;enabled&quot;: true
+      },
+      &quot;controller_elapsed_ns&quot;: 47264116
+    },
+    {
+      &quot;seq&quot;: 3,
+      &quot;scenario&quot;: &quot;interactive&quot;,
+      &quot;backend&quot;: &quot;mock&quot;,
+      &quot;method&quot;: &quot;player.create&quot;,
+      &quot;params&quot;: {
+        &quot;name&quot;: &quot;EnsisDev&quot;
+      },
+      &quot;ok&quot;: true,
+      &quot;result&quot;: {
+        &quot;name&quot;: &quot;EnsisDev&quot;,
+        &quot;uuid&quot;: &quot;8fc9256b-ca3d-4b5c-9c64-79ee19222cf4&quot;
+      },
+      &quot;controller_elapsed_ns&quot;: 263816044
+    },
+    {
+      &quot;seq&quot;: 4,
+      &quot;scenario&quot;: &quot;interactive&quot;,
+      &quot;backend&quot;: &quot;mock&quot;,
+      &quot;method&quot;: &quot;player.command&quot;,
+      &quot;params&quot;: {
+        &quot;player&quot;: &quot;EnsisDev&quot;,
+        &quot;command&quot;: &quot;labmenu&quot;
+      },
+      &quot;ok&quot;: true,
+      &quot;result&quot;: true,
+      &quot;controller_elapsed_ns&quot;: 23274506
+    },
+    {
+      &quot;seq&quot;: 5,
+      &quot;scenario&quot;: &quot;interactive&quot;,
+      &quot;backend&quot;: &quot;mock&quot;,
+      &quot;method&quot;: &quot;inventory.snapshot&quot;,
+      &quot;params&quot;: {
+        &quot;player&quot;: &quot;EnsisDev&quot;
+      },
+      &quot;ok&quot;: true,
+      &quot;result&quot;: {
+        &quot;title&quot;: &quot;EnsLab Market&quot;,
+        &quot;type&quot;: &quot;CHEST&quot;,
+        &quot;size&quot;: 27,
+        &quot;items&quot;: [
+          {
+            &quot;slot&quot;: 13,
+            &quot;material&quot;: &quot;DIAMOND_SWORD&quot;,
+            &quot;amount&quot;: 1,
+            &quot;name&quot;: &quot;Special Sword&quot;,
+            &quot;nameComponent&quot;: &quot;\&quot;Special Sword\&quot;&quot;,
+            &quot;lore&quot;: [
+              &quot;Price: 1000&quot;,
+              &quot;Click to purchase&quot;
+            ],
+            &quot;loreComponents&quot;: [
+              &quot;\&quot;Price: 1000\&quot;&quot;,
+              &quot;\&quot;Click to purchase\&quot;&quot;
+            ],
+            &quot;enchantments&quot;: {},
+            &quot;pdcKeys&quot;: []
+          }
+        ],
+        &quot;playerItems&quot;: [],
+        &quot;source&quot;: &quot;mock&quot;
+      },
+      &quot;controller_elapsed_ns&quot;: 2200853
+    },
+    {
+      &quot;seq&quot;: 6,
+      &quot;scenario&quot;: &quot;interactive&quot;,
+      &quot;backend&quot;: &quot;mock&quot;,
+      &quot;method&quot;: &quot;inventory.snapshot&quot;,
+      &quot;params&quot;: {
+        &quot;player&quot;: &quot;EnsisDev&quot;
+      },
+      &quot;ok&quot;: true,
+      &quot;result&quot;: {
+        &quot;title&quot;: &quot;EnsLab Market&quot;,
+        &quot;type&quot;: &quot;CHEST&quot;,
+        &quot;size&quot;: 27,
+        &quot;items&quot;: [
+          {
+            &quot;slot&quot;: 13,
+            &quot;material&quot;: &quot;DIAMOND_SWORD&quot;,
+            &quot;amount&quot;: 1,
+            &quot;name&quot;: &quot;Special Sword&quot;,
+            &quot;nameComponent&quot;: &quot;\&quot;Special Sword\&quot;&quot;,
+            &quot;lore&quot;: [
+              &quot;Price: 1000&quot;,
+              &quot;Click to purchase&quot;
+            ],
+            &quot;loreComponents&quot;: [
+              &quot;\&quot;Price: 1000\&quot;&quot;,
+              &quot;\&quot;Click to purchase\&quot;&quot;
+            ],
+            &quot;enchantments&quot;: {},
+            &quot;pdcKeys&quot;: []
+          }
+        ],
+        &quot;playerItems&quot;: [],
+        &quot;source&quot;: &quot;mock&quot;
+      },
+      &quot;controller_elapsed_ns&quot;: 1859607
+    },
+    {
+      &quot;seq&quot;: 7,
+      &quot;scenario&quot;: &quot;interactive&quot;,
+      &quot;backend&quot;: &quot;mock&quot;,
+      &quot;method&quot;: &quot;inventory.click&quot;,
+      &quot;params&quot;: {
+        &quot;player&quot;: &quot;EnsisDev&quot;,
+        &quot;slot&quot;: 13,
+        &quot;button&quot;: 0,
+        &quot;action&quot;: &quot;PICKUP&quot;
+      },
+      &quot;ok&quot;: true,
+      &quot;result&quot;: {
+        &quot;cancelled&quot;: true,
+        &quot;fidelity&quot;: &quot;event-dispatch-only&quot;
+      },
+      &quot;controller_elapsed_ns&quot;: 1768638
+    },
+    {
+      &quot;seq&quot;: 8,
+      &quot;scenario&quot;: &quot;interactive&quot;,
+      &quot;backend&quot;: &quot;mock&quot;,
+      &quot;method&quot;: &quot;inventory.close&quot;,
+      &quot;params&quot;: {
+        &quot;player&quot;: &quot;EnsisDev&quot;
+      },
+      &quot;ok&quot;: true,
+      &quot;result&quot;: true,
+      &quot;controller_elapsed_ns&quot;: 2042847
+    },
+    {
+      &quot;seq&quot;: 9,
+      &quot;scenario&quot;: &quot;interactive&quot;,
+      &quot;backend&quot;: &quot;mock&quot;,
+      &quot;method&quot;: &quot;player.messages&quot;,
+      &quot;params&quot;: {
+        &quot;player&quot;: &quot;EnsisDev&quot;
+      },
+      &quot;ok&quot;: true,
+      &quot;result&quot;: [
+        &quot;Purchase accepted&quot;,
+        &quot;Market closed&quot;
+      ],
+      &quot;controller_elapsed_ns&quot;: 701007
+    },
+    {
+      &quot;seq&quot;: 10,
+      &quot;scenario&quot;: &quot;interactive&quot;,
+      &quot;backend&quot;: &quot;mock&quot;,
+      &quot;method&quot;: &quot;report&quot;,
+      &quot;params&quot;: {},
+      &quot;ok&quot;: true,
+      &quot;result&quot;: {
+        &quot;backend&quot;: &quot;mock&quot;,
+        &quot;capabilities&quot;: {
+          &quot;schema&quot;: &quot;enslab.rpc/v1&quot;,
+          &quot;backend&quot;: &quot;mock&quot;,
+          &quot;serverVersion&quot;: &quot;MockBukkit (MC: 1.21.4)&quot;,
+          &quot;operations&quot;: [
+            &quot;capabilities&quot;,
+            &quot;discover&quot;,
+            &quot;scenario.begin&quot;,
+            &quot;player.list&quot;,
+            &quot;player.state&quot;,
+            &quot;player.command&quot;,
+            &quot;player.permission&quot;,
+            &quot;player.op&quot;,
+            &quot;player.teleport&quot;,
+            &quot;player.give&quot;,
+            &quot;inventory.snapshot&quot;,
+            &quot;inventory.close&quot;,
+            &quot;console.command&quot;,
+            &quot;world.block.get&quot;,
+            &quot;world.block.set&quot;,
+            &quot;world.entities&quot;,
+            &quot;world.entity.spawn&quot;,
+            &quot;events&quot;,
+            &quot;metrics&quot;,
+            &quot;report&quot;,
+            &quot;object.get&quot;,
+            &quot;object.methods&quot;,
+            &quot;object.invoke&quot;,
+            &quot;object.construct&quot;,
+            &quot;object.elements&quot;,
+            &quot;object.release&quot;,
+            &quot;player.create&quot;,
+            &quot;plugin.load&quot;,
+            &quot;time.advance&quot;,
+            &quot;player.messages&quot;,
+            &quot;inventory.click&quot;
+          ],
+          &quot;limits&quot;: [
+            &quot;No universal API emulation&quot;,
+            &quot;Synthetic mock click dispatches events; it does not implement vanilla item movement&quot;,
+            &quot;Tick interval is wall time between scheduler observations, not MSPT&quot;,
+            &quot;No arbitrary world snapshot or deterministic real-thread replay&quot;
+          ]
+        },
+        &quot;journal&quot;: {
+          &quot;events&quot;: [
+            {
+              &quot;seq&quot;: 1,
+              &quot;timeNs&quot;: 3905150018968,
+              &quot;scenario&quot;: &quot;interactive&quot;,
+              &quot;source&quot;: &quot;server&quot;,
+              &quot;type&quot;: &quot;operation&quot;,
+              &quot;data&quot;: {
+                &quot;method&quot;: &quot;plugin.load&quot;,
+                &quot;params&quot;: {
+                  &quot;path&quot;: &quot;/workspace/scratch/d89925f3354d/enslab/dist/EnsLab-Fixture.jar&quot;
+                },
+                &quot;elapsedNs&quot;: 44074478
+              }
+            },
+            {
+              &quot;seq&quot;: 2,
+              &quot;timeNs&quot;: 3905416259600,
+              &quot;scenario&quot;: &quot;interactive&quot;,
+              &quot;source&quot;: &quot;server&quot;,
+              &quot;type&quot;: &quot;player.join&quot;,
+              &quot;data&quot;: &quot;EnsisDev&quot;
+            },
+            {
+              &quot;seq&quot;: 3,
+              &quot;timeNs&quot;: 3905416677659,
+              &quot;scenario&quot;: &quot;interactive&quot;,
+              &quot;source&quot;: &quot;server&quot;,
+              &quot;type&quot;: &quot;operation&quot;,
+              &quot;data&quot;: {
+                &quot;method&quot;: &quot;player.create&quot;,
+                &quot;params&quot;: {
+                  &quot;name&quot;: &quot;EnsisDev&quot;
+                },
+                &quot;elapsedNs&quot;: 263188552
+              }
+            },
+            {
+              &quot;seq&quot;: 4,
+              &quot;timeNs&quot;: 3905440174830,
+              &quot;scenario&quot;: &quot;interactive&quot;,
+              &quot;source&quot;: &quot;server&quot;,
+              &quot;type&quot;: &quot;inventory.open&quot;,
+              &quot;data&quot;: {
+                &quot;player&quot;: &quot;EnsisDev&quot;,
+                &quot;title&quot;: &quot;EnsLab Market&quot;,
+                &quot;cancelled&quot;: false
+              }
+            },
+            {
+              &quot;seq&quot;: 5,
+              &quot;timeNs&quot;: 3905440275227,
+              &quot;scenario&quot;: &quot;interactive&quot;,
+              &quot;source&quot;: &quot;server&quot;,
+              &quot;type&quot;: &quot;operation&quot;,
+              &quot;data&quot;: {
+                &quot;method&quot;: &quot;player.command&quot;,
+                &quot;params&quot;: {
+                  &quot;player&quot;: &quot;EnsisDev&quot;,
+                  &quot;command&quot;: &quot;labmenu&quot;
+                },
+                &quot;elapsedNs&quot;: 22701017
+              }
+            },
+            {
+              &quot;seq&quot;: 6,
+              &quot;timeNs&quot;: 3905442368841,
+              &quot;scenario&quot;: &quot;interactive&quot;,
+              &quot;source&quot;: &quot;server&quot;,
+              &quot;type&quot;: &quot;operation&quot;,
+              &quot;data&quot;: {
+                &quot;method&quot;: &quot;inventory.snapshot&quot;,
+                &quot;params&quot;: {
+                  &quot;player&quot;: &quot;EnsisDev&quot;
+                },
+                &quot;elapsedNs&quot;: 1365776
+              }
+            },
+            {
+              &quot;seq&quot;: 7,
+              &quot;timeNs&quot;: 3905444542835,
+              &quot;scenario&quot;: &quot;interactive&quot;,
+              &quot;source&quot;: &quot;server&quot;,
+              &quot;type&quot;: &quot;operation&quot;,
+              &quot;data&quot;: {
+                &quot;method&quot;: &quot;inventory.snapshot&quot;,
+                &quot;params&quot;: {
+                  &quot;player&quot;: &quot;EnsisDev&quot;
+                },
+                &quot;elapsedNs&quot;: 1200579
+              }
+            },
+            {
+              &quot;seq&quot;: 8,
+              &quot;timeNs&quot;: 3905447317708,
+              &quot;scenario&quot;: &quot;interactive&quot;,
+              &quot;source&quot;: &quot;server&quot;,
+              &quot;type&quot;: &quot;inventory.click&quot;,
+              &quot;data&quot;: {
+                &quot;player&quot;: &quot;EnsisDev&quot;,
+                &quot;slot&quot;: 13,
+                &quot;click&quot;: &quot;LEFT&quot;,
+                &quot;cancelled&quot;: true
+              }
+            },
+            {
+              &quot;seq&quot;: 9,
+              &quot;timeNs&quot;: 3905447372611,
+              &quot;scenario&quot;: &quot;interactive&quot;,
+              &quot;source&quot;: &quot;server&quot;,
+              &quot;type&quot;: &quot;operation&quot;,
+              &quot;data&quot;: {
+                &quot;method&quot;: &quot;inventory.click&quot;,
+                &quot;params&quot;: {
+                  &quot;player&quot;: &quot;EnsisDev&quot;,
+                  &quot;slot&quot;: 13,
+                  &quot;button&quot;: 0,
+                  &quot;action&quot;: &quot;PICKUP&quot;
+                },
+                &quot;elapsedNs&quot;: 1297770
+              }
+            },
+            {
+              &quot;seq&quot;: 10,
+              &quot;timeNs&quot;: 3905448622561,
+              &quot;scenario&quot;: &quot;interactive&quot;,
+              &quot;source&quot;: &quot;server&quot;,
+              &quot;type&quot;: &quot;inventory.close&quot;,
+              &quot;data&quot;: {
+                &quot;player&quot;: &quot;EnsisDev&quot;,
+                &quot;title&quot;: &quot;EnsLab Market&quot;
+              }
+            },
+            {
+              &quot;seq&quot;: 11,
+              &quot;timeNs&quot;: 3905448668677,
+              &quot;scenario&quot;: &quot;interactive&quot;,
+              &quot;source&quot;: &quot;server&quot;,
+              &quot;type&quot;: &quot;operation&quot;,
+              &quot;data&quot;: {
+                &quot;method&quot;: &quot;inventory.close&quot;,
+                &quot;params&quot;: {
+                  &quot;player&quot;: &quot;EnsisDev&quot;
+                },
+                &quot;elapsedNs&quot;: 824928
+              }
+            },
+            {
+              &quot;seq&quot;: 12,
+              &quot;timeNs&quot;: 3905450321268,
+              &quot;scenario&quot;: &quot;interactive&quot;,
+              &quot;source&quot;: &quot;server&quot;,
+              &quot;type&quot;: &quot;operation&quot;,
+              &quot;data&quot;: {
+                &quot;method&quot;: &quot;player.messages&quot;,
+                &quot;params&quot;: {
+                  &quot;player&quot;: &quot;EnsisDev&quot;
+                },
+                &quot;elapsedNs&quot;: 155039
+              }
+            }
+          ],
+          &quot;latest&quot;: 12,
+          &quot;oldest&quot;: 1,
+          &quot;truncated&quot;: false
+        },
+        &quot;metrics&quot;: {
+          &quot;heapUsedBytes&quot;: 81123840,
+          &quot;heapMaxBytes&quot;: 2147483648,
+          &quot;threadCount&quot;: 7,
+          &quot;observedTicks&quot;: 0,
+          &quot;tickIntervalMs&quot;: {},
+          &quot;gc&quot;: [
+            {
+              &quot;name&quot;: &quot;G1 Young Generation&quot;,
+              &quot;count&quot;: 2,
+              &quot;timeMs&quot;: 16
+            },
+            {
+              &quot;name&quot;: &quot;G1 Concurrent GC&quot;,
+              &quot;count&quot;: 2,
+              &quot;timeMs&quot;: 3
+            },
+            {
+              &quot;name&quot;: &quot;G1 Old Generation&quot;,
+              &quot;count&quot;: 0,
+              &quot;timeMs&quot;: 0
+            }
+          ]
+        },
+        &quot;players&quot;: [
+          {
+            &quot;name&quot;: &quot;EnsisDev&quot;,
+            &quot;snapshotError&quot;: &quot;java.lang.NullPointerException: Cannot invoke \&quot;org.bukkit.inventory.Inventory.getType()\&quot; because the return value of \&quot;org.bukkit.inventory.InventoryView.getTopInventory()\&quot; is null&quot;
+          }
+        ]
+      },
+      &quot;controller_elapsed_ns&quot;: 11069846
+    }
+  ],
+  &quot;logs&quot;: [
+    &quot;SLF4J: No SLF4J providers were found.&quot;,
+    &quot;SLF4J: Defaulting to no-operation (NOP) logger implementation&quot;,
+    &quot;SLF4J: See https://www.slf4j.org/codes.html#noProviders for further details.&quot;
+  ],
+  &quot;notes&quot;: [
+    &quot;Controller elapsed time includes transport; it is not a method benchmark.&quot;,
+    &quot;Unsupported operations are failures, never successful simulations.&quot;
+  ],
+  &quot;clients&quot;: [],
+  &quot;artifacts&quot;: [
+    {
+      &quot;path&quot;: &quot;controller.jsonl&quot;,
+      &quot;bytes&quot;: 7640
+    },
+    {
+      &quot;path&quot;: &quot;menu.html&quot;,
+      &quot;bytes&quot;: 3351
+    }
+  ]
+}</pre>

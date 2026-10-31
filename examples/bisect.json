@@ -1,0 +1,10 @@
+{
+  "schema":"enslab.bisect/v1",
+  "repository":"/absolute/path/to/your/plugin",
+  "good":"GOOD_COMMIT",
+  "bad":"BAD_COMMIT",
+  "build":[["./gradlew","--no-daemon","assemble"]],
+  "oracle":["./gradlew","--no-daemon","test"],
+  "timeout_seconds":300,
+  "repetitions":2
+}

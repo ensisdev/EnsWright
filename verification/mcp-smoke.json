@@ -1,0 +1,447 @@
+[
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "initialize",
+      "params": {}
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+        "protocolVersion": "2024-11-05",
+        "capabilities": {
+          "tools": {}
+        },
+        "serverInfo": {
+          "name": "EnsLab",
+          "version": "0.2.0"
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "method": "tools/list",
+      "params": {}
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "result": {
+        "tools": [
+          {
+            "name": "enslab_inspect",
+            "description": "Inspect a local JAR without running it",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "path"
+              ]
+            }
+          },
+          {
+            "name": "enslab_start",
+            "description": "Start an owned mock or Paper session",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "backend": {
+                  "enum": [
+                    "mock",
+                    "paper",
+                    "method",
+                    "bots"
+                  ]
+                },
+                "options": {
+                  "type": "object"
+                }
+              },
+              "required": [
+                "backend",
+                "options"
+              ]
+            }
+          },
+          {
+            "name": "enslab_call",
+            "description": "Execute an operation; first query capabilities. Unsupported means unsupported.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "session": {
+                  "type": "string"
+                },
+                "method": {
+                  "type": "string"
+                },
+                "params": {
+                  "type": "object"
+                }
+              },
+              "required": [
+                "session",
+                "method"
+              ]
+            }
+          },
+          {
+            "name": "enslab_client",
+            "description": "Launch a preconfigured Fabric client with EnsLab client mod; returns child session id",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "session": {
+                  "type": "string"
+                },
+                "argv": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "cwd": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "session",
+                "argv"
+              ]
+            }
+          },
+          {
+            "name": "enslab_report",
+            "description": "Collect server/client evidence and persist JSON/HTML",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "session": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "session"
+              ]
+            }
+          },
+          {
+            "name": "enslab_stop",
+            "description": "Save evidence and stop owned processes",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "session": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "session"
+              ]
+            }
+          },
+          {
+            "name": "enslab_scenario",
+            "description": "Run assertions, waits, repeats and multi-session interactions",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "session": {
+                  "type": "string"
+                },
+                "scenario": {
+                  "type": "object"
+                },
+                "targets": {
+                  "type": "object"
+                }
+              },
+              "required": [
+                "session",
+                "scenario"
+              ]
+            }
+          },
+          {
+            "name": "enslab_fuzz",
+            "description": "Generate seeded method inputs and shrink a counterexample; requires an explicit oracle and a declared state-independent target",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "session": {
+                  "type": "string"
+                },
+                "spec": {
+                  "type": "object"
+                }
+              },
+              "required": [
+                "session",
+                "spec"
+              ]
+            }
+          },
+          {
+            "name": "enslab_experiment",
+            "description": "Build and test candidate edits in isolated source copies, compare JMH evidence, never merge",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "plan": {
+                  "type": "object"
+                },
+                "output": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "plan",
+                "output"
+              ]
+            }
+          },
+          {
+            "name": "enslab_mutations",
+            "description": "Evaluate explicit mutation patches against behavior tests",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "plan": {
+                  "type": "object"
+                },
+                "output": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "plan",
+                "output"
+              ]
+            }
+          },
+          {
+            "name": "enslab_spark",
+            "description": "Read a local canonical spark JSON or binary/gzip sparkprofile and rank sampled hotspots",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "string"
+                },
+                "package_prefix": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "path"
+              ]
+            }
+          },
+          {
+            "name": "enslab_provision",
+            "description": "Download checksum-verified Paper or prepare an offline development Fabric client",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "paper",
+                    "client"
+                  ]
+                },
+                "options": {
+                  "type": "object"
+                }
+              },
+              "required": [
+                "kind",
+                "options"
+              ]
+            }
+          },
+          {
+            "name": "enslab_explore",
+            "description": "Explore occupied menu slots in fresh mock sessions with explicit limits",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "runtime_jar": {
+                  "type": "string"
+                },
+                "plugins": {
+                  "type": "array"
+                },
+                "commands": {
+                  "type": "array"
+                },
+                "max_states": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "runtime_jar",
+                "plugins",
+                "commands"
+              ]
+            }
+          },
+          {
+            "name": "enslab_visual",
+            "description": "Compare PNG screenshots with explicit masks and thresholds (Pillow optional extra)",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "expected": {
+                  "type": "string"
+                },
+                "actual": {
+                  "type": "string"
+                },
+                "options": {
+                  "type": "object"
+                }
+              },
+              "required": [
+                "expected",
+                "actual"
+              ]
+            }
+          },
+          {
+            "name": "enslab_http_fixture",
+            "description": "Start a local HTTP dependency fixture with delays, status failures and disconnects; owned until MCP exits",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "responses": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  }
+                }
+              },
+              "required": [
+                "responses"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3,
+      "method": "tools/call",
+      "params": {
+        "name": "enslab_start",
+        "arguments": {
+          "backend": "method",
+          "options": {
+            "runtime_jar": "/workspace/scratch/d89925f3354d/enslab/dist/EnsLab-MethodRuntime.jar",
+            "jar": "/workspace/scratch/d89925f3354d/enslab/dist/EnsLab-Benchmark.jar"
+          }
+        }
+      }
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 3,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"session\": \"20261022-125129-1579e8b6\", \"capabilities\": {\"operations\": [\"capabilities\", \"jar.load\", \"method.list\", \"method.invoke\", \"report\"], \"limits\": [\"public static methods only\", \"JSON-convertible arguments and return values\", \"No Paper API provided\", \"Timing is diagnostic; use JMH for benchmark claims\"], \"backend\": \"method\"}}"
+          }
+        ],
+        "isError": false
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4,
+      "method": "tools/call",
+      "params": {
+        "name": "enslab_fuzz",
+        "arguments": {
+          "session": "20261022-125129-1579e8b6",
+          "spec": {
+            "state_independent": true,
+            "class": "dev.ensisdev.enslab.benchmark.SampleTarget",
+            "method": "calculate",
+            "parameterTypes": [
+              "long"
+            ],
+            "domains": [
+              {
+                "type": "int",
+                "min": 0,
+                "max": 10000
+              }
+            ],
+            "rules": [
+              {
+                "path": "value",
+                "op": "gte",
+                "value": 0
+              }
+            ],
+            "seed": 42,
+            "cases": 100
+          }
+        }
+      }
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 4,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"schema\": \"enslab.property/v1\", \"seed\": 42, \"requested_cases\": 100, \"executed_cases\": 100, \"invocations\": 100, \"passed\": true, \"failure\": null, \"cases\": [{\"index\": 0, \"arguments\": [0], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 192792, \"elapsedNs\": 6957051, \"value\": 0, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 1, \"arguments\": [10000], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 287536, \"value\": 49995000, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 2, \"arguments\": [1], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 32, \"elapsedNs\": 15579, \"value\": 0, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 3, \"arguments\": [1824], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 64681, \"value\": 1662576, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 4, \"arguments\": [409], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 24296, \"value\": 83436, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 5, \"arguments\": [4506], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 180005, \"value\": 10149765, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 6, \"arguments\": [4012], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 118100, \"value\": 8046066, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 7, \"arguments\": [3657], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 194382, \"value\": 6684996, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 8, \"arguments\": [2286], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 74279, \"value\": 2611755, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 9, \"arguments\": [1679], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 55804, \"value\": 1408681, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 10, \"arguments\": [8935], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 255517, \"value\": 39912645, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 11, \"arguments\": [1424], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 51005, \"value\": 1013176, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 12, \"arguments\": [9674], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 208328, \"value\": 46788301, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 13, \"arguments\": [6912], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 157543, \"value\": 23884416, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 14, \"arguments\": [520], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 25087, \"value\": 134940, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 15, \"arguments\": [488], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 25948, \"value\": 118828, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 16, \"arguments\": [1535], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 48119, \"value\": 1177345, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 17, \"arguments\": [3582], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 259885, \"value\": 6413571, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 18, \"arguments\": [3811], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 40145, \"value\": 7259955, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 19, \"arguments\": [8279], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 82624, \"value\": 34266781, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 20, \"arguments\": [9863], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 68618, \"value\": 48634453, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 21, \"arguments\": [434], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 21480, \"value\": 93961, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 22, \"arguments\": [9195], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 25818, \"value\": 42269415, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 23, \"arguments\": [3257], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 16240, \"value\": 5302396, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 24, \"arguments\": [8928], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 41648, \"value\": 39850128, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 25, \"arguments\": [6873], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 190585, \"value\": 23615628, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 26, \"arguments\": [3611], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 16942, \"value\": 6517855, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 27, \"arguments\": [7359], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 72054, \"value\": 27073761, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 28, \"arguments\": [9654], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 63208, \"value\": 46595031, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 29, \"arguments\": [4557], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 17773, \"value\": 10380846, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 30, \"arguments\": [106], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 20429, \"value\": 5565, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 31, \"arguments\": [2615], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 11772, \"value\": 3417805, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 32, \"arguments\": [6924], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 15699, \"value\": 23967426, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 33, \"arguments\": [5574], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 21921, \"value\": 15531951, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 34, \"arguments\": [4552], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 12693, \"value\": 10358076, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 35, \"arguments\": [2547], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 12584, \"value\": 3242331, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 36, \"arguments\": [3527], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 11452, \"value\": 6218101, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 37, \"arguments\": [5514], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 42248, \"value\": 15199341, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 38, \"arguments\": [1674], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 28362, \"value\": 1400301, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 39, \"arguments\": [1519], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 12303, \"value\": 1152921, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 40, \"arguments\": [6224], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 13325, \"value\": 19365976, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 41, \"arguments\": [1584], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 13555, \"value\": 1253736, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 42, \"arguments\": [5881], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 13405, \"value\": 17290140, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 43, \"arguments\": [5635], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 12634, \"value\": 15873795, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 44, \"arguments\": [9891], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 14207, \"value\": 48910995, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 45, \"arguments\": [4333], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 13165, \"value\": 9385278, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 46, \"arguments\": [711], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 12093, \"value\": 252405, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 47, \"arguments\": [7527], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 12624, \"value\": 28324101, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 48, \"arguments\": [8785], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 13275, \"value\": 38583720, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 49, \"arguments\": [2045], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 11521, \"value\": 2089990, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 50, \"arguments\": [6201], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 13065, \"value\": 19223100, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 51, \"arguments\": [1291], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 10439, \"value\": 832695, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 52, \"arguments\": [9044], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 13566, \"value\": 40892446, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 53, \"arguments\": [4803], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 12082, \"value\": 11532003, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 54, \"arguments\": [5925], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 12854, \"value\": 17549850, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 55, \"arguments\": [9459], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 38332, \"value\": 44731611, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 56, \"arguments\": [3150], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 14607, \"value\": 4959675, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 57, \"arguments\": [1139], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 19466, \"value\": 648091, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 58, \"arguments\": [750], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 10970, \"value\": 280875, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 59, \"arguments\": [3733], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 12543, \"value\": 6965778, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 60, \"arguments\": [4741], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 12814, \"value\": 11236170, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 61, \"arguments\": [1307], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 11131, \"value\": 853471, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 62, \"arguments\": [3814], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 12413, \"value\": 7271391, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 63, \"arguments\": [1654], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 12213, \"value\": 1367031, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 64, \"arguments\": [6227], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 35135, \"value\": 19384651, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 65, \"arguments\": [4554], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 23924, \"value\": 10367181, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 66, \"arguments\": [7428], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 37530, \"value\": 27583878, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 67, \"arguments\": [5977], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 13014, \"value\": 17859276, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 68, \"arguments\": [2664], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 11952, \"value\": 3547116, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 69, \"arguments\": [6065], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 13876, \"value\": 18389080, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 70, \"arguments\": [5820], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 13496, \"value\": 16933290, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 71, \"arguments\": [3432], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 12514, \"value\": 5887596, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 72, \"arguments\": [4374], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 40505, \"value\": 9563751, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 73, \"arguments\": [1169], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 26590, \"value\": 682696, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 74, \"arguments\": [9980], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 15920, \"value\": 49795210, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 75, \"arguments\": [2803], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 12854, \"value\": 3927003, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 76, \"arguments\": [8751], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 48801, \"value\": 38285625, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 77, \"arguments\": [4010], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 21290, \"value\": 8038045, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 78, \"arguments\": [2677], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 12633, \"value\": 3581826, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 79, \"arguments\": [7573], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 15428, \"value\": 28671378, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 80, \"arguments\": [6216], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 14507, \"value\": 19316220, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 81, \"arguments\": [4422], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 14737, \"value\": 9774831, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 82, \"arguments\": [9125], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 14767, \"value\": 41628250, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 83, \"arguments\": [3598], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 13084, \"value\": 6471003, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 84, \"arguments\": [5313], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 14056, \"value\": 14111328, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 85, \"arguments\": [916], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 12122, \"value\": 419070, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 86, \"arguments\": [3752], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 30376, \"value\": 7036876, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 87, \"arguments\": [525], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 11762, \"value\": 137550, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 88, \"arguments\": [5168], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 13675, \"value\": 13351528, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 89, \"arguments\": [6572], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 42940, \"value\": 21592306, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 90, \"arguments\": [4386], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 25017, \"value\": 9616305, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 91, \"arguments\": [1084], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 11962, \"value\": 586986, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 92, \"arguments\": [3456], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 12904, \"value\": 5970240, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 93, \"arguments\": [9292], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 14417, \"value\": 43165986, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 94, \"arguments\": [5155], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 15529, \"value\": 13284435, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 95, \"arguments\": [3483], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 12564, \"value\": 6063903, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 96, \"arguments\": [8179], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 15499, \"value\": 33443931, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 97, \"arguments\": [6482], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 13635, \"value\": 21004921, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 98, \"arguments\": [7517], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 14387, \"value\": 28248886, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}, {\"index\": 99, \"arguments\": [2340], \"passed\": true, \"value\": {\"threadAllocatedBytes\": 56, \"elapsedNs\": 12393, \"value\": 2736630, \"measurement\": \"single invocation including reflection; class initialization and argument conversion excluded; not a benchmark\"}, \"failure_kind\": null}]}"
+          }
+        ],
+        "isError": false
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5,
+      "method": "tools/call",
+      "params": {
+        "name": "enslab_stop",
+        "arguments": {
+          "session": "20261022-125129-1579e8b6"
+        }
+      }
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 5,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"closed\": true}"
+          }
+        ],
+        "isError": false
+      }
+    }
+  }
+]

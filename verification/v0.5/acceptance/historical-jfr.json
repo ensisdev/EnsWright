@@ -1,0 +1,4082 @@
+{
+  "schema": "enslab.optimization-evidence/v1",
+  "profile": "877b379dd45c4bfb98a674b8aef18a32",
+  "name": "Paper 1.21.4 \u00b7 historical JFR",
+  "sources": [
+    {
+      "bytes": 1819249,
+      "kind": "JFR",
+      "name": "recording.jfr",
+      "sha256": "530e1ef62ed752f33bb69c25fbf515af1af8a5127d477391c99be470acc8656d"
+    }
+  ],
+  "environment": {},
+  "hotspots": null,
+  "timings": {
+    "schema": "enslab.timings/v1",
+    "unit": "ms",
+    "groups": [
+      {
+        "kind": "jdk.JavaMonitorWait",
+        "operation": "java.lang.Object.wait0",
+        "owner": null,
+        "thread": "Server console handler",
+        "count": 236,
+        "sum": 23766.714952,
+        "mean": 100.70641928813559,
+        "min": 100.04762,
+        "max": 134.054911,
+        "p50": 100.114173,
+        "p95": 102.97170374999999,
+        "p99": 107.30918880000002
+      },
+      {
+        "kind": "jdk.ThreadPark",
+        "operation": "jdk.internal.misc.Unsafe.park",
+        "owner": null,
+        "thread": "pool-13-thread-1",
+        "count": 5,
+        "sum": 23700.54969,
+        "mean": 4740.109938,
+        "min": 24.625122,
+        "max": 20879.227005,
+        "p50": 256.951259,
+        "p95": 17181.600896799995,
+        "p99": 20139.701783359997
+      },
+      {
+        "kind": "jdk.ThreadPark",
+        "operation": "jdk.internal.misc.Unsafe.park",
+        "owner": null,
+        "thread": "Craft Async Scheduler Management Thread",
+        "count": 458,
+        "sum": 23585.191752,
+        "mean": 51.49605186026201,
+        "min": 10.363985,
+        "max": 373.917909,
+        "p50": 49.9820505,
+        "p95": 57.53615499999998,
+        "p99": 115.73282988000007
+      },
+      {
+        "kind": "jdk.ThreadPark",
+        "operation": "jdk.internal.misc.Unsafe.park",
+        "owner": null,
+        "thread": "Log4j2-AsyncAppenderEventDispatcher-1-Async",
+        "count": 16,
+        "sum": 23157.16515,
+        "mean": 1447.322821875,
+        "min": 15.346408,
+        "max": 16530.31045,
+        "p50": 333.156526,
+        "p95": 5339.88296125,
+        "p99": 14292.224952249995
+      },
+      {
+        "kind": "jdk.ThreadSleep",
+        "operation": "java.lang.Thread.afterSleep",
+        "owner": null,
+        "thread": "Paper Watchdog Thread",
+        "count": 23,
+        "sum": 23013.488833,
+        "mean": 1000.586471,
+        "min": 1000.093391,
+        "max": 1003.630571,
+        "p50": 1000.133488,
+        "p95": 1002.9112121999999,
+        "p99": 1003.4940973
+      },
+      {
+        "kind": "jdk.ThreadPark",
+        "operation": "jdk.internal.misc.Unsafe.park",
+        "owner": null,
+        "thread": "spark-monitoring-thread",
+        "count": 25,
+        "sum": 22895.047203,
+        "mean": 915.80188812,
+        "min": 96.400209,
+        "max": 1010.301959,
+        "p50": 996.828228,
+        "p95": 998.8902559999999,
+        "p99": 1007.57529332
+      },
+      {
+        "kind": "jdk.ThreadPark",
+        "operation": "jdk.internal.misc.Unsafe.park",
+        "owner": null,
+        "thread": "pool-13-thread-2",
+        "count": 5,
+        "sum": 21811.43999,
+        "mean": 4362.287998,
+        "min": 44.005313,
+        "max": 19054.582356,
+        "p50": 456.063448,
+        "p95": 15683.758969799997,
+        "p99": 18380.41767876
+      },
+      {
+        "kind": "jdk.ThreadPark",
+        "operation": "jdk.internal.misc.Unsafe.park",
+        "owner": null,
+        "thread": "Paper Async Task Handler Thread - 0",
+        "count": 6,
+        "sum": 21719.646426,
+        "mean": 3619.9410709999997,
+        "min": 12.364803,
+        "max": 19422.92271,
+        "p50": 72.2659115,
+        "p95": 15094.418426749997,
+        "p99": 18557.22185335
+      },
+      {
+        "kind": "jdk.ThreadPark",
+        "operation": "jdk.internal.misc.Unsafe.park",
+        "owner": null,
+        "thread": "Paper Async Task Handler Thread - 1",
+        "count": 3,
+        "sum": 21533.042978,
+        "mean": 7177.680992666667,
+        "min": 1235.602495,
+        "max": 18505.168073,
+        "p50": 1792.27241,
+        "p95": 16833.8785067,
+        "p99": 18170.91015974
+      },
+      {
+        "kind": "jdk.ThreadPark",
+        "operation": "jdk.internal.misc.Unsafe.park",
+        "owner": null,
+        "thread": "Paper Common Worker #0",
+        "count": 63,
+        "sum": 21449.330524,
+        "mean": 340.46556387301587,
+        "min": 10.336914,
+        "max": 940.353448,
+        "p50": 489.400508,
+        "p95": 507.9630907,
+        "p99": 718.2211971200009
+      },
+      {
+        "kind": "jdk.ThreadPark",
+        "operation": "jdk.internal.misc.Unsafe.park",
+        "owner": null,
+        "thread": "Server thread",
+        "count": 448,
+        "sum": 19296.061543,
+        "mean": 43.07156594419643,
+        "min": 10.460003,
+        "max": 114.859543,
+        "p50": 47.699196,
+        "p95": 49.5489892,
+        "p99": 57.891628299999944
+      },
+      {
+        "kind": "jdk.ThreadPark",
+        "operation": "jdk.internal.misc.Unsafe.park",
+        "owner": null,
+        "thread": "Paper I/O Worker #0",
+        "count": 47,
+        "sum": 18947.922348,
+        "mean": 403.147284,
+        "min": 10.182024,
+        "max": 12055.584824,
+        "p50": 21.006586,
+        "p95": 321.4791912999987,
+        "p99": 8847.568878779994
+      },
+      {
+        "kind": "jdk.ThreadPark",
+        "operation": "jdk.internal.misc.Unsafe.park",
+        "owner": null,
+        "thread": "Paper Common Worker #1",
+        "count": 30,
+        "sum": 18729.4784,
+        "mean": 624.3159466666667,
+        "min": 11.618783,
+        "max": 5495.729069,
+        "p50": 117.030644,
+        "p95": 2125.7244816999983,
+        "p99": 4598.090097870003
+      },
+      {
+        "kind": "jdk.ThreadPark",
+        "operation": "jdk.internal.misc.Unsafe.park",
+        "owner": null,
+        "thread": "Paper Async Command Builder Thread Pool - 0",
+        "count": 1,
+        "sum": 18477.774198,
+        "mean": 18477.774198,
+        "min": 18477.774198,
+        "max": 18477.774198,
+        "p50": 18477.774198,
+        "p95": 18477.774198,
+        "p99": 18477.774198
+      },
+      {
+        "kind": "jdk.ThreadPark",
+        "operation": "jdk.internal.misc.Unsafe.park",
+        "owner": null,
+        "thread": "User Authenticator #0",
+        "count": 2,
+        "sum": 18396.597103,
+        "mean": 9198.2985515,
+        "min": 1316.768442,
+        "max": 17079.828661,
+        "p50": 9198.2985515,
+        "p95": 16291.67565005,
+        "p99": 16922.198058809998
+      },
+      {
+        "kind": "jdk.ThreadPark",
+        "operation": "jdk.internal.misc.Unsafe.park",
+        "owner": null,
+        "thread": "spark-java-sampler-0-0",
+        "count": 903,
+        "sum": 11423.930749,
+        "mean": 12.651086100775192,
+        "min": 10.024596,
+        "max": 96.466304,
+        "p50": 11.910256,
+        "p95": 16.737621199999996,
+        "p99": 23.783943180000033
+      },
+      {
+        "kind": "jdk.ThreadPark",
+        "operation": "jdk.internal.misc.Unsafe.park",
+        "owner": null,
+        "thread": "spark-java-sampler-0-2",
+        "count": 854,
+        "sum": 11015.954079,
+        "mean": 12.899243652224824,
+        "min": 10.021189,
+        "max": 95.530168,
+        "p50": 11.935021500000001,
+        "p95": 17.691202599999993,
+        "p99": 27.488978470000045
+      },
+      {
+        "kind": "jdk.ThreadPark",
+        "operation": "jdk.internal.misc.Unsafe.park",
+        "owner": null,
+        "thread": "spark-java-sampler-0-1",
+        "count": 850,
+        "sum": 10888.191268,
+        "mean": 12.809636785882354,
+        "min": 10.01882,
+        "max": 81.477703,
+        "p50": 11.961051999999999,
+        "p95": 16.92673119999999,
+        "p99": 26.771410839999973
+      },
+      {
+        "kind": "jdk.ThreadPark",
+        "operation": "jdk.internal.misc.Unsafe.park",
+        "owner": null,
+        "thread": "spark-java-sampler-0-4",
+        "count": 832,
+        "sum": 10550.549083,
+        "mean": 12.680948417067308,
+        "min": 10.01872,
+        "max": 92.147591,
+        "p50": 11.934846499999999,
+        "p95": 16.239179749999998,
+        "p99": 25.97119579999998
+      },
+      {
+        "kind": "jdk.ThreadPark",
+        "operation": "jdk.internal.misc.Unsafe.park",
+        "owner": null,
+        "thread": "spark-java-sampler-0-3",
+        "count": 820,
+        "sum": 10506.970815,
+        "mean": 12.813379042682927,
+        "min": 10.025639,
+        "max": 90.130687,
+        "p50": 11.9594705,
+        "p95": 16.525854699999996,
+        "p99": 27.516969409999952
+      },
+      {
+        "kind": "jdk.ThreadPark",
+        "operation": "jdk.internal.misc.Unsafe.park",
+        "owner": null,
+        "thread": "spark-java-sampler-0-5",
+        "count": 820,
+        "sum": 10457.107568,
+        "mean": 12.752570204878047,
+        "min": 10.008934,
+        "max": 93.847837,
+        "p50": 11.928366,
+        "p95": 16.252286449999964,
+        "p99": 26.44761714999996
+      },
+      {
+        "kind": "jdk.JavaMonitorWait",
+        "operation": "java.lang.Object.wait0",
+        "owner": null,
+        "thread": "idle-timeout-task",
+        "count": 1,
+        "sum": 9992.627425,
+        "mean": 9992.627425,
+        "min": 9992.627425,
+        "max": 9992.627425,
+        "p50": 9992.627425,
+        "p95": 9992.627425,
+        "p99": 9992.627425
+      },
+      {
+        "kind": "jdk.ThreadSleep",
+        "operation": "java.lang.Thread.afterSleep",
+        "owner": null,
+        "thread": "Paper Async Task Handler Thread - 1",
+        "count": 1,
+        "sum": 1704.387764,
+        "mean": 1704.387764,
+        "min": 1704.387764,
+        "max": 1704.387764,
+        "p50": 1704.387764,
+        "p95": 1704.387764,
+        "p99": 1704.387764
+      },
+      {
+        "kind": "jdk.GarbageCollection",
+        "operation": "jdk.GarbageCollection",
+        "owner": null,
+        "thread": null,
+        "count": 9,
+        "sum": 897.4547170000001,
+        "mean": 99.71719077777779,
+        "min": 5.410648,
+        "max": 378.650298,
+        "p50": 14.863423,
+        "p95": 375.87707120000005,
+        "p99": 378.09565264
+      },
+      {
+        "kind": "jdk.GCPhasePause",
+        "operation": "jdk.GCPhasePause",
+        "owner": null,
+        "thread": null,
+        "count": 11,
+        "sum": 202.459015,
+        "mean": 18.405365,
+        "min": 0.286605,
+        "max": 71.142065,
+        "p50": 13.539013,
+        "p95": 52.249573,
+        "p99": 67.36356660000001
+      },
+      {
+        "kind": "jdk.ThreadSleep",
+        "operation": "java.lang.Thread.afterSleep",
+        "owner": null,
+        "thread": "Paper Async Task Handler Thread - 0",
+        "count": 1,
+        "sum": 33.747985,
+        "mean": 33.747985,
+        "min": 33.747985,
+        "max": 33.747985,
+        "p50": 33.747985,
+        "p95": 33.747985,
+        "p99": 33.747985
+      },
+      {
+        "kind": "jdk.JavaMonitorEnter",
+        "operation": "jdk.jfr.internal.PlatformRecorder.periodicTask",
+        "owner": null,
+        "thread": "JFR Periodic Tasks",
+        "count": 1,
+        "sum": 10.952739,
+        "mean": 10.952739,
+        "min": 10.952739,
+        "max": 10.952739,
+        "p50": 10.952739,
+        "p95": 10.952739,
+        "p99": 10.952739
+      }
+    ],
+    "limits": [
+      "Elapsed durations can overlap/nest; sums are not unique wall-clock utilization",
+      "Sample quantiles have no automatic confidence guarantee"
+    ]
+  },
+  "hypotheses": null,
+  "stack_views": [
+    {
+      "hotspots": {
+        "schema": "enslab.hotspots/v1",
+        "metric": "allocation-estimated-bytes",
+        "unit": "bytes",
+        "excluded_untimed": 0,
+        "available_dimensions": [
+          [
+            "allocation-estimated-bytes",
+            "bytes"
+          ],
+          [
+            "execution-samples",
+            "samples"
+          ]
+        ],
+        "total": 2747668520,
+        "records": 3422,
+        "hotspots": [
+          {
+            "frame": "69194f810a6c781a63d3",
+            "class": "java.util.concurrent.ConcurrentSkipListMap",
+            "descriptor": "()Ljava/util/AbstractMap$SimpleImmutableEntry;",
+            "line": 853,
+            "method": "findFirstEntry",
+            "owner": null,
+            "inclusive": 605333376,
+            "self": 605333376,
+            "sample_records": 14,
+            "self_percent": 22.030800716820092,
+            "inclusive_percent": 22.030800716820092
+          },
+          {
+            "frame": "f6d679027e98c2c5abd6",
+            "class": "jdk.internal.org.objectweb.asm.ByteVector",
+            "descriptor": "(I)V",
+            "line": 87,
+            "method": "<init>",
+            "owner": null,
+            "inclusive": 582234016,
+            "self": 582234016,
+            "sample_records": 2,
+            "self_percent": 21.190111243841013,
+            "inclusive_percent": 21.190111243841013
+          },
+          {
+            "frame": "7ec31eb7e545af98fff1",
+            "class": "ca.spottedleaf.moonrise.patches.chunk_system.scheduling.task.ChunkLoadTask$ChunkDataLoadTask",
+            "descriptor": "()Lnet/minecraft/world/level/chunk/ProtoChunk;",
+            "line": 324,
+            "method": "getEmptyChunk",
+            "owner": null,
+            "inclusive": 369140400,
+            "self": 369140400,
+            "sample_records": 1,
+            "self_percent": 13.434677338735169,
+            "inclusive_percent": 13.434677338735169
+          },
+          {
+            "frame": "8f92ae06dfc2f0924242",
+            "class": "sun.management.ThreadImpl",
+            "descriptor": "([JZZI)[Ljava/lang/management/ThreadInfo;",
+            "line": -1,
+            "method": "dumpThreads0",
+            "owner": null,
+            "inclusive": 179315152,
+            "self": 150636392,
+            "sample_records": 650,
+            "self_percent": 5.482334965208977,
+            "inclusive_percent": 6.526083866914194
+          },
+          {
+            "frame": "0c9ff64e292911b2d8ff",
+            "class": "java.lang.Integer",
+            "descriptor": "(I)Ljava/lang/Integer;",
+            "line": 1083,
+            "method": "valueOf",
+            "owner": null,
+            "inclusive": 96817640,
+            "self": 96817640,
+            "sample_records": 352,
+            "self_percent": 3.5236288255033035,
+            "inclusive_percent": 3.5236288255033035
+          },
+          {
+            "frame": "2c3cedf5d0317975b3aa",
+            "class": "me.lucko.spark.paper.common.sampler.node.StackTraceNode$JavaDescription",
+            "descriptor": "(Ljava/lang/String;Ljava/lang/String;II)V",
+            "line": 153,
+            "method": "<init>",
+            "owner": null,
+            "inclusive": 127808624,
+            "self": 70525896,
+            "sample_records": 465,
+            "self_percent": 2.5667541585402014,
+            "inclusive_percent": 4.65152994510415
+          },
+          {
+            "frame": "ff34dd4e234d4aa63e54",
+            "class": "me.lucko.spark.paper.common.sampler.java.JavaDataAggregator",
+            "descriptor": "(Ljava/lang/StackTraceElement;Ljava/lang/StackTraceElement;)Lme/lucko/spark/paper/common/sampler/node/StackTraceNode$Description;",
+            "line": 42,
+            "method": "lambda$static$0",
+            "owner": null,
+            "inclusive": 196034960,
+            "self": 68226336,
+            "sample_records": 719,
+            "self_percent": 2.4830628404913995,
+            "inclusive_percent": 7.134592785595549
+          },
+          {
+            "frame": "dfb5182a9c6b356672f2",
+            "class": "java.util.Arrays",
+            "descriptor": "([BI)[B",
+            "line": 3541,
+            "method": "copyOf",
+            "owner": null,
+            "inclusive": 55610848,
+            "self": 55610848,
+            "sample_records": 79,
+            "self_percent": 2.0239285632606077,
+            "inclusive_percent": 2.0239285632606077
+          },
+          {
+            "frame": "c545b8bd033faff2ff08",
+            "class": "java.lang.AbstractStringBuilder",
+            "descriptor": "(I)V",
+            "line": 101,
+            "method": "<init>",
+            "owner": null,
+            "inclusive": 46379424,
+            "self": 46379424,
+            "sample_records": 7,
+            "self_percent": 1.6879555762425082,
+            "inclusive_percent": 1.6879555762425082
+          },
+          {
+            "frame": "1a702e8cf9cd21009491",
+            "class": "net.minecraft.world.level.chunk.PalettedContainer",
+            "descriptor": "(Lnet/minecraft/core/IdMap;Lnet/minecraft/world/level/chunk/PalettedContainer$Strategy;)Lnet/minecraft/world/level/chunk/PalettedContainerRO$PackedData;",
+            "line": 351,
+            "method": "pack",
+            "owner": null,
+            "inclusive": 42340584,
+            "self": 42340584,
+            "sample_records": 66,
+            "self_percent": 1.540964046128825,
+            "inclusive_percent": 1.540964046128825
+          },
+          {
+            "frame": "ef7a29d75e19ef05283f",
+            "class": "me.lucko.spark.paper.lib.asm.ClassReader",
+            "descriptor": "(I[Lme/lucko/spark/paper/lib/asm/Label;)Lme/lucko/spark/paper/lib/asm/Label;",
+            "line": 2693,
+            "method": "readLabel",
+            "owner": null,
+            "inclusive": 39837656,
+            "self": 39837656,
+            "sample_records": 27,
+            "self_percent": 1.4498712530287314,
+            "inclusive_percent": 1.4498712530287314
+          },
+          {
+            "frame": "29123c20c8e697ca7749",
+            "class": "jdk.internal.misc.Unsafe",
+            "descriptor": "(Ljava/lang/Class;)Ljava/lang/Object;",
+            "line": -1,
+            "method": "allocateInstance",
+            "owner": null,
+            "inclusive": 32866688,
+            "self": 32866688,
+            "sample_records": 26,
+            "self_percent": 1.196166413843836,
+            "inclusive_percent": 1.196166413843836
+          },
+          {
+            "frame": "fa6b0e8a4d7aa2ae8af6",
+            "class": "java.util.HashMap",
+            "descriptor": "(I)Ljava/util/HashMap;",
+            "line": 2584,
+            "method": "newHashMap",
+            "owner": null,
+            "inclusive": 32044800,
+            "self": 32044800,
+            "sample_records": 1,
+            "self_percent": 1.166254217593904,
+            "inclusive_percent": 1.166254217593904
+          },
+          {
+            "frame": "acb6369fee6f362d396a",
+            "class": "net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate",
+            "descriptor": "(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/Mirror;Lnet/minecraft/world/level/block/Rotation;Lnet/minecraft/core/BlockPos;)Lnet/minecraft/core/BlockPos;",
+            "line": 579,
+            "method": "transform",
+            "owner": null,
+            "inclusive": 29362840,
+            "self": 29362840,
+            "sample_records": 4,
+            "self_percent": 1.0686456458000981,
+            "inclusive_percent": 1.0686456458000981
+          },
+          {
+            "frame": "1ec753b7af807293c503",
+            "class": "java.lang.management.ThreadInfo",
+            "descriptor": "()[Ljava/lang/StackTraceElement;",
+            "line": 531,
+            "method": "getStackTrace",
+            "owner": null,
+            "inclusive": 31204016,
+            "self": 25819952,
+            "sample_records": 111,
+            "self_percent": 0.9397040367882513,
+            "inclusive_percent": 1.1356543110229322
+          },
+          {
+            "frame": "a638e6191922c1aa855c",
+            "class": "me.lucko.spark.paper.lib.asm.ClassReader",
+            "descriptor": "(Ljava/io/InputStream;Z)[B",
+            "line": 320,
+            "method": "readStream",
+            "owner": null,
+            "inclusive": 22501712,
+            "self": 22501712,
+            "sample_records": 9,
+            "self_percent": 0.8189383776176902,
+            "inclusive_percent": 0.8189383776176902
+          },
+          {
+            "frame": "6d124b7876e28b54b4e5",
+            "class": "jdk.internal.misc.Unsafe",
+            "descriptor": "(Ljava/lang/Class;I)Ljava/lang/Object;",
+            "line": 1380,
+            "method": "allocateUninitializedArray",
+            "owner": null,
+            "inclusive": 15138744,
+            "self": 15138744,
+            "sample_records": 57,
+            "self_percent": 0.5509668975644849,
+            "inclusive_percent": 0.5509668975644849
+          },
+          {
+            "frame": "f9c2b378eb2dd0bddac7",
+            "class": "java.util.Arrays",
+            "descriptor": "([BII)[B",
+            "line": 3863,
+            "method": "copyOfRangeByte",
+            "owner": null,
+            "inclusive": 12623824,
+            "self": 12623824,
+            "sample_records": 38,
+            "self_percent": 0.45943766171619566,
+            "inclusive_percent": 0.45943766171619566
+          },
+          {
+            "frame": "6ed8666e358aa69994b0",
+            "class": "java.util.regex.Pattern",
+            "descriptor": "(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;",
+            "line": 1180,
+            "method": "matcher",
+            "owner": null,
+            "inclusive": 30569432,
+            "self": 12519688,
+            "sample_records": 113,
+            "self_percent": 0.45564768489613877,
+            "inclusive_percent": 1.1125589487046277
+          },
+          {
+            "frame": "c0f43df96cea1c413898",
+            "class": "me.lucko.spark.paper.common.sampler.source.ClassSourceLookup$MethodCallByLine",
+            "descriptor": "()I",
+            "line": 460,
+            "method": "hashCode",
+            "owner": null,
+            "inclusive": 13018088,
+            "self": 12494376,
+            "sample_records": 3,
+            "self_percent": 0.45472646751435647,
+            "inclusive_percent": 0.4737866997144183
+          },
+          {
+            "frame": "8da5e9b81ff985ad1684",
+            "class": "java.lang.StringUTF16",
+            "descriptor": "([CII)[B",
+            "line": 211,
+            "method": "compress",
+            "owner": null,
+            "inclusive": 12364312,
+            "self": 12364312,
+            "sample_records": 57,
+            "self_percent": 0.44999285430543856,
+            "inclusive_percent": 0.44999285430543856
+          },
+          {
+            "frame": "baff48419891acd18dd8",
+            "class": "java.util.regex.Matcher",
+            "descriptor": "(Ljava/util/regex/Pattern;Ljava/lang/CharSequence;)V",
+            "line": 251,
+            "method": "<init>",
+            "owner": null,
+            "inclusive": 10985544,
+            "self": 10985544,
+            "sample_records": 43,
+            "self_percent": 0.3998132933444243,
+            "inclusive_percent": 0.3998132933444243
+          },
+          {
+            "frame": "cadb90db6adf46beaa94",
+            "class": "net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate$JigsawBlockInfo",
+            "descriptor": "(Lnet/minecraft/world/level/levelgen/structure/templatesystem/StructureTemplate$StructureBlockInfo;)Lnet/minecraft/world/level/levelgen/structure/templatesystem/StructureTemplate$JigsawBlockInfo;",
+            "line": 880,
+            "method": "withInfo",
+            "owner": null,
+            "inclusive": 9575480,
+            "self": 9575480,
+            "sample_records": 21,
+            "self_percent": 0.34849473036143386,
+            "inclusive_percent": 0.34849473036143386
+          },
+          {
+            "frame": "5162b86c0d7fd1bd59ba",
+            "class": "org.objectweb.asm.tree.MethodNode",
+            "descriptor": "(II)V",
+            "line": 351,
+            "method": "visitVarInsn",
+            "owner": null,
+            "inclusive": 9130144,
+            "self": 9130144,
+            "sample_records": 18,
+            "self_percent": 0.33228695286722576,
+            "inclusive_percent": 0.33228695286722576
+          },
+          {
+            "frame": "cb93e4e460d4ae594fc5",
+            "class": "java.lang.Object",
+            "descriptor": "()Ljava/lang/Object;",
+            "line": -1,
+            "method": "clone",
+            "owner": null,
+            "inclusive": 9070288,
+            "self": 9070288,
+            "sample_records": 30,
+            "self_percent": 0.33010852415341574,
+            "inclusive_percent": 0.33010852415341574
+          },
+          {
+            "frame": "fde19f867f2492349ffa",
+            "class": "net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate",
+            "descriptor": "(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/Mirror;Lnet/minecraft/world/level/block/Rotation;Lnet/minecraft/core/BlockPos;)Lnet/minecraft/core/BlockPos;",
+            "line": 581,
+            "method": "transform",
+            "owner": null,
+            "inclusive": 8138104,
+            "self": 8138104,
+            "sample_records": 9,
+            "self_percent": 0.2961821610126392,
+            "inclusive_percent": 0.2961821610126392
+          },
+          {
+            "frame": "f3968cdcd8f4fb5ef233",
+            "class": "org.objectweb.asm.tree.MethodNode",
+            "descriptor": "(Lorg/objectweb/asm/Label;)Lorg/objectweb/asm/tree/LabelNode;",
+            "line": 534,
+            "method": "getLabelNode",
+            "owner": null,
+            "inclusive": 7208272,
+            "self": 7208272,
+            "sample_records": 15,
+            "self_percent": 0.26234139771707254,
+            "inclusive_percent": 0.26234139771707254
+          },
+          {
+            "frame": "c42e14f4634563c90f06",
+            "class": "java.lang.Integer",
+            "descriptor": "(II)Ljava/lang/String;",
+            "line": 367,
+            "method": "toUnsignedString0",
+            "owner": null,
+            "inclusive": 7078224,
+            "self": 7078224,
+            "sample_records": 25,
+            "self_percent": 0.25760836682002675,
+            "inclusive_percent": 0.25760836682002675
+          },
+          {
+            "frame": "30e4a27cd876eebe57ea",
+            "class": "java.util.Optional",
+            "descriptor": "(Ljava/lang/Object;)Ljava/util/Optional;",
+            "line": 128,
+            "method": "ofNullable",
+            "owner": null,
+            "inclusive": 6661040,
+            "self": 6661040,
+            "sample_records": 6,
+            "self_percent": 0.24242516706491218,
+            "inclusive_percent": 0.24242516706491218
+          },
+          {
+            "frame": "3345fd685d0e47122b6e",
+            "class": "com.mojang.serialization.DataResult",
+            "descriptor": "(Ljava/lang/Object;Lcom/mojang/serialization/Lifecycle;)Lcom/mojang/serialization/DataResult;",
+            "line": 41,
+            "method": "success",
+            "owner": null,
+            "inclusive": 6614680,
+            "self": 6614680,
+            "sample_records": 11,
+            "self_percent": 0.24073791841528247,
+            "inclusive_percent": 0.24073791841528247
+          },
+          {
+            "frame": "084d19a797044951e310",
+            "class": "org.objectweb.asm.tree.LabelNode",
+            "descriptor": "()Lorg/objectweb/asm/Label;",
+            "line": 61,
+            "method": "getLabel",
+            "owner": null,
+            "inclusive": 6157112,
+            "self": 6157112,
+            "sample_records": 18,
+            "self_percent": 0.22408496349479592,
+            "inclusive_percent": 0.22408496349479592
+          },
+          {
+            "frame": "acbfd96e4868302cf6e5",
+            "class": "java.lang.StringConcatHelper",
+            "descriptor": "([BJ)Ljava/lang/String;",
+            "line": 400,
+            "method": "newString",
+            "owner": null,
+            "inclusive": 5782768,
+            "self": 5782768,
+            "sample_records": 17,
+            "self_percent": 0.21046090377743235,
+            "inclusive_percent": 0.21046090377743235
+          },
+          {
+            "frame": "b0eddbcb7c3ac0a90f61",
+            "class": "org.objectweb.asm.tree.MethodNode",
+            "descriptor": "(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V",
+            "line": 379,
+            "method": "visitMethodInsn",
+            "owner": null,
+            "inclusive": 5703792,
+            "self": 5703792,
+            "sample_records": 14,
+            "self_percent": 0.2075866123763721,
+            "inclusive_percent": 0.2075866123763721
+          },
+          {
+            "frame": "66588fecd05b46b9e998",
+            "class": "java.util.stream.StreamSupport",
+            "descriptor": "(Ljava/util/Spliterator;Z)Ljava/util/stream/Stream;",
+            "line": 69,
+            "method": "stream",
+            "owner": null,
+            "inclusive": 5607184,
+            "self": 5607184,
+            "sample_records": 13,
+            "self_percent": 0.204070613292174,
+            "inclusive_percent": 0.204070613292174
+          },
+          {
+            "frame": "011b94c588617c4dc860",
+            "class": "java.lang.management.ThreadInfo",
+            "descriptor": "(Ljava/lang/Thread;ILjava/lang/Object;Ljava/lang/Thread;JJJJ[Ljava/lang/StackTraceElement;[Ljava/lang/management/MonitorInfo;[Ljava/lang/management/LockInfo;)V",
+            "line": 242,
+            "method": "initialize",
+            "owner": null,
+            "inclusive": 5246472,
+            "self": 5246472,
+            "sample_records": 17,
+            "self_percent": 0.19094268328990427,
+            "inclusive_percent": 0.19094268328990427
+          },
+          {
+            "frame": "12d71bfccb7a5cc8cd89",
+            "class": "java.util.regex.Matcher",
+            "descriptor": "(Ljava/util/regex/Pattern;Ljava/lang/CharSequence;)V",
+            "line": 252,
+            "method": "<init>",
+            "owner": null,
+            "inclusive": 5223704,
+            "self": 5223704,
+            "sample_records": 15,
+            "self_percent": 0.19011405349579796,
+            "inclusive_percent": 0.19011405349579796
+          },
+          {
+            "frame": "41763d3b615017b13318",
+            "class": "it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap",
+            "descriptor": "(IF)V",
+            "line": 97,
+            "method": "<init>",
+            "owner": null,
+            "inclusive": 5162744,
+            "self": 5162744,
+            "sample_records": 30,
+            "self_percent": 0.18789544526280774,
+            "inclusive_percent": 0.18789544526280774
+          },
+          {
+            "frame": "e1ac64407083a2afe4d4",
+            "class": "java.util.ArrayList",
+            "descriptor": "(I)V",
+            "line": 156,
+            "method": "<init>",
+            "owner": null,
+            "inclusive": 4799928,
+            "self": 4799928,
+            "sample_records": 9,
+            "self_percent": 0.17469094124934692,
+            "inclusive_percent": 0.17469094124934692
+          },
+          {
+            "frame": "e7373a2f4afa77903a8c",
+            "class": "it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap",
+            "descriptor": "(IF)V",
+            "line": 96,
+            "method": "<init>",
+            "owner": null,
+            "inclusive": 4757584,
+            "self": 4757584,
+            "sample_records": 29,
+            "self_percent": 0.1731498528796334,
+            "inclusive_percent": 0.1731498528796334
+          },
+          {
+            "frame": "05b0be26aed7fd0f2397",
+            "class": "java.lang.StringLatin1",
+            "descriptor": "([BII)Ljava/lang/String;",
+            "line": 756,
+            "method": "newString",
+            "owner": null,
+            "inclusive": 15692176,
+            "self": 4597528,
+            "sample_records": 43,
+            "self_percent": 0.16732469606632172,
+            "inclusive_percent": 0.5711087740671135
+          },
+          {
+            "frame": "45c21c41b728390d1185",
+            "class": "net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate",
+            "descriptor": "(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/Rotation;)Ljava/util/List;",
+            "line": 206,
+            "method": "getJigsaws",
+            "owner": null,
+            "inclusive": 4477584,
+            "self": 4477584,
+            "sample_records": 9,
+            "self_percent": 0.16295939511655502,
+            "inclusive_percent": 0.16295939511655502
+          },
+          {
+            "frame": "4d72456a33f3ddc5e812",
+            "class": "ca.spottedleaf.moonrise.patches.collisions.CollisionUtil$MergedVoxelCoordinateList",
+            "descriptor": "([DD[DDZZ)Lca/spottedleaf/moonrise/patches/collisions/CollisionUtil$MergedVoxelCoordinateList;",
+            "line": 1421,
+            "method": "merge",
+            "owner": null,
+            "inclusive": 4467216,
+            "self": 4467216,
+            "sample_records": 10,
+            "self_percent": 0.16258205702338505,
+            "inclusive_percent": 0.16258205702338505
+          },
+          {
+            "frame": "a798ec76fcb3b5a496cf",
+            "class": "org.objectweb.asm.tree.MethodNode",
+            "descriptor": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lorg/objectweb/asm/Label;Lorg/objectweb/asm/Label;I)V",
+            "line": 480,
+            "method": "visitLocalVariable",
+            "owner": null,
+            "inclusive": 4435280,
+            "self": 4435280,
+            "sample_records": 10,
+            "self_percent": 0.16141976252652193,
+            "inclusive_percent": 0.16141976252652193
+          },
+          {
+            "frame": "ba021659935f77f1590e",
+            "class": "ca.spottedleaf.concurrentutil.executor.queue.PrioritisedTaskQueue$PrioritisedQueuedTask",
+            "descriptor": "()Z",
+            "line": 219,
+            "method": "queue",
+            "owner": null,
+            "inclusive": 4345544,
+            "self": 4345544,
+            "sample_records": 4,
+            "self_percent": 0.15815386639142337,
+            "inclusive_percent": 0.15815386639142337
+          },
+          {
+            "frame": "254d01e4e146da00dc52",
+            "class": "net.minecraft.core.BlockPos",
+            "descriptor": "(III)Lnet/minecraft/core/BlockPos;",
+            "line": 129,
+            "method": "offset",
+            "owner": null,
+            "inclusive": 4218352,
+            "self": 4218352,
+            "sample_records": 8,
+            "self_percent": 0.15352477816356103,
+            "inclusive_percent": 0.15352477816356103
+          },
+          {
+            "frame": "378315c50f68ddd5be7c",
+            "class": "java.util.Spliterators",
+            "descriptor": "(Ljava/util/Collection;I)Ljava/util/Spliterator;",
+            "line": 420,
+            "method": "spliterator",
+            "owner": null,
+            "inclusive": 4189536,
+            "self": 4189536,
+            "sample_records": 8,
+            "self_percent": 0.15247603448177222,
+            "inclusive_percent": 0.15247603448177222
+          },
+          {
+            "frame": "ec0140b942cff554efd1",
+            "class": "org.objectweb.asm.Type",
+            "descriptor": "(Ljava/lang/String;II)Lorg/objectweb/asm/Type;",
+            "line": 425,
+            "method": "getTypeInternal",
+            "owner": null,
+            "inclusive": 3665480,
+            "self": 3665480,
+            "sample_records": 10,
+            "self_percent": 0.13340328257645867,
+            "inclusive_percent": 0.13340328257645867
+          },
+          {
+            "frame": "2b80c413d4f9395ecc49",
+            "class": "com.mojang.serialization.DataResult$Success",
+            "descriptor": "(Ljava/util/function/Function;)Lcom/mojang/serialization/DataResult;",
+            "line": 175,
+            "method": "map",
+            "owner": null,
+            "inclusive": 5535760,
+            "self": 3534560,
+            "sample_records": 9,
+            "self_percent": 0.12863851568237933,
+            "inclusive_percent": 0.20147117309478071
+          },
+          {
+            "frame": "e699e2f4695b514da3ee",
+            "class": "com.mojang.serialization.DataResult$Success",
+            "descriptor": "(Lcom/mojang/serialization/Lifecycle;)Lcom/mojang/serialization/DataResult;",
+            "line": 236,
+            "method": "setLifecycle",
+            "owner": null,
+            "inclusive": 3472968,
+            "self": 3472968,
+            "sample_records": 8,
+            "self_percent": 0.12639690613043816,
+            "inclusive_percent": 0.12639690613043816
+          },
+          {
+            "frame": "8bd407e9d5f2e72b6c33",
+            "class": "java.util.zip.InflaterInputStream",
+            "descriptor": "(Ljava/io/InputStream;Ljava/util/zip/Inflater;I)V",
+            "line": 89,
+            "method": "<init>",
+            "owner": null,
+            "inclusive": 3471112,
+            "self": 3471112,
+            "sample_records": 15,
+            "self_percent": 0.12632935795326578,
+            "inclusive_percent": 0.12632935795326578
+          }
+        ],
+        "limits": [
+          "Inclusive weights overlap across frames",
+          "Percentages apply only to the selected metric/filter"
+        ]
+      },
+      "hypotheses": {
+        "schema": "enslab.optimization-hypotheses/v1",
+        "findings": [
+          {
+            "id": "hotspot-0",
+            "kind": "measured-hotspot",
+            "evidence": {
+              "frame": "69194f810a6c781a63d3",
+              "class": "java.util.concurrent.ConcurrentSkipListMap",
+              "descriptor": "()Ljava/util/AbstractMap$SimpleImmutableEntry;",
+              "line": 853,
+              "method": "findFirstEntry",
+              "owner": null,
+              "inclusive": 605333376,
+              "self": 605333376,
+              "sample_records": 14,
+              "self_percent": 22.030800716820092,
+              "inclusive_percent": 22.030800716820092
+            },
+            "hypothesis": "Investigate frequency, repeated work and caller context",
+            "next_experiments": [
+              "define behavior oracle",
+              "measure a representative operation",
+              "compare one controlled intervention"
+            ],
+            "priority_within_metric": 22.030800716820092,
+            "root_cause_proven": false
+          },
+          {
+            "id": "hotspot-1",
+            "kind": "measured-hotspot",
+            "evidence": {
+              "frame": "f6d679027e98c2c5abd6",
+              "class": "jdk.internal.org.objectweb.asm.ByteVector",
+              "descriptor": "(I)V",
+              "line": 87,
+              "method": "<init>",
+              "owner": null,
+              "inclusive": 582234016,
+              "self": 582234016,
+              "sample_records": 2,
+              "self_percent": 21.190111243841013,
+              "inclusive_percent": 21.190111243841013
+            },
+            "hypothesis": "Investigate frequency, repeated work and caller context",
+            "next_experiments": [
+              "define behavior oracle",
+              "measure a representative operation",
+              "compare one controlled intervention"
+            ],
+            "priority_within_metric": 21.190111243841013,
+            "root_cause_proven": false
+          },
+          {
+            "id": "hotspot-2",
+            "kind": "measured-hotspot",
+            "evidence": {
+              "frame": "7ec31eb7e545af98fff1",
+              "class": "ca.spottedleaf.moonrise.patches.chunk_system.scheduling.task.ChunkLoadTask$ChunkDataLoadTask",
+              "descriptor": "()Lnet/minecraft/world/level/chunk/ProtoChunk;",
+              "line": 324,
+              "method": "getEmptyChunk",
+              "owner": null,
+              "inclusive": 369140400,
+              "self": 369140400,
+              "sample_records": 1,
+              "self_percent": 13.434677338735169,
+              "inclusive_percent": 13.434677338735169
+            },
+            "hypothesis": "Investigate frequency, repeated work and caller context",
+            "next_experiments": [
+              "define behavior oracle",
+              "measure a representative operation",
+              "compare one controlled intervention"
+            ],
+            "priority_within_metric": 13.434677338735169,
+            "root_cause_proven": false
+          },
+          {
+            "id": "hotspot-3",
+            "kind": "measured-hotspot",
+            "evidence": {
+              "frame": "8f92ae06dfc2f0924242",
+              "class": "sun.management.ThreadImpl",
+              "descriptor": "([JZZI)[Ljava/lang/management/ThreadInfo;",
+              "line": -1,
+              "method": "dumpThreads0",
+              "owner": null,
+              "inclusive": 179315152,
+              "self": 150636392,
+              "sample_records": 650,
+              "self_percent": 5.482334965208977,
+              "inclusive_percent": 6.526083866914194
+            },
+            "hypothesis": "Investigate frequency, repeated work and caller context",
+            "next_experiments": [
+              "define behavior oracle",
+              "measure a representative operation",
+              "compare one controlled intervention"
+            ],
+            "priority_within_metric": 5.482334965208977,
+            "root_cause_proven": false
+          },
+          {
+            "id": "hotspot-4",
+            "kind": "measured-hotspot",
+            "evidence": {
+              "frame": "0c9ff64e292911b2d8ff",
+              "class": "java.lang.Integer",
+              "descriptor": "(I)Ljava/lang/Integer;",
+              "line": 1083,
+              "method": "valueOf",
+              "owner": null,
+              "inclusive": 96817640,
+              "self": 96817640,
+              "sample_records": 352,
+              "self_percent": 3.5236288255033035,
+              "inclusive_percent": 3.5236288255033035
+            },
+            "hypothesis": "Investigate frequency, repeated work and caller context",
+            "next_experiments": [
+              "define behavior oracle",
+              "measure a representative operation",
+              "compare one controlled intervention"
+            ],
+            "priority_within_metric": 3.5236288255033035,
+            "root_cause_proven": false
+          },
+          {
+            "id": "hotspot-5",
+            "kind": "measured-hotspot",
+            "evidence": {
+              "frame": "2c3cedf5d0317975b3aa",
+              "class": "me.lucko.spark.paper.common.sampler.node.StackTraceNode$JavaDescription",
+              "descriptor": "(Ljava/lang/String;Ljava/lang/String;II)V",
+              "line": 153,
+              "method": "<init>",
+              "owner": null,
+              "inclusive": 127808624,
+              "self": 70525896,
+              "sample_records": 465,
+              "self_percent": 2.5667541585402014,
+              "inclusive_percent": 4.65152994510415
+            },
+            "hypothesis": "Investigate frequency, repeated work and caller context",
+            "next_experiments": [
+              "define behavior oracle",
+              "measure a representative operation",
+              "compare one controlled intervention"
+            ],
+            "priority_within_metric": 2.5667541585402014,
+            "root_cause_proven": false
+          },
+          {
+            "id": "hotspot-6",
+            "kind": "measured-hotspot",
+            "evidence": {
+              "frame": "ff34dd4e234d4aa63e54",
+              "class": "me.lucko.spark.paper.common.sampler.java.JavaDataAggregator",
+              "descriptor": "(Ljava/lang/StackTraceElement;Ljava/lang/StackTraceElement;)Lme/lucko/spark/paper/common/sampler/node/StackTraceNode$Description;",
+              "line": 42,
+              "method": "lambda$static$0",
+              "owner": null,
+              "inclusive": 196034960,
+              "self": 68226336,
+              "sample_records": 719,
+              "self_percent": 2.4830628404913995,
+              "inclusive_percent": 7.134592785595549
+            },
+            "hypothesis": "Investigate frequency, repeated work and caller context",
+            "next_experiments": [
+              "define behavior oracle",
+              "measure a representative operation",
+              "compare one controlled intervention"
+            ],
+            "priority_within_metric": 2.4830628404913995,
+            "root_cause_proven": false
+          },
+          {
+            "id": "hotspot-7",
+            "kind": "measured-hotspot",
+            "evidence": {
+              "frame": "dfb5182a9c6b356672f2",
+              "class": "java.util.Arrays",
+              "descriptor": "([BI)[B",
+              "line": 3541,
+              "method": "copyOf",
+              "owner": null,
+              "inclusive": 55610848,
+              "self": 55610848,
+              "sample_records": 79,
+              "self_percent": 2.0239285632606077,
+              "inclusive_percent": 2.0239285632606077
+            },
+            "hypothesis": "Investigate frequency, repeated work and caller context",
+            "next_experiments": [
+              "define behavior oracle",
+              "measure a representative operation",
+              "compare one controlled intervention"
+            ],
+            "priority_within_metric": 2.0239285632606077,
+            "root_cause_proven": false
+          },
+          {
+            "id": "hotspot-8",
+            "kind": "measured-hotspot",
+            "evidence": {
+              "frame": "c545b8bd033faff2ff08",
+              "class": "java.lang.AbstractStringBuilder",
+              "descriptor": "(I)V",
+              "line": 101,
+              "method": "<init>",
+              "owner": null,
+              "inclusive": 46379424,
+              "self": 46379424,
+              "sample_records": 7,
+              "self_percent": 1.6879555762425082,
+              "inclusive_percent": 1.6879555762425082
+            },
+            "hypothesis": "Investigate frequency, repeated work and caller context",
+            "next_experiments": [
+              "define behavior oracle",
+              "measure a representative operation",
+              "compare one controlled intervention"
+            ],
+            "priority_within_metric": 1.6879555762425082,
+            "root_cause_proven": false
+          },
+          {
+            "id": "hotspot-9",
+            "kind": "measured-hotspot",
+            "evidence": {
+              "frame": "1a702e8cf9cd21009491",
+              "class": "net.minecraft.world.level.chunk.PalettedContainer",
+              "descriptor": "(Lnet/minecraft/core/IdMap;Lnet/minecraft/world/level/chunk/PalettedContainer$Strategy;)Lnet/minecraft/world/level/chunk/PalettedContainerRO$PackedData;",
+              "line": 351,
+              "method": "pack",
+              "owner": null,
+              "inclusive": 42340584,
+              "self": 42340584,
+              "sample_records": 66,
+              "self_percent": 1.540964046128825,
+              "inclusive_percent": 1.540964046128825
+            },
+            "hypothesis": "Investigate frequency, repeated work and caller context",
+            "next_experiments": [
+              "define behavior oracle",
+              "measure a representative operation",
+              "compare one controlled intervention"
+            ],
+            "priority_within_metric": 1.540964046128825,
+            "root_cause_proven": false
+          },
+          {
+            "id": "hotspot-10",
+            "kind": "measured-hotspot",
+            "evidence": {
+              "frame": "ef7a29d75e19ef05283f",
+              "class": "me.lucko.spark.paper.lib.asm.ClassReader",
+              "descriptor": "(I[Lme/lucko/spark/paper/lib/asm/Label;)Lme/lucko/spark/paper/lib/asm/Label;",
+              "line": 2693,
+              "method": "readLabel",
+              "owner": null,
+              "inclusive": 39837656,
+              "self": 39837656,
+              "sample_records": 27,
+              "self_percent": 1.4498712530287314,
+              "inclusive_percent": 1.4498712530287314
+            },
+            "hypothesis": "Investigate frequency, repeated work and caller context",
+            "next_experiments": [
+              "define behavior oracle",
+              "measure a representative operation",
+              "compare one controlled intervention"
+            ],
+            "priority_within_metric": 1.4498712530287314,
+            "root_cause_proven": false
+          },
+          {
+            "id": "hotspot-11",
+            "kind": "measured-hotspot",
+            "evidence": {
+              "frame": "29123c20c8e697ca7749",
+              "class": "jdk.internal.misc.Unsafe",
+              "descriptor": "(Ljava/lang/Class;)Ljava/lang/Object;",
+              "line": -1,
+              "method": "allocateInstance",
+              "owner": null,
+              "inclusive": 32866688,
+              "self": 32866688,
+              "sample_records": 26,
+              "self_percent": 1.196166413843836,
+              "inclusive_percent": 1.196166413843836
+            },
+            "hypothesis": "Investigate frequency, repeated work and caller context",
+            "next_experiments": [
+              "define behavior oracle",
+              "measure a representative operation",
+              "compare one controlled intervention"
+            ],
+            "priority_within_metric": 1.196166413843836,
+            "root_cause_proven": false
+          },
+          {
+            "id": "hotspot-12",
+            "kind": "measured-hotspot",
+            "evidence": {
+              "frame": "fa6b0e8a4d7aa2ae8af6",
+              "class": "java.util.HashMap",
+              "descriptor": "(I)Ljava/util/HashMap;",
+              "line": 2584,
+              "method": "newHashMap",
+              "owner": null,
+              "inclusive": 32044800,
+              "self": 32044800,
+              "sample_records": 1,
+              "self_percent": 1.166254217593904,
+              "inclusive_percent": 1.166254217593904
+            },
+            "hypothesis": "Investigate frequency, repeated work and caller context",
+            "next_experiments": [
+              "define behavior oracle",
+              "measure a representative operation",
+              "compare one controlled intervention"
+            ],
+            "priority_within_metric": 1.166254217593904,
+            "root_cause_proven": false
+          },
+          {
+            "id": "hotspot-13",
+            "kind": "measured-hotspot",
+            "evidence": {
+              "frame": "acb6369fee6f362d396a",
+              "class": "net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate",
+              "descriptor": "(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/Mirror;Lnet/minecraft/world/level/block/Rotation;Lnet/minecraft/core/BlockPos;)Lnet/minecraft/core/BlockPos;",
+              "line": 579,
+              "method": "transform",
+              "owner": null,
+              "inclusive": 29362840,
+              "self": 29362840,
+              "sample_records": 4,
+              "self_percent": 1.0686456458000981,
+              "inclusive_percent": 1.0686456458000981
+            },
+            "hypothesis": "Investigate frequency, repeated work and caller context",
+            "next_experiments": [
+              "define behavior oracle",
+              "measure a representative operation",
+              "compare one controlled intervention"
+            ],
+            "priority_within_metric": 1.0686456458000981,
+            "root_cause_proven": false
+          },
+          {
+            "id": "hotspot-14",
+            "kind": "measured-hotspot",
+            "evidence": {
+              "frame": "1ec753b7af807293c503",
+              "class": "java.lang.management.ThreadInfo",
+              "descriptor": "()[Ljava/lang/StackTraceElement;",
+              "line": 531,
+              "method": "getStackTrace",
+              "owner": null,
+              "inclusive": 31204016,
+              "self": 25819952,
+              "sample_records": 111,
+              "self_percent": 0.9397040367882513,
+              "inclusive_percent": 1.1356543110229322
+            },
+            "hypothesis": "Investigate frequency, repeated work and caller context",
+            "next_experiments": [
+              "define behavior oracle",
+              "measure a representative operation",
+              "compare one controlled intervention"
+            ],
+            "priority_within_metric": 0.9397040367882513,
+            "root_cause_proven": false
+          },
+          {
+            "id": "hotspot-15",
+            "kind": "measured-hotspot",
+            "evidence": {
+              "frame": "a638e6191922c1aa855c",
+              "class": "me.lucko.spark.paper.lib.asm.ClassReader",
+              "descriptor": "(Ljava/io/InputStream;Z)[B",
+              "line": 320,
+              "method": "readStream",
+              "owner": null,
+              "inclusive": 22501712,
+              "self": 22501712,
+              "sample_records": 9,
+              "self_percent": 0.8189383776176902,
+              "inclusive_percent": 0.8189383776176902
+            },
+            "hypothesis": "Investigate frequency, repeated work and caller context",
+            "next_experiments": [
+              "define behavior oracle",
+              "measure a representative operation",
+              "compare one controlled intervention"
+            ],
+            "priority_within_metric": 0.8189383776176902,
+            "root_cause_proven": false
+          },
+          {
+            "id": "hotspot-16",
+            "kind": "measured-hotspot",
+            "evidence": {
+              "frame": "6d124b7876e28b54b4e5",
+              "class": "jdk.internal.misc.Unsafe",
+              "descriptor": "(Ljava/lang/Class;I)Ljava/lang/Object;",
+              "line": 1380,
+              "method": "allocateUninitializedArray",
+              "owner": null,
+              "inclusive": 15138744,
+              "self": 15138744,
+              "sample_records": 57,
+              "self_percent": 0.5509668975644849,
+              "inclusive_percent": 0.5509668975644849
+            },
+            "hypothesis": "Investigate frequency, repeated work and caller context",
+            "next_experiments": [
+              "define behavior oracle",
+              "measure a representative operation",
+              "compare one controlled intervention"
+            ],
+            "priority_within_metric": 0.5509668975644849,
+            "root_cause_proven": false
+          },
+          {
+            "id": "hotspot-17",
+            "kind": "measured-hotspot",
+            "evidence": {
+              "frame": "f9c2b378eb2dd0bddac7",
+              "class": "java.util.Arrays",
+              "descriptor": "([BII)[B",
+              "line": 3863,
+              "method": "copyOfRangeByte",
+              "owner": null,
+              "inclusive": 12623824,
+              "self": 12623824,
+              "sample_records": 38,
+              "self_percent": 0.45943766171619566,
+              "inclusive_percent": 0.45943766171619566
+            },
+            "hypothesis": "Investigate frequency, repeated work and caller context",
+            "next_experiments": [
+              "define behavior oracle",
+              "measure a representative operation",
+              "compare one controlled intervention"
+            ],
+            "priority_within_metric": 0.45943766171619566,
+            "root_cause_proven": false
+          },
+          {
+            "id": "hotspot-18",
+            "kind": "measured-hotspot",
+            "evidence": {
+              "frame": "6ed8666e358aa69994b0",
+              "class": "java.util.regex.Pattern",
+              "descriptor": "(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;",
+              "line": 1180,
+              "method": "matcher",
+              "owner": null,
+              "inclusive": 30569432,
+              "self": 12519688,
+              "sample_records": 113,
+              "self_percent": 0.45564768489613877,
+              "inclusive_percent": 1.1125589487046277
+            },
+            "hypothesis": "Investigate frequency, repeated work and caller context",
+            "next_experiments": [
+              "define behavior oracle",
+              "measure a representative operation",
+              "compare one controlled intervention"
+            ],
+            "priority_within_metric": 0.45564768489613877,
+            "root_cause_proven": false
+          },
+          {
+            "id": "hotspot-19",
+            "kind": "measured-hotspot",
+            "evidence": {
+              "frame": "c0f43df96cea1c413898",
+              "class": "me.lucko.spark.paper.common.sampler.source.ClassSourceLookup$MethodCallByLine",
+              "descriptor": "()I",
+              "line": 460,
+              "method": "hashCode",
+              "owner": null,
+              "inclusive": 13018088,
+              "self": 12494376,
+              "sample_records": 3,
+              "self_percent": 0.45472646751435647,
+              "inclusive_percent": 0.4737866997144183
+            },
+            "hypothesis": "Investigate frequency, repeated work and caller context",
+            "next_experiments": [
+              "define behavior oracle",
+              "measure a representative operation",
+              "compare one controlled intervention"
+            ],
+            "priority_within_metric": 0.45472646751435647,
+            "root_cause_proven": false
+          },
+          {
+            "id": "hotspot-20",
+            "kind": "measured-hotspot",
+            "evidence": {
+              "frame": "8da5e9b81ff985ad1684",
+              "class": "java.lang.StringUTF16",
+              "descriptor": "([CII)[B",
+              "line": 211,
+              "method": "compress",
+              "owner": null,
+              "inclusive": 12364312,
+              "self": 12364312,
+              "sample_records": 57,
+              "self_percent": 0.44999285430543856,
+              "inclusive_percent": 0.44999285430543856
+            },
+            "hypothesis": "Investigate frequency, repeated work and caller context",
+            "next_experiments": [
+              "define behavior oracle",
+              "measure a representative operation",
+              "compare one controlled intervention"
+            ],
+            "priority_within_metric": 0.44999285430543856,
+            "root_cause_proven": false
+          },
+          {
+            "id": "hotspot-21",
+            "kind": "measured-hotspot",
+            "evidence": {
+              "frame": "baff48419891acd18dd8",
+              "class": "java.util.regex.Matcher",
+              "descriptor": "(Ljava/util/regex/Pattern;Ljava/lang/CharSequence;)V",
+              "line": 251,
+              "method": "<init>",
+              "owner": null,
+              "inclusive": 10985544,
+              "self": 10985544,
+              "sample_records": 43,
+              "self_percent": 0.3998132933444243,
+              "inclusive_percent": 0.3998132933444243
+            },
+            "hypothesis": "Investigate frequency, repeated work and caller context",
+            "next_experiments": [
+              "define behavior oracle",
+              "measure a representative operation",
+              "compare one controlled intervention"
+            ],
+            "priority_within_metric": 0.3998132933444243,
+            "root_cause_proven": false
+          },
+          {
+            "id": "hotspot-22",
+            "kind": "measured-hotspot",
+            "evidence": {
+              "frame": "cadb90db6adf46beaa94",
+              "class": "net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate$JigsawBlockInfo",
+              "descriptor": "(Lnet/minecraft/world/level/levelgen/structure/templatesystem/StructureTemplate$StructureBlockInfo;)Lnet/minecraft/world/level/levelgen/structure/templatesystem/StructureTemplate$JigsawBlockInfo;",
+              "line": 880,
+              "method": "withInfo",
+              "owner": null,
+              "inclusive": 9575480,
+              "self": 9575480,
+              "sample_records": 21,
+              "self_percent": 0.34849473036143386,
+              "inclusive_percent": 0.34849473036143386
+            },
+            "hypothesis": "Investigate frequency, repeated work and caller context",
+            "next_experiments": [
+              "define behavior oracle",
+              "measure a representative operation",
+              "compare one controlled intervention"
+            ],
+            "priority_within_metric": 0.34849473036143386,
+            "root_cause_proven": false
+          },
+          {
+            "id": "hotspot-23",
+            "kind": "measured-hotspot",
+            "evidence": {
+              "frame": "5162b86c0d7fd1bd59ba",
+              "class": "org.objectweb.asm.tree.MethodNode",
+              "descriptor": "(II)V",
+              "line": 351,
+              "method": "visitVarInsn",
+              "owner": null,
+              "inclusive": 9130144,
+              "self": 9130144,
+              "sample_records": 18,
+              "self_percent": 0.33228695286722576,
+              "inclusive_percent": 0.33228695286722576
+            },
+            "hypothesis": "Investigate frequency, repeated work and caller context",
+            "next_experiments": [
+              "define behavior oracle",
+              "measure a representative operation",
+              "compare one controlled intervention"
+            ],
+            "priority_within_metric": 0.33228695286722576,
+            "root_cause_proven": false
+          },
+          {
+            "id": "hotspot-24",
+            "kind": "measured-hotspot",
+            "evidence": {
+              "frame": "cb93e4e460d4ae594fc5",
+              "class": "java.lang.Object",
+              "descriptor": "()Ljava/lang/Object;",
+              "line": -1,
+              "method": "clone",
+              "owner": null,
+              "inclusive": 9070288,
+              "self": 9070288,
+              "sample_records": 30,
+              "self_percent": 0.33010852415341574,
+              "inclusive_percent": 0.33010852415341574
+            },
+            "hypothesis": "Investigate frequency, repeated work and caller context",
+            "next_experiments": [
+              "define behavior oracle",
+              "measure a representative operation",
+              "compare one controlled intervention"
+            ],
+            "priority_within_metric": 0.33010852415341574,
+            "root_cause_proven": false
+          },
+          {
+            "id": "hotspot-25",
+            "kind": "measured-hotspot",
+            "evidence": {
+              "frame": "fde19f867f2492349ffa",
+              "class": "net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate",
+              "descriptor": "(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/Mirror;Lnet/minecraft/world/level/block/Rotation;Lnet/minecraft/core/BlockPos;)Lnet/minecraft/core/BlockPos;",
+              "line": 581,
+              "method": "transform",
+              "owner": null,
+              "inclusive": 8138104,
+              "self": 8138104,
+              "sample_records": 9,
+              "self_percent": 0.2961821610126392,
+              "inclusive_percent": 0.2961821610126392
+            },
+            "hypothesis": "Investigate frequency, repeated work and caller context",
+            "next_experiments": [
+              "define behavior oracle",
+              "measure a representative operation",
+              "compare one controlled intervention"
+            ],
+            "priority_within_metric": 0.2961821610126392,
+            "root_cause_proven": false
+          },
+          {
+            "id": "hotspot-26",
+            "kind": "measured-hotspot",
+            "evidence": {
+              "frame": "f3968cdcd8f4fb5ef233",
+              "class": "org.objectweb.asm.tree.MethodNode",
+              "descriptor": "(Lorg/objectweb/asm/Label;)Lorg/objectweb/asm/tree/LabelNode;",
+              "line": 534,
+              "method": "getLabelNode",
+              "owner": null,
+              "inclusive": 7208272,
+              "self": 7208272,
+              "sample_records": 15,
+              "self_percent": 0.26234139771707254,
+              "inclusive_percent": 0.26234139771707254
+            },
+            "hypothesis": "Investigate frequency, repeated work and caller context",
+            "next_experiments": [
+              "define behavior oracle",
+              "measure a representative operation",
+              "compare one controlled intervention"
+            ],
+            "priority_within_metric": 0.26234139771707254,
+            "root_cause_proven": false
+          },
+          {
+            "id": "hotspot-27",
+            "kind": "measured-hotspot",
+            "evidence": {
+              "frame": "c42e14f4634563c90f06",
+              "class": "java.lang.Integer",
+              "descriptor": "(II)Ljava/lang/String;",
+              "line": 367,
+              "method": "toUnsignedString0",
+              "owner": null,
+              "inclusive": 7078224,
+              "self": 7078224,
+              "sample_records": 25,
+              "self_percent": 0.25760836682002675,
+              "inclusive_percent": 0.25760836682002675
+            },
+            "hypothesis": "Investigate frequency, repeated work and caller context",
+            "next_experiments": [
+              "define behavior oracle",
+              "measure a representative operation",
+              "compare one controlled intervention"
+            ],
+            "priority_within_metric": 0.25760836682002675,
+            "root_cause_proven": false
+          },
+          {
+            "id": "hotspot-28",
+            "kind": "measured-hotspot",
+            "evidence": {
+              "frame": "30e4a27cd876eebe57ea",
+              "class": "java.util.Optional",
+              "descriptor": "(Ljava/lang/Object;)Ljava/util/Optional;",
+              "line": 128,
+              "method": "ofNullable",
+              "owner": null,
+              "inclusive": 6661040,
+              "self": 6661040,
+              "sample_records": 6,
+              "self_percent": 0.24242516706491218,
+              "inclusive_percent": 0.24242516706491218
+            },
+            "hypothesis": "Investigate frequency, repeated work and caller context",
+            "next_experiments": [
+              "define behavior oracle",
+              "measure a representative operation",
+              "compare one controlled intervention"
+            ],
+            "priority_within_metric": 0.24242516706491218,
+            "root_cause_proven": false
+          },
+          {
+            "id": "hotspot-29",
+            "kind": "measured-hotspot",
+            "evidence": {
+              "frame": "3345fd685d0e47122b6e",
+              "class": "com.mojang.serialization.DataResult",
+              "descriptor": "(Ljava/lang/Object;Lcom/mojang/serialization/Lifecycle;)Lcom/mojang/serialization/DataResult;",
+              "line": 41,
+              "method": "success",
+              "owner": null,
+              "inclusive": 6614680,
+              "self": 6614680,
+              "sample_records": 11,
+              "self_percent": 0.24073791841528247,
+              "inclusive_percent": 0.24073791841528247
+            },
+            "hypothesis": "Investigate frequency, repeated work and caller context",
+            "next_experiments": [
+              "define behavior oracle",
+              "measure a representative operation",
+              "compare one controlled intervention"
+            ],
+            "priority_within_metric": 0.24073791841528247,
+            "root_cause_proven": false
+          },
+          {
+            "id": "wait-30",
+            "kind": "observed-wait",
+            "evidence": {
+              "kind": "jdk.ThreadPark",
+              "operation": "jdk.internal.misc.Unsafe.park",
+              "owner": null,
+              "thread": "pool-13-thread-1",
+              "count": 5,
+              "sum": 23700.54969,
+              "mean": 4740.109938,
+              "min": 24.625122,
+              "max": 20879.227005,
+              "p50": 256.951259,
+              "p95": 17181.600896799995,
+              "p99": 20139.701783359997
+            },
+            "hypothesis": "Check thread role, expected waits and synchronization/I/O boundaries",
+            "root_cause_proven": false
+          },
+          {
+            "id": "wait-31",
+            "kind": "observed-wait",
+            "evidence": {
+              "kind": "jdk.ThreadPark",
+              "operation": "jdk.internal.misc.Unsafe.park",
+              "owner": null,
+              "thread": "Craft Async Scheduler Management Thread",
+              "count": 458,
+              "sum": 23585.191752,
+              "mean": 51.49605186026201,
+              "min": 10.363985,
+              "max": 373.917909,
+              "p50": 49.9820505,
+              "p95": 57.53615499999998,
+              "p99": 115.73282988000007
+            },
+            "hypothesis": "Check thread role, expected waits and synchronization/I/O boundaries",
+            "root_cause_proven": false
+          },
+          {
+            "id": "wait-32",
+            "kind": "observed-wait",
+            "evidence": {
+              "kind": "jdk.ThreadPark",
+              "operation": "jdk.internal.misc.Unsafe.park",
+              "owner": null,
+              "thread": "Log4j2-AsyncAppenderEventDispatcher-1-Async",
+              "count": 16,
+              "sum": 23157.16515,
+              "mean": 1447.322821875,
+              "min": 15.346408,
+              "max": 16530.31045,
+              "p50": 333.156526,
+              "p95": 5339.88296125,
+              "p99": 14292.224952249995
+            },
+            "hypothesis": "Check thread role, expected waits and synchronization/I/O boundaries",
+            "root_cause_proven": false
+          },
+          {
+            "id": "wait-33",
+            "kind": "observed-wait",
+            "evidence": {
+              "kind": "jdk.ThreadPark",
+              "operation": "jdk.internal.misc.Unsafe.park",
+              "owner": null,
+              "thread": "spark-monitoring-thread",
+              "count": 25,
+              "sum": 22895.047203,
+              "mean": 915.80188812,
+              "min": 96.400209,
+              "max": 1010.301959,
+              "p50": 996.828228,
+              "p95": 998.8902559999999,
+              "p99": 1007.57529332
+            },
+            "hypothesis": "Check thread role, expected waits and synchronization/I/O boundaries",
+            "root_cause_proven": false
+          },
+          {
+            "id": "wait-34",
+            "kind": "observed-wait",
+            "evidence": {
+              "kind": "jdk.ThreadPark",
+              "operation": "jdk.internal.misc.Unsafe.park",
+              "owner": null,
+              "thread": "pool-13-thread-2",
+              "count": 5,
+              "sum": 21811.43999,
+              "mean": 4362.287998,
+              "min": 44.005313,
+              "max": 19054.582356,
+              "p50": 456.063448,
+              "p95": 15683.758969799997,
+              "p99": 18380.41767876
+            },
+            "hypothesis": "Check thread role, expected waits and synchronization/I/O boundaries",
+            "root_cause_proven": false
+          },
+          {
+            "id": "wait-35",
+            "kind": "observed-wait",
+            "evidence": {
+              "kind": "jdk.ThreadPark",
+              "operation": "jdk.internal.misc.Unsafe.park",
+              "owner": null,
+              "thread": "Paper Async Task Handler Thread - 0",
+              "count": 6,
+              "sum": 21719.646426,
+              "mean": 3619.9410709999997,
+              "min": 12.364803,
+              "max": 19422.92271,
+              "p50": 72.2659115,
+              "p95": 15094.418426749997,
+              "p99": 18557.22185335
+            },
+            "hypothesis": "Check thread role, expected waits and synchronization/I/O boundaries",
+            "root_cause_proven": false
+          },
+          {
+            "id": "wait-36",
+            "kind": "observed-wait",
+            "evidence": {
+              "kind": "jdk.ThreadPark",
+              "operation": "jdk.internal.misc.Unsafe.park",
+              "owner": null,
+              "thread": "Paper Async Task Handler Thread - 1",
+              "count": 3,
+              "sum": 21533.042978,
+              "mean": 7177.680992666667,
+              "min": 1235.602495,
+              "max": 18505.168073,
+              "p50": 1792.27241,
+              "p95": 16833.8785067,
+              "p99": 18170.91015974
+            },
+            "hypothesis": "Check thread role, expected waits and synchronization/I/O boundaries",
+            "root_cause_proven": false
+          },
+          {
+            "id": "wait-37",
+            "kind": "observed-wait",
+            "evidence": {
+              "kind": "jdk.ThreadPark",
+              "operation": "jdk.internal.misc.Unsafe.park",
+              "owner": null,
+              "thread": "Paper Common Worker #0",
+              "count": 63,
+              "sum": 21449.330524,
+              "mean": 340.46556387301587,
+              "min": 10.336914,
+              "max": 940.353448,
+              "p50": 489.400508,
+              "p95": 507.9630907,
+              "p99": 718.2211971200009
+            },
+            "hypothesis": "Check thread role, expected waits and synchronization/I/O boundaries",
+            "root_cause_proven": false
+          },
+          {
+            "id": "wait-38",
+            "kind": "observed-wait",
+            "evidence": {
+              "kind": "jdk.ThreadPark",
+              "operation": "jdk.internal.misc.Unsafe.park",
+              "owner": null,
+              "thread": "Server thread",
+              "count": 448,
+              "sum": 19296.061543,
+              "mean": 43.07156594419643,
+              "min": 10.460003,
+              "max": 114.859543,
+              "p50": 47.699196,
+              "p95": 49.5489892,
+              "p99": 57.891628299999944
+            },
+            "hypothesis": "Check thread role, expected waits and synchronization/I/O boundaries",
+            "root_cause_proven": false
+          },
+          {
+            "id": "wait-39",
+            "kind": "observed-wait",
+            "evidence": {
+              "kind": "jdk.ThreadPark",
+              "operation": "jdk.internal.misc.Unsafe.park",
+              "owner": null,
+              "thread": "Paper I/O Worker #0",
+              "count": 47,
+              "sum": 18947.922348,
+              "mean": 403.147284,
+              "min": 10.182024,
+              "max": 12055.584824,
+              "p50": 21.006586,
+              "p95": 321.4791912999987,
+              "p99": 8847.568878779994
+            },
+            "hypothesis": "Check thread role, expected waits and synchronization/I/O boundaries",
+            "root_cause_proven": false
+          },
+          {
+            "id": "wait-40",
+            "kind": "observed-wait",
+            "evidence": {
+              "kind": "jdk.ThreadPark",
+              "operation": "jdk.internal.misc.Unsafe.park",
+              "owner": null,
+              "thread": "Paper Common Worker #1",
+              "count": 30,
+              "sum": 18729.4784,
+              "mean": 624.3159466666667,
+              "min": 11.618783,
+              "max": 5495.729069,
+              "p50": 117.030644,
+              "p95": 2125.7244816999983,
+              "p99": 4598.090097870003
+            },
+            "hypothesis": "Check thread role, expected waits and synchronization/I/O boundaries",
+            "root_cause_proven": false
+          },
+          {
+            "id": "wait-41",
+            "kind": "observed-wait",
+            "evidence": {
+              "kind": "jdk.ThreadPark",
+              "operation": "jdk.internal.misc.Unsafe.park",
+              "owner": null,
+              "thread": "Paper Async Command Builder Thread Pool - 0",
+              "count": 1,
+              "sum": 18477.774198,
+              "mean": 18477.774198,
+              "min": 18477.774198,
+              "max": 18477.774198,
+              "p50": 18477.774198,
+              "p95": 18477.774198,
+              "p99": 18477.774198
+            },
+            "hypothesis": "Check thread role, expected waits and synchronization/I/O boundaries",
+            "root_cause_proven": false
+          },
+          {
+            "id": "wait-42",
+            "kind": "observed-wait",
+            "evidence": {
+              "kind": "jdk.ThreadPark",
+              "operation": "jdk.internal.misc.Unsafe.park",
+              "owner": null,
+              "thread": "User Authenticator #0",
+              "count": 2,
+              "sum": 18396.597103,
+              "mean": 9198.2985515,
+              "min": 1316.768442,
+              "max": 17079.828661,
+              "p50": 9198.2985515,
+              "p95": 16291.67565005,
+              "p99": 16922.198058809998
+            },
+            "hypothesis": "Check thread role, expected waits and synchronization/I/O boundaries",
+            "root_cause_proven": false
+          },
+          {
+            "id": "wait-43",
+            "kind": "observed-wait",
+            "evidence": {
+              "kind": "jdk.ThreadPark",
+              "operation": "jdk.internal.misc.Unsafe.park",
+              "owner": null,
+              "thread": "spark-java-sampler-0-0",
+              "count": 903,
+              "sum": 11423.930749,
+              "mean": 12.651086100775192,
+              "min": 10.024596,
+              "max": 96.466304,
+              "p50": 11.910256,
+              "p95": 16.737621199999996,
+              "p99": 23.783943180000033
+            },
+            "hypothesis": "Check thread role, expected waits and synchronization/I/O boundaries",
+            "root_cause_proven": false
+          },
+          {
+            "id": "wait-44",
+            "kind": "observed-wait",
+            "evidence": {
+              "kind": "jdk.ThreadPark",
+              "operation": "jdk.internal.misc.Unsafe.park",
+              "owner": null,
+              "thread": "spark-java-sampler-0-2",
+              "count": 854,
+              "sum": 11015.954079,
+              "mean": 12.899243652224824,
+              "min": 10.021189,
+              "max": 95.530168,
+              "p50": 11.935021500000001,
+              "p95": 17.691202599999993,
+              "p99": 27.488978470000045
+            },
+            "hypothesis": "Check thread role, expected waits and synchronization/I/O boundaries",
+            "root_cause_proven": false
+          },
+          {
+            "id": "wait-45",
+            "kind": "observed-wait",
+            "evidence": {
+              "kind": "jdk.ThreadPark",
+              "operation": "jdk.internal.misc.Unsafe.park",
+              "owner": null,
+              "thread": "spark-java-sampler-0-1",
+              "count": 850,
+              "sum": 10888.191268,
+              "mean": 12.809636785882354,
+              "min": 10.01882,
+              "max": 81.477703,
+              "p50": 11.961051999999999,
+              "p95": 16.92673119999999,
+              "p99": 26.771410839999973
+            },
+            "hypothesis": "Check thread role, expected waits and synchronization/I/O boundaries",
+            "root_cause_proven": false
+          },
+          {
+            "id": "wait-46",
+            "kind": "observed-wait",
+            "evidence": {
+              "kind": "jdk.ThreadPark",
+              "operation": "jdk.internal.misc.Unsafe.park",
+              "owner": null,
+              "thread": "spark-java-sampler-0-4",
+              "count": 832,
+              "sum": 10550.549083,
+              "mean": 12.680948417067308,
+              "min": 10.01872,
+              "max": 92.147591,
+              "p50": 11.934846499999999,
+              "p95": 16.239179749999998,
+              "p99": 25.97119579999998
+            },
+            "hypothesis": "Check thread role, expected waits and synchronization/I/O boundaries",
+            "root_cause_proven": false
+          },
+          {
+            "id": "wait-47",
+            "kind": "observed-wait",
+            "evidence": {
+              "kind": "jdk.ThreadPark",
+              "operation": "jdk.internal.misc.Unsafe.park",
+              "owner": null,
+              "thread": "spark-java-sampler-0-3",
+              "count": 820,
+              "sum": 10506.970815,
+              "mean": 12.813379042682927,
+              "min": 10.025639,
+              "max": 90.130687,
+              "p50": 11.9594705,
+              "p95": 16.525854699999996,
+              "p99": 27.516969409999952
+            },
+            "hypothesis": "Check thread role, expected waits and synchronization/I/O boundaries",
+            "root_cause_proven": false
+          }
+        ],
+        "limits": [
+          "Heuristic research leads, not automatic defect findings",
+          "Idle thread waits can be normal"
+        ]
+      }
+    },
+    {
+      "hotspots": {
+        "schema": "enslab.hotspots/v1",
+        "metric": "execution-samples",
+        "unit": "samples",
+        "excluded_untimed": 0,
+        "available_dimensions": [
+          [
+            "allocation-estimated-bytes",
+            "bytes"
+          ],
+          [
+            "execution-samples",
+            "samples"
+          ]
+        ],
+        "total": 1411,
+        "records": 1411,
+        "hotspots": [
+          {
+            "frame": "c4d716cf0d07b6423642",
+            "class": "io.netty.channel.epoll.Native",
+            "descriptor": "(IJII)I",
+            "line": -1,
+            "method": "epollWait",
+            "owner": null,
+            "inclusive": 625,
+            "self": 625,
+            "sample_records": 625,
+            "self_percent": 44.29482636428065,
+            "inclusive_percent": 44.29482636428065
+          },
+          {
+            "frame": "ea842259041d6dcb9dd8",
+            "class": "java.io.FileInputStream",
+            "descriptor": "()I",
+            "line": -1,
+            "method": "read0",
+            "owner": null,
+            "inclusive": 234,
+            "self": 234,
+            "sample_records": 234,
+            "self_percent": 16.583982990786676,
+            "inclusive_percent": 16.583982990786676
+          },
+          {
+            "frame": "46093d4798c6e2640c28",
+            "class": "sun.nio.ch.EPoll",
+            "descriptor": "(IJII)I",
+            "line": -1,
+            "method": "wait",
+            "owner": null,
+            "inclusive": 233,
+            "self": 233,
+            "sample_records": 233,
+            "self_percent": 16.51311126860383,
+            "inclusive_percent": 16.51311126860383
+          },
+          {
+            "frame": "a2e7ab548e53d50557e1",
+            "class": "io.netty.channel.epoll.Native",
+            "descriptor": "(IJIIIIJ)J",
+            "line": -1,
+            "method": "epollWait0",
+            "owner": null,
+            "inclusive": 56,
+            "self": 56,
+            "sample_records": 56,
+            "self_percent": 3.968816442239546,
+            "inclusive_percent": 3.968816442239546
+          },
+          {
+            "frame": "498b1c94be3036fef69a",
+            "class": "net.minecraft.world.level.chunk.PalettedContainer",
+            "descriptor": "([ILjava/util/function/IntUnaryOperator;)V",
+            "line": 375,
+            "method": "swapPalette",
+            "owner": null,
+            "inclusive": 35,
+            "self": 35,
+            "sample_records": 35,
+            "self_percent": 2.4805102763997167,
+            "inclusive_percent": 2.4805102763997167
+          },
+          {
+            "frame": "2320ee0bd3926b48f7d5",
+            "class": "me.lucko.spark.paper.common.sampler.node.AbstractNode",
+            "descriptor": "(I)Ljava/util/concurrent/atomic/LongAdder;",
+            "line": 54,
+            "method": "getTimeAccumulator",
+            "owner": null,
+            "inclusive": 14,
+            "self": 14,
+            "sample_records": 14,
+            "self_percent": 0.9922041105598866,
+            "inclusive_percent": 0.9922041105598866
+          },
+          {
+            "frame": "32da30ee6529b14bfda0",
+            "class": "net.minecraft.world.level.chunk.PalettedContainer",
+            "descriptor": "([ILjava/util/function/IntUnaryOperator;)V",
+            "line": 379,
+            "method": "swapPalette",
+            "owner": null,
+            "inclusive": 9,
+            "self": 9,
+            "sample_records": 9,
+            "self_percent": 0.6378454996456413,
+            "inclusive_percent": 0.6378454996456413
+          },
+          {
+            "frame": "c1665842c6709e3aa860",
+            "class": "ca.spottedleaf.moonrise.patches.collisions.CollisionUtil",
+            "descriptor": "(Lca/spottedleaf/moonrise/patches/collisions/shape/CachedShapeData;Lca/spottedleaf/moonrise/patches/collisions/shape/CachedShapeData;Lca/spottedleaf/moonrise/patches/collisions/CollisionUtil$MergedVoxelCoordinateList;Lca/spottedleaf/moonrise/patches/collisions/CollisionUtil$MergedVoxelCoordinateList;Lca/spottedleaf/moonrise/patches/collisions/CollisionUtil$MergedVoxelCoordinateList;I)Lnet/minecraft/world/phys/shapes/BitSetDiscreteVoxelShape;",
+            "line": 1093,
+            "method": "merge",
+            "owner": null,
+            "inclusive": 5,
+            "self": 5,
+            "sample_records": 5,
+            "self_percent": 0.3543586109142452,
+            "inclusive_percent": 0.3543586109142452
+          },
+          {
+            "frame": "d178a49155fd1e7fc9af",
+            "class": "me.lucko.spark.paper.lib.asm.ClassReader",
+            "descriptor": "(Lme/lucko/spark/paper/lib/asm/MethodVisitor;Lme/lucko/spark/paper/lib/asm/Context;I)V",
+            "line": 1554,
+            "method": "readCode",
+            "owner": null,
+            "inclusive": 5,
+            "self": 5,
+            "sample_records": 5,
+            "self_percent": 0.3543586109142452,
+            "inclusive_percent": 0.3543586109142452
+          },
+          {
+            "frame": "4ce342568077dc3792e6",
+            "class": "me.lucko.spark.paper.lib.asm.ClassReader",
+            "descriptor": "(Lme/lucko/spark/paper/lib/asm/MethodVisitor;Lme/lucko/spark/paper/lib/asm/Context;I)V",
+            "line": 2104,
+            "method": "readCode",
+            "owner": null,
+            "inclusive": 4,
+            "self": 4,
+            "sample_records": 4,
+            "self_percent": 0.28348688873139616,
+            "inclusive_percent": 0.28348688873139616
+          },
+          {
+            "frame": "7dd4893c88d518335ba0",
+            "class": "ca.spottedleaf.moonrise.patches.starlight.light.StarLightEngine",
+            "descriptor": "(Lnet/minecraft/world/level/chunk/LightChunkGetter;)V",
+            "line": 1144,
+            "method": "performLightIncrease",
+            "owner": null,
+            "inclusive": 4,
+            "self": 4,
+            "sample_records": 4,
+            "self_percent": 0.28348688873139616,
+            "inclusive_percent": 0.28348688873139616
+          },
+          {
+            "frame": "5df46b9fce992b15c2ff",
+            "class": "java.lang.String",
+            "descriptor": "(II)V",
+            "line": 4822,
+            "method": "checkIndex",
+            "owner": null,
+            "inclusive": 3,
+            "self": 3,
+            "sample_records": 3,
+            "self_percent": 0.21261516654854712,
+            "inclusive_percent": 0.21261516654854712
+          },
+          {
+            "frame": "7a7e681357030538dcc9",
+            "class": "net.minecraft.world.level.StructureManager",
+            "descriptor": "(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/levelgen/structure/StructureStart;)Z",
+            "line": 161,
+            "method": "structureHasPieceAt",
+            "owner": null,
+            "inclusive": 3,
+            "self": 3,
+            "sample_records": 3,
+            "self_percent": 0.21261516654854712,
+            "inclusive_percent": 0.21261516654854712
+          },
+          {
+            "frame": "405f75f12746389f1e4e",
+            "class": "ca.spottedleaf.moonrise.patches.starlight.light.StarLightEngine",
+            "descriptor": "(Lnet/minecraft/world/level/chunk/LightChunkGetter;)V",
+            "line": 1285,
+            "method": "performLightDecrease",
+            "owner": null,
+            "inclusive": 3,
+            "self": 2,
+            "sample_records": 3,
+            "self_percent": 0.14174344436569808,
+            "inclusive_percent": 0.21261516654854712
+          },
+          {
+            "frame": "3dfdc73f443de5c2ba27",
+            "class": "ca.spottedleaf.moonrise.patches.chunk_system.scheduling.ChunkTaskScheduler",
+            "descriptor": "(IILnet/minecraft/world/level/chunk/status/ChunkStatus;Lca/spottedleaf/moonrise/patches/chunk_system/scheduling/NewChunkHolder;Ljava/util/List;Lca/spottedleaf/concurrentutil/util/Priority;)Lca/spottedleaf/moonrise/patches/chunk_system/scheduling/task/ChunkProgressionTask;",
+            "line": 767,
+            "method": "schedule",
+            "owner": null,
+            "inclusive": 2,
+            "self": 2,
+            "sample_records": 2,
+            "self_percent": 0.14174344436569808,
+            "inclusive_percent": 0.14174344436569808
+          },
+          {
+            "frame": "4454d7eab5ae797e9c95",
+            "class": "net.minecraft.world.level.levelgen.blending.BlendingData",
+            "descriptor": "(Lnet/minecraft/server/level/WorldGenRegion;II)Lnet/minecraft/world/level/levelgen/blending/BlendingData;",
+            "line": 105,
+            "method": "getOrUpdateBlendingData",
+            "owner": null,
+            "inclusive": 2,
+            "self": 2,
+            "sample_records": 2,
+            "self_percent": 0.14174344436569808,
+            "inclusive_percent": 0.14174344436569808
+          },
+          {
+            "frame": "5f2a6cc72ffa228c96ee",
+            "class": "net.minecraft.util.SimpleBitStorage",
+            "descriptor": "(II)V",
+            "line": 314,
+            "method": "set",
+            "owner": null,
+            "inclusive": 2,
+            "self": 2,
+            "sample_records": 2,
+            "self_percent": 0.14174344436569808,
+            "inclusive_percent": 0.14174344436569808
+          },
+          {
+            "frame": "615c10cc9f9c823fae25",
+            "class": "java.lang.Class",
+            "descriptor": "(Ljava/lang/Object;)Ljava/lang/Object;",
+            "line": 4068,
+            "method": "cast",
+            "owner": null,
+            "inclusive": 2,
+            "self": 2,
+            "sample_records": 2,
+            "self_percent": 0.14174344436569808,
+            "inclusive_percent": 0.14174344436569808
+          },
+          {
+            "frame": "773f46e9e5ce29c27214",
+            "class": "ca.spottedleaf.moonrise.patches.collisions.CollisionUtil",
+            "descriptor": "(Lca/spottedleaf/moonrise/patches/collisions/shape/CachedShapeData;Lca/spottedleaf/moonrise/patches/collisions/shape/CachedShapeData;Lca/spottedleaf/moonrise/patches/collisions/CollisionUtil$MergedVoxelCoordinateList;Lca/spottedleaf/moonrise/patches/collisions/CollisionUtil$MergedVoxelCoordinateList;Lca/spottedleaf/moonrise/patches/collisions/CollisionUtil$MergedVoxelCoordinateList;I)Lnet/minecraft/world/phys/shapes/BitSetDiscreteVoxelShape;",
+            "line": 1091,
+            "method": "merge",
+            "owner": null,
+            "inclusive": 2,
+            "self": 2,
+            "sample_records": 2,
+            "self_percent": 0.14174344436569808,
+            "inclusive_percent": 0.14174344436569808
+          },
+          {
+            "frame": "7740f94562de797a35cb",
+            "class": "java.lang.String",
+            "descriptor": "()I",
+            "line": 1508,
+            "method": "length",
+            "owner": null,
+            "inclusive": 2,
+            "self": 2,
+            "sample_records": 2,
+            "self_percent": 0.14174344436569808,
+            "inclusive_percent": 0.14174344436569808
+          },
+          {
+            "frame": "81932c30e922ea7116ce",
+            "class": "java.util.HashMap",
+            "descriptor": "(Ljava/lang/Object;)Ljava/util/HashMap$Node;",
+            "line": 580,
+            "method": "getNode",
+            "owner": null,
+            "inclusive": 2,
+            "self": 2,
+            "sample_records": 2,
+            "self_percent": 0.14174344436569808,
+            "inclusive_percent": 0.14174344436569808
+          },
+          {
+            "frame": "c631f77e1e4f1f9e3faa",
+            "class": "java.util.Arrays",
+            "descriptor": "([IIII)V",
+            "line": 3205,
+            "method": "fill",
+            "owner": null,
+            "inclusive": 2,
+            "self": 2,
+            "sample_records": 2,
+            "self_percent": 0.14174344436569808,
+            "inclusive_percent": 0.14174344436569808
+          },
+          {
+            "frame": "c9ced1eab38154363e74",
+            "class": "ca.spottedleaf.moonrise.patches.starlight.light.StarLightEngine",
+            "descriptor": "(Lnet/minecraft/world/level/chunk/LightChunkGetter;)V",
+            "line": 1334,
+            "method": "performLightDecrease",
+            "owner": null,
+            "inclusive": 2,
+            "self": 2,
+            "sample_records": 2,
+            "self_percent": 0.14174344436569808,
+            "inclusive_percent": 0.14174344436569808
+          },
+          {
+            "frame": "f7145b5a82e48465ec69",
+            "class": "me.lucko.spark.paper.common.sampler.node.StackTraceNode$JavaDescription",
+            "descriptor": "(Ljava/lang/Object;)Z",
+            "line": 177,
+            "method": "equals",
+            "owner": null,
+            "inclusive": 2,
+            "self": 2,
+            "sample_records": 2,
+            "self_percent": 0.14174344436569808,
+            "inclusive_percent": 0.14174344436569808
+          },
+          {
+            "frame": "b4ba253a9418f87520fa",
+            "class": "net.minecraft.server.MinecraftServer",
+            "descriptor": "(Ljava/util/function/BooleanSupplier;)V",
+            "line": 1529,
+            "method": "tickServer",
+            "owner": null,
+            "inclusive": 51,
+            "self": 1,
+            "sample_records": 51,
+            "self_percent": 0.07087172218284904,
+            "inclusive_percent": 3.614457831325301
+          },
+          {
+            "frame": "f094b0b1397708b0369a",
+            "class": "net.minecraft.world.level.chunk.PalettedContainer",
+            "descriptor": "(Lnet/minecraft/core/IdMap;Lnet/minecraft/world/level/chunk/PalettedContainer$Strategy;)Lnet/minecraft/world/level/chunk/PalettedContainerRO$PackedData;",
+            "line": 353,
+            "method": "pack",
+            "owner": null,
+            "inclusive": 45,
+            "self": 1,
+            "sample_records": 45,
+            "self_percent": 0.07087172218284904,
+            "inclusive_percent": 3.1892274982282065
+          },
+          {
+            "frame": "bda193f99c5e1123d321",
+            "class": "net.minecraft.server.level.ServerLevel",
+            "descriptor": "(Lnet/minecraft/world/TickRateManager;Lnet/minecraft/util/profiling/ProfilerFiller;Lnet/minecraft/world/entity/Entity;)V",
+            "line": 817,
+            "method": "lambda$tick$4",
+            "owner": null,
+            "inclusive": 16,
+            "self": 1,
+            "sample_records": 16,
+            "self_percent": 0.07087172218284904,
+            "inclusive_percent": 1.1339475549255846
+          },
+          {
+            "frame": "d603e44802c44ad62644",
+            "class": "net.minecraft.world.level.levelgen.FlatLevelSource",
+            "descriptor": "(Lnet/minecraft/world/level/levelgen/blending/Blender;Lnet/minecraft/world/level/levelgen/RandomState;Lnet/minecraft/world/level/StructureManager;Lnet/minecraft/world/level/chunk/ChunkAccess;)Ljava/util/concurrent/CompletableFuture;",
+            "line": 86,
+            "method": "fillFromNoise",
+            "owner": null,
+            "inclusive": 7,
+            "self": 1,
+            "sample_records": 7,
+            "self_percent": 0.07087172218284904,
+            "inclusive_percent": 0.4961020552799433
+          },
+          {
+            "frame": "14c41c47f7bf51f9eb44",
+            "class": "ca.spottedleaf.moonrise.patches.chunk_system.scheduling.task.ChunkProgressionTask",
+            "descriptor": "(Lnet/minecraft/world/level/chunk/ChunkAccess;Ljava/lang/Throwable;)V",
+            "line": 74,
+            "method": "complete",
+            "owner": null,
+            "inclusive": 4,
+            "self": 1,
+            "sample_records": 4,
+            "self_percent": 0.07087172218284904,
+            "inclusive_percent": 0.28348688873139616
+          },
+          {
+            "frame": "bfcccae9174e461a6058",
+            "class": "me.lucko.spark.paper.lib.asm.ClassReader",
+            "descriptor": "(I[C)Ljava/lang/String;",
+            "line": 3688,
+            "method": "readUtf",
+            "owner": null,
+            "inclusive": 4,
+            "self": 1,
+            "sample_records": 4,
+            "self_percent": 0.07087172218284904,
+            "inclusive_percent": 0.28348688873139616
+          },
+          {
+            "frame": "487f1693293bf1ed6dab",
+            "class": "java.util.jar.JarFile",
+            "descriptor": "(Ljava/lang/String;)Ljava/util/jar/JarEntry;",
+            "line": 472,
+            "method": "getJarEntry",
+            "owner": null,
+            "inclusive": 3,
+            "self": 1,
+            "sample_records": 3,
+            "self_percent": 0.07087172218284904,
+            "inclusive_percent": 0.21261516654854712
+          },
+          {
+            "frame": "5d3674e344a6d0cec5d5",
+            "class": "net.minecraft.world.level.NaturalSpawner",
+            "descriptor": "(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/level/StructureManager;Lnet/minecraft/world/level/chunk/ChunkGenerator;Lnet/minecraft/world/entity/MobCategory;Lnet/minecraft/util/RandomSource;Lnet/minecraft/core/BlockPos;)Ljava/util/Optional;",
+            "line": 420,
+            "method": "getRandomSpawnMobAt",
+            "owner": null,
+            "inclusive": 3,
+            "self": 1,
+            "sample_records": 3,
+            "self_percent": 0.07087172218284904,
+            "inclusive_percent": 0.21261516654854712
+          },
+          {
+            "frame": "ca4012cb612f9e433ab2",
+            "class": "com.mojang.serialization.codecs.RecordCodecBuilder$2",
+            "descriptor": "(Ljava/lang/Object;Lcom/mojang/serialization/DynamicOps;Lcom/mojang/serialization/RecordBuilder;)Lcom/mojang/serialization/RecordBuilder;",
+            "line": 112,
+            "method": "encode",
+            "owner": null,
+            "inclusive": 3,
+            "self": 1,
+            "sample_records": 3,
+            "self_percent": 0.07087172218284904,
+            "inclusive_percent": 0.21261516654854712
+          },
+          {
+            "frame": "2d0734c97c6b3dc8c9d5",
+            "class": "ca.spottedleaf.moonrise.patches.chunk_system.scheduling.NewChunkHolder",
+            "descriptor": "(Lca/spottedleaf/moonrise/patches/chunk_system/scheduling/task/ChunkProgressionTask;Lnet/minecraft/world/level/chunk/status/ChunkStatus;Ljava/util/List;)V",
+            "line": 1604,
+            "method": "setGenerationTask",
+            "owner": null,
+            "inclusive": 2,
+            "self": 1,
+            "sample_records": 2,
+            "self_percent": 0.07087172218284904,
+            "inclusive_percent": 0.14174344436569808
+          },
+          {
+            "frame": "75a6fd9a54fe39616e84",
+            "class": "io.netty.handler.flow.FlowControlHandler",
+            "descriptor": "(Lio/netty/channel/ChannelHandlerContext;Ljava/lang/Object;)V",
+            "line": 164,
+            "method": "channelRead",
+            "owner": null,
+            "inclusive": 2,
+            "self": 1,
+            "sample_records": 2,
+            "self_percent": 0.07087172218284904,
+            "inclusive_percent": 0.14174344436569808
+          },
+          {
+            "frame": "7fdd1b452af07abd36f4",
+            "class": "net.minecraft.nbt.LongTag$1",
+            "descriptor": "(Ljava/io/DataInput;Lnet/minecraft/nbt/NbtAccounter;)Lnet/minecraft/nbt/Tag;",
+            "line": 9,
+            "method": "load",
+            "owner": null,
+            "inclusive": 2,
+            "self": 1,
+            "sample_records": 2,
+            "self_percent": 0.07087172218284904,
+            "inclusive_percent": 0.14174344436569808
+          },
+          {
+            "frame": "a60c3173c69acb6b1372",
+            "class": "net.minecraft.server.level.ServerLevel",
+            "descriptor": "(ZZ)V",
+            "line": 860,
+            "method": "tickCustomSpawners",
+            "owner": null,
+            "inclusive": 2,
+            "self": 1,
+            "sample_records": 2,
+            "self_percent": 0.07087172218284904,
+            "inclusive_percent": 0.14174344436569808
+          },
+          {
+            "frame": "ba70de4be7ae90a95360",
+            "class": "net.minecraft.world.level.chunk.PalettedContainer",
+            "descriptor": "(I)Ljava/lang/Object;",
+            "line": 257,
+            "method": "get",
+            "owner": null,
+            "inclusive": 2,
+            "self": 1,
+            "sample_records": 2,
+            "self_percent": 0.07087172218284904,
+            "inclusive_percent": 0.14174344436569808
+          },
+          {
+            "frame": "bfddb38710697a436660",
+            "class": "java.lang.String",
+            "descriptor": "(I)C",
+            "line": 1543,
+            "method": "charAt",
+            "owner": null,
+            "inclusive": 2,
+            "self": 1,
+            "sample_records": 2,
+            "self_percent": 0.07087172218284904,
+            "inclusive_percent": 0.14174344436569808
+          },
+          {
+            "frame": "0251b11274fc5f58b269",
+            "class": "java.lang.Thread",
+            "descriptor": "()V",
+            "line": -1,
+            "method": "yield0",
+            "owner": null,
+            "inclusive": 1,
+            "self": 1,
+            "sample_records": 1,
+            "self_percent": 0.07087172218284904,
+            "inclusive_percent": 0.07087172218284904
+          },
+          {
+            "frame": "040ac8011ee3f03f401d",
+            "class": "java.util.HashMap$HashIterator",
+            "descriptor": "()Ljava/util/HashMap$Node;",
+            "line": 1609,
+            "method": "nextNode",
+            "owner": null,
+            "inclusive": 1,
+            "self": 1,
+            "sample_records": 1,
+            "self_percent": 0.07087172218284904,
+            "inclusive_percent": 0.07087172218284904
+          },
+          {
+            "frame": "04bf25bec3cd2f2a6cbd",
+            "class": "com.velocitypowered.natives.util.MoreByteBufUtils",
+            "descriptor": "(Lcom/velocitypowered/natives/Native;Lio/netty/buffer/ByteBuf;)Z",
+            "line": 59,
+            "method": "isCompatible",
+            "owner": null,
+            "inclusive": 1,
+            "self": 1,
+            "sample_records": 1,
+            "self_percent": 0.07087172218284904,
+            "inclusive_percent": 0.07087172218284904
+          },
+          {
+            "frame": "05dc0f7df1605149bf5f",
+            "class": "me.lucko.spark.paper.proto.SparkSamplerProtos$StackTraceNode$Builder",
+            "descriptor": "(Ljava/lang/Iterable;)Lme/lucko/spark/paper/proto/SparkSamplerProtos$StackTraceNode$Builder;",
+            "line": 7618,
+            "method": "addAllChildrenRefs",
+            "owner": null,
+            "inclusive": 1,
+            "self": 1,
+            "sample_records": 1,
+            "self_percent": 0.07087172218284904,
+            "inclusive_percent": 0.07087172218284904
+          },
+          {
+            "frame": "0953776796dcc3929277",
+            "class": "java.util.concurrent.ScheduledThreadPoolExecutor",
+            "descriptor": "(Ljava/lang/Runnable;JLjava/util/concurrent/TimeUnit;)Ljava/util/concurrent/ScheduledFuture;",
+            "line": 556,
+            "method": "schedule",
+            "owner": null,
+            "inclusive": 1,
+            "self": 1,
+            "sample_records": 1,
+            "self_percent": 0.07087172218284904,
+            "inclusive_percent": 0.07087172218284904
+          },
+          {
+            "frame": "0cbc284aae2bd80a635c",
+            "class": "ca.spottedleaf.moonrise.patches.starlight.light.StarLightEngine",
+            "descriptor": "(Lnet/minecraft/world/level/chunk/LightChunkGetter;)V",
+            "line": 1123,
+            "method": "performLightIncrease",
+            "owner": null,
+            "inclusive": 1,
+            "self": 1,
+            "sample_records": 1,
+            "self_percent": 0.07087172218284904,
+            "inclusive_percent": 0.07087172218284904
+          },
+          {
+            "frame": "0ec3c2cd1bfacf3fef76",
+            "class": "java.lang.System$2",
+            "descriptor": "(Ljdk/internal/misc/CarrierThreadLocal;)Ljava/lang/Object;",
+            "line": 2602,
+            "method": "getCarrierThreadLocal",
+            "owner": null,
+            "inclusive": 1,
+            "self": 1,
+            "sample_records": 1,
+            "self_percent": 0.07087172218284904,
+            "inclusive_percent": 0.07087172218284904
+          },
+          {
+            "frame": "10808d2a7d86382a7bf2",
+            "class": "java.lang.invoke.DirectMethodHandle$Holder",
+            "descriptor": "(Ljava/lang/Object;JLjava/lang/Object;)J",
+            "line": -1,
+            "method": "invokeStatic",
+            "owner": null,
+            "inclusive": 1,
+            "self": 1,
+            "sample_records": 1,
+            "self_percent": 0.07087172218284904,
+            "inclusive_percent": 0.07087172218284904
+          },
+          {
+            "frame": "11a69c5bcb481e2482be",
+            "class": "ca.spottedleaf.moonrise.patches.starlight.light.StarLightEngine",
+            "descriptor": "(Lnet/minecraft/world/level/chunk/LightChunkGetter;)V",
+            "line": 1163,
+            "method": "performLightIncrease",
+            "owner": null,
+            "inclusive": 1,
+            "self": 1,
+            "sample_records": 1,
+            "self_percent": 0.07087172218284904,
+            "inclusive_percent": 0.07087172218284904
+          },
+          {
+            "frame": "1376852763f2f6009dfd",
+            "class": "it.unimi.dsi.fastutil.objects.ReferenceOpenHashSet",
+            "descriptor": "(Ljava/lang/Object;)Z",
+            "line": 446,
+            "method": "contains",
+            "owner": null,
+            "inclusive": 1,
+            "self": 1,
+            "sample_records": 1,
+            "self_percent": 0.07087172218284904,
+            "inclusive_percent": 0.07087172218284904
+          },
+          {
+            "frame": "16db8079c3d490f4904d",
+            "class": "me.lucko.spark.paper.lib.asm.ClassReader",
+            "descriptor": "(II[C)Ljava/lang/String;",
+            "line": 3720,
+            "method": "readUtf",
+            "owner": null,
+            "inclusive": 1,
+            "self": 1,
+            "sample_records": 1,
+            "self_percent": 0.07087172218284904,
+            "inclusive_percent": 0.07087172218284904
+          }
+        ],
+        "limits": [
+          "Inclusive weights overlap across frames",
+          "Percentages apply only to the selected metric/filter"
+        ]
+      },
+      "hypotheses": {
+        "schema": "enslab.optimization-hypotheses/v1",
+        "findings": [
+          {
+            "id": "hotspot-0",
+            "kind": "measured-hotspot",
+            "evidence": {
+              "frame": "c4d716cf0d07b6423642",
+              "class": "io.netty.channel.epoll.Native",
+              "descriptor": "(IJII)I",
+              "line": -1,
+              "method": "epollWait",
+              "owner": null,
+              "inclusive": 625,
+              "self": 625,
+              "sample_records": 625,
+              "self_percent": 44.29482636428065,
+              "inclusive_percent": 44.29482636428065
+            },
+            "hypothesis": "Investigate frequency, repeated work and caller context",
+            "next_experiments": [
+              "define behavior oracle",
+              "measure a representative operation",
+              "compare one controlled intervention"
+            ],
+            "priority_within_metric": 44.29482636428065,
+            "root_cause_proven": false
+          },
+          {
+            "id": "hotspot-1",
+            "kind": "measured-hotspot",
+            "evidence": {
+              "frame": "ea842259041d6dcb9dd8",
+              "class": "java.io.FileInputStream",
+              "descriptor": "()I",
+              "line": -1,
+              "method": "read0",
+              "owner": null,
+              "inclusive": 234,
+              "self": 234,
+              "sample_records": 234,
+              "self_percent": 16.583982990786676,
+              "inclusive_percent": 16.583982990786676
+            },
+            "hypothesis": "Investigate frequency, repeated work and caller context",
+            "next_experiments": [
+              "define behavior oracle",
+              "measure a representative operation",
+              "compare one controlled intervention"
+            ],
+            "priority_within_metric": 16.583982990786676,
+            "root_cause_proven": false
+          },
+          {
+            "id": "hotspot-2",
+            "kind": "measured-hotspot",
+            "evidence": {
+              "frame": "46093d4798c6e2640c28",
+              "class": "sun.nio.ch.EPoll",
+              "descriptor": "(IJII)I",
+              "line": -1,
+              "method": "wait",
+              "owner": null,
+              "inclusive": 233,
+              "self": 233,
+              "sample_records": 233,
+              "self_percent": 16.51311126860383,
+              "inclusive_percent": 16.51311126860383
+            },
+            "hypothesis": "Investigate frequency, repeated work and caller context",
+            "next_experiments": [
+              "define behavior oracle",
+              "measure a representative operation",
+              "compare one controlled intervention"
+            ],
+            "priority_within_metric": 16.51311126860383,
+            "root_cause_proven": false
+          },
+          {
+            "id": "hotspot-3",
+            "kind": "measured-hotspot",
+            "evidence": {
+              "frame": "a2e7ab548e53d50557e1",
+              "class": "io.netty.channel.epoll.Native",
+              "descriptor": "(IJIIIIJ)J",
+              "line": -1,
+              "method": "epollWait0",
+              "owner": null,
+              "inclusive": 56,
+              "self": 56,
+              "sample_records": 56,
+              "self_percent": 3.968816442239546,
+              "inclusive_percent": 3.968816442239546
+            },
+            "hypothesis": "Investigate frequency, repeated work and caller context",
+            "next_experiments": [
+              "define behavior oracle",
+              "measure a representative operation",
+              "compare one controlled intervention"
+            ],
+            "priority_within_metric": 3.968816442239546,
+            "root_cause_proven": false
+          },
+          {
+            "id": "hotspot-4",
+            "kind": "measured-hotspot",
+            "evidence": {
+              "frame": "498b1c94be3036fef69a",
+              "class": "net.minecraft.world.level.chunk.PalettedContainer",
+              "descriptor": "([ILjava/util/function/IntUnaryOperator;)V",
+              "line": 375,
+              "method": "swapPalette",
+              "owner": null,
+              "inclusive": 35,
+              "self": 35,
+              "sample_records": 35,
+              "self_percent": 2.4805102763997167,
+              "inclusive_percent": 2.4805102763997167
+            },
+            "hypothesis": "Investigate frequency, repeated work and caller context",
+            "next_experiments": [
+              "define behavior oracle",
+              "measure a representative operation",
+              "compare one controlled intervention"
+            ],
+            "priority_within_metric": 2.4805102763997167,
+            "root_cause_proven": false
+          },
+          {
+            "id": "hotspot-5",
+            "kind": "measured-hotspot",
+            "evidence": {
+              "frame": "2320ee0bd3926b48f7d5",
+              "class": "me.lucko.spark.paper.common.sampler.node.AbstractNode",
+              "descriptor": "(I)Ljava/util/concurrent/atomic/LongAdder;",
+              "line": 54,
+              "method": "getTimeAccumulator",
+              "owner": null,
+              "inclusive": 14,
+              "self": 14,
+              "sample_records": 14,
+              "self_percent": 0.9922041105598866,
+              "inclusive_percent": 0.9922041105598866
+            },
+            "hypothesis": "Investigate frequency, repeated work and caller context",
+            "next_experiments": [
+              "define behavior oracle",
+              "measure a representative operation",
+              "compare one controlled intervention"
+            ],
+            "priority_within_metric": 0.9922041105598866,
+            "root_cause_proven": false
+          },
+          {
+            "id": "hotspot-6",
+            "kind": "measured-hotspot",
+            "evidence": {
+              "frame": "32da30ee6529b14bfda0",
+              "class": "net.minecraft.world.level.chunk.PalettedContainer",
+              "descriptor": "([ILjava/util/function/IntUnaryOperator;)V",
+              "line": 379,
+              "method": "swapPalette",
+              "owner": null,
+              "inclusive": 9,
+              "self": 9,
+              "sample_records": 9,
+              "self_percent": 0.6378454996456413,
+              "inclusive_percent": 0.6378454996456413
+            },
+            "hypothesis": "Investigate frequency, repeated work and caller context",
+            "next_experiments": [
+              "define behavior oracle",
+              "measure a representative operation",
+              "compare one controlled intervention"
+            ],
+            "priority_within_metric": 0.6378454996456413,
+            "root_cause_proven": false
+          },
+          {
+            "id": "hotspot-7",
+            "kind": "measured-hotspot",
+            "evidence": {
+              "frame": "c1665842c6709e3aa860",
+              "class": "ca.spottedleaf.moonrise.patches.collisions.CollisionUtil",
+              "descriptor": "(Lca/spottedleaf/moonrise/patches/collisions/shape/CachedShapeData;Lca/spottedleaf/moonrise/patches/collisions/shape/CachedShapeData;Lca/spottedleaf/moonrise/patches/collisions/CollisionUtil$MergedVoxelCoordinateList;Lca/spottedleaf/moonrise/patches/collisions/CollisionUtil$MergedVoxelCoordinateList;Lca/spottedleaf/moonrise/patches/collisions/CollisionUtil$MergedVoxelCoordinateList;I)Lnet/minecraft/world/phys/shapes/BitSetDiscreteVoxelShape;",
+              "line": 1093,
+              "method": "merge",
+              "owner": null,
+              "inclusive": 5,
+              "self": 5,
+              "sample_records": 5,
+              "self_percent": 0.3543586109142452,
+              "inclusive_percent": 0.3543586109142452
+            },
+            "hypothesis": "Investigate frequency, repeated work and caller context",
+            "next_experiments": [
+              "define behavior oracle",
+              "measure a representative operation",
+              "compare one controlled intervention"
+            ],
+            "priority_within_metric": 0.3543586109142452,
+            "root_cause_proven": false
+          },
+          {
+            "id": "hotspot-8",
+            "kind": "measured-hotspot",
+            "evidence": {
+              "frame": "d178a49155fd1e7fc9af",
+              "class": "me.lucko.spark.paper.lib.asm.ClassReader",
+              "descriptor": "(Lme/lucko/spark/paper/lib/asm/MethodVisitor;Lme/lucko/spark/paper/lib/asm/Context;I)V",
+              "line": 1554,
+              "method": "readCode",
+              "owner": null,
+              "inclusive": 5,
+              "self": 5,
+              "sample_records": 5,
+              "self_percent": 0.3543586109142452,
+              "inclusive_percent": 0.3543586109142452
+            },
+            "hypothesis": "Investigate frequency, repeated work and caller context",
+            "next_experiments": [
+              "define behavior oracle",
+              "measure a representative operation",
+              "compare one controlled intervention"
+            ],
+            "priority_within_metric": 0.3543586109142452,
+            "root_cause_proven": false
+          },
+          {
+            "id": "hotspot-9",
+            "kind": "measured-hotspot",
+            "evidence": {
+              "frame": "4ce342568077dc3792e6",
+              "class": "me.lucko.spark.paper.lib.asm.ClassReader",
+              "descriptor": "(Lme/lucko/spark/paper/lib/asm/MethodVisitor;Lme/lucko/spark/paper/lib/asm/Context;I)V",
+              "line": 2104,
+              "method": "readCode",
+              "owner": null,
+              "inclusive": 4,
+              "self": 4,
+              "sample_records": 4,
+              "self_percent": 0.28348688873139616,
+              "inclusive_percent": 0.28348688873139616
+            },
+            "hypothesis": "Investigate frequency, repeated work and caller context",
+            "next_experiments": [
+              "define behavior oracle",
+              "measure a representative operation",
+              "compare one controlled intervention"
+            ],
+            "priority_within_metric": 0.28348688873139616,
+            "root_cause_proven": false
+          },
+          {
+            "id": "hotspot-10",
+            "kind": "measured-hotspot",
+            "evidence": {
+              "frame": "7dd4893c88d518335ba0",
+              "class": "ca.spottedleaf.moonrise.patches.starlight.light.StarLightEngine",
+              "descriptor": "(Lnet/minecraft/world/level/chunk/LightChunkGetter;)V",
+              "line": 1144,
+              "method": "performLightIncrease",
+              "owner": null,
+              "inclusive": 4,
+              "self": 4,
+              "sample_records": 4,
+              "self_percent": 0.28348688873139616,
+              "inclusive_percent": 0.28348688873139616
+            },
+            "hypothesis": "Investigate frequency, repeated work and caller context",
+            "next_experiments": [
+              "define behavior oracle",
+              "measure a representative operation",
+              "compare one controlled intervention"
+            ],
+            "priority_within_metric": 0.28348688873139616,
+            "root_cause_proven": false
+          },
+          {
+            "id": "hotspot-11",
+            "kind": "measured-hotspot",
+            "evidence": {
+              "frame": "5df46b9fce992b15c2ff",
+              "class": "java.lang.String",
+              "descriptor": "(II)V",
+              "line": 4822,
+              "method": "checkIndex",
+              "owner": null,
+              "inclusive": 3,
+              "self": 3,
+              "sample_records": 3,
+              "self_percent": 0.21261516654854712,
+              "inclusive_percent": 0.21261516654854712
+            },
+            "hypothesis": "Investigate frequency, repeated work and caller context",
+            "next_experiments": [
+              "define behavior oracle",
+              "measure a representative operation",
+              "compare one controlled intervention"
+            ],
+            "priority_within_metric": 0.21261516654854712,
+            "root_cause_proven": false
+          },
+          {
+            "id": "hotspot-12",
+            "kind": "measured-hotspot",
+            "evidence": {
+              "frame": "7a7e681357030538dcc9",
+              "class": "net.minecraft.world.level.StructureManager",
+              "descriptor": "(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/levelgen/structure/StructureStart;)Z",
+              "line": 161,
+              "method": "structureHasPieceAt",
+              "owner": null,
+              "inclusive": 3,
+              "self": 3,
+              "sample_records": 3,
+              "self_percent": 0.21261516654854712,
+              "inclusive_percent": 0.21261516654854712
+            },
+            "hypothesis": "Investigate frequency, repeated work and caller context",
+            "next_experiments": [
+              "define behavior oracle",
+              "measure a representative operation",
+              "compare one controlled intervention"
+            ],
+            "priority_within_metric": 0.21261516654854712,
+            "root_cause_proven": false
+          },
+          {
+            "id": "hotspot-13",
+            "kind": "measured-hotspot",
+            "evidence": {
+              "frame": "405f75f12746389f1e4e",
+              "class": "ca.spottedleaf.moonrise.patches.starlight.light.StarLightEngine",
+              "descriptor": "(Lnet/minecraft/world/level/chunk/LightChunkGetter;)V",
+              "line": 1285,
+              "method": "performLightDecrease",
+              "owner": null,
+              "inclusive": 3,
+              "self": 2,
+              "sample_records": 3,
+              "self_percent": 0.14174344436569808,
+              "inclusive_percent": 0.21261516654854712
+            },
+            "hypothesis": "Investigate frequency, repeated work and caller context",
+            "next_experiments": [
+              "define behavior oracle",
+              "measure a representative operation",
+              "compare one controlled intervention"
+            ],
+            "priority_within_metric": 0.14174344436569808,
+            "root_cause_proven": false
+          },
+          {
+            "id": "hotspot-14",
+            "kind": "measured-hotspot",
+            "evidence": {
+              "frame": "3dfdc73f443de5c2ba27",
+              "class": "ca.spottedleaf.moonrise.patches.chunk_system.scheduling.ChunkTaskScheduler",
+              "descriptor": "(IILnet/minecraft/world/level/chunk/status/ChunkStatus;Lca/spottedleaf/moonrise/patches/chunk_system/scheduling/NewChunkHolder;Ljava/util/List;Lca/spottedleaf/concurrentutil/util/Priority;)Lca/spottedleaf/moonrise/patches/chunk_system/scheduling/task/ChunkProgressionTask;",
+              "line": 767,
+              "method": "schedule",
+              "owner": null,
+              "inclusive": 2,
+              "self": 2,
+              "sample_records": 2,
+              "self_percent": 0.14174344436569808,
+              "inclusive_percent": 0.14174344436569808
+            },
+            "hypothesis": "Investigate frequency, repeated work and caller context",
+            "next_experiments": [
+              "define behavior oracle",
+              "measure a representative operation",
+              "compare one controlled intervention"
+            ],
+            "priority_within_metric": 0.14174344436569808,
+            "root_cause_proven": false
+          },
+          {
+            "id": "hotspot-15",
+            "kind": "measured-hotspot",
+            "evidence": {
+              "frame": "4454d7eab5ae797e9c95",
+              "class": "net.minecraft.world.level.levelgen.blending.BlendingData",
+              "descriptor": "(Lnet/minecraft/server/level/WorldGenRegion;II)Lnet/minecraft/world/level/levelgen/blending/BlendingData;",
+              "line": 105,
+              "method": "getOrUpdateBlendingData",
+              "owner": null,
+              "inclusive": 2,
+              "self": 2,
+              "sample_records": 2,
+              "self_percent": 0.14174344436569808,
+              "inclusive_percent": 0.14174344436569808
+            },
+            "hypothesis": "Investigate frequency, repeated work and caller context",
+            "next_experiments": [
+              "define behavior oracle",
+              "measure a representative operation",
+              "compare one controlled intervention"
+            ],
+            "priority_within_metric": 0.14174344436569808,
+            "root_cause_proven": false
+          },
+          {
+            "id": "hotspot-16",
+            "kind": "measured-hotspot",
+            "evidence": {
+              "frame": "5f2a6cc72ffa228c96ee",
+              "class": "net.minecraft.util.SimpleBitStorage",
+              "descriptor": "(II)V",
+              "line": 314,
+              "method": "set",
+              "owner": null,
+              "inclusive": 2,
+              "self": 2,
+              "sample_records": 2,
+              "self_percent": 0.14174344436569808,
+              "inclusive_percent": 0.14174344436569808
+            },
+            "hypothesis": "Investigate frequency, repeated work and caller context",
+            "next_experiments": [
+              "define behavior oracle",
+              "measure a representative operation",
+              "compare one controlled intervention"
+            ],
+            "priority_within_metric": 0.14174344436569808,
+            "root_cause_proven": false
+          },
+          {
+            "id": "hotspot-17",
+            "kind": "measured-hotspot",
+            "evidence": {
+              "frame": "615c10cc9f9c823fae25",
+              "class": "java.lang.Class",
+              "descriptor": "(Ljava/lang/Object;)Ljava/lang/Object;",
+              "line": 4068,
+              "method": "cast",
+              "owner": null,
+              "inclusive": 2,
+              "self": 2,
+              "sample_records": 2,
+              "self_percent": 0.14174344436569808,
+              "inclusive_percent": 0.14174344436569808
+            },
+            "hypothesis": "Investigate frequency, repeated work and caller context",
+            "next_experiments": [
+              "define behavior oracle",
+              "measure a representative operation",
+              "compare one controlled intervention"
+            ],
+            "priority_within_metric": 0.14174344436569808,
+            "root_cause_proven": false
+          },
+          {
+            "id": "hotspot-18",
+            "kind": "measured-hotspot",
+            "evidence": {
+              "frame": "773f46e9e5ce29c27214",
+              "class": "ca.spottedleaf.moonrise.patches.collisions.CollisionUtil",
+              "descriptor": "(Lca/spottedleaf/moonrise/patches/collisions/shape/CachedShapeData;Lca/spottedleaf/moonrise/patches/collisions/shape/CachedShapeData;Lca/spottedleaf/moonrise/patches/collisions/CollisionUtil$MergedVoxelCoordinateList;Lca/spottedleaf/moonrise/patches/collisions/CollisionUtil$MergedVoxelCoordinateList;Lca/spottedleaf/moonrise/patches/collisions/CollisionUtil$MergedVoxelCoordinateList;I)Lnet/minecraft/world/phys/shapes/BitSetDiscreteVoxelShape;",
+              "line": 1091,
+              "method": "merge",
+              "owner": null,
+              "inclusive": 2,
+              "self": 2,
+              "sample_records": 2,
+              "self_percent": 0.14174344436569808,
+              "inclusive_percent": 0.14174344436569808
+            },
+            "hypothesis": "Investigate frequency, repeated work and caller context",
+            "next_experiments": [
+              "define behavior oracle",
+              "measure a representative operation",
+              "compare one controlled intervention"
+            ],
+            "priority_within_metric": 0.14174344436569808,
+            "root_cause_proven": false
+          },
+          {
+            "id": "hotspot-19",
+            "kind": "measured-hotspot",
+            "evidence": {
+              "frame": "7740f94562de797a35cb",
+              "class": "java.lang.String",
+              "descriptor": "()I",
+              "line": 1508,
+              "method": "length",
+              "owner": null,
+              "inclusive": 2,
+              "self": 2,
+              "sample_records": 2,
+              "self_percent": 0.14174344436569808,
+              "inclusive_percent": 0.14174344436569808
+            },
+            "hypothesis": "Investigate frequency, repeated work and caller context",
+            "next_experiments": [
+              "define behavior oracle",
+              "measure a representative operation",
+              "compare one controlled intervention"
+            ],
+            "priority_within_metric": 0.14174344436569808,
+            "root_cause_proven": false
+          },
+          {
+            "id": "hotspot-20",
+            "kind": "measured-hotspot",
+            "evidence": {
+              "frame": "81932c30e922ea7116ce",
+              "class": "java.util.HashMap",
+              "descriptor": "(Ljava/lang/Object;)Ljava/util/HashMap$Node;",
+              "line": 580,
+              "method": "getNode",
+              "owner": null,
+              "inclusive": 2,
+              "self": 2,
+              "sample_records": 2,
+              "self_percent": 0.14174344436569808,
+              "inclusive_percent": 0.14174344436569808
+            },
+            "hypothesis": "Investigate frequency, repeated work and caller context",
+            "next_experiments": [
+              "define behavior oracle",
+              "measure a representative operation",
+              "compare one controlled intervention"
+            ],
+            "priority_within_metric": 0.14174344436569808,
+            "root_cause_proven": false
+          },
+          {
+            "id": "hotspot-21",
+            "kind": "measured-hotspot",
+            "evidence": {
+              "frame": "c631f77e1e4f1f9e3faa",
+              "class": "java.util.Arrays",
+              "descriptor": "([IIII)V",
+              "line": 3205,
+              "method": "fill",
+              "owner": null,
+              "inclusive": 2,
+              "self": 2,
+              "sample_records": 2,
+              "self_percent": 0.14174344436569808,
+              "inclusive_percent": 0.14174344436569808
+            },
+            "hypothesis": "Investigate frequency, repeated work and caller context",
+            "next_experiments": [
+              "define behavior oracle",
+              "measure a representative operation",
+              "compare one controlled intervention"
+            ],
+            "priority_within_metric": 0.14174344436569808,
+            "root_cause_proven": false
+          },
+          {
+            "id": "hotspot-22",
+            "kind": "measured-hotspot",
+            "evidence": {
+              "frame": "c9ced1eab38154363e74",
+              "class": "ca.spottedleaf.moonrise.patches.starlight.light.StarLightEngine",
+              "descriptor": "(Lnet/minecraft/world/level/chunk/LightChunkGetter;)V",
+              "line": 1334,
+              "method": "performLightDecrease",
+              "owner": null,
+              "inclusive": 2,
+              "self": 2,
+              "sample_records": 2,
+              "self_percent": 0.14174344436569808,
+              "inclusive_percent": 0.14174344436569808
+            },
+            "hypothesis": "Investigate frequency, repeated work and caller context",
+            "next_experiments": [
+              "define behavior oracle",
+              "measure a representative operation",
+              "compare one controlled intervention"
+            ],
+            "priority_within_metric": 0.14174344436569808,
+            "root_cause_proven": false
+          },
+          {
+            "id": "hotspot-23",
+            "kind": "measured-hotspot",
+            "evidence": {
+              "frame": "f7145b5a82e48465ec69",
+              "class": "me.lucko.spark.paper.common.sampler.node.StackTraceNode$JavaDescription",
+              "descriptor": "(Ljava/lang/Object;)Z",
+              "line": 177,
+              "method": "equals",
+              "owner": null,
+              "inclusive": 2,
+              "self": 2,
+              "sample_records": 2,
+              "self_percent": 0.14174344436569808,
+              "inclusive_percent": 0.14174344436569808
+            },
+            "hypothesis": "Investigate frequency, repeated work and caller context",
+            "next_experiments": [
+              "define behavior oracle",
+              "measure a representative operation",
+              "compare one controlled intervention"
+            ],
+            "priority_within_metric": 0.14174344436569808,
+            "root_cause_proven": false
+          },
+          {
+            "id": "hotspot-24",
+            "kind": "measured-hotspot",
+            "evidence": {
+              "frame": "b4ba253a9418f87520fa",
+              "class": "net.minecraft.server.MinecraftServer",
+              "descriptor": "(Ljava/util/function/BooleanSupplier;)V",
+              "line": 1529,
+              "method": "tickServer",
+              "owner": null,
+              "inclusive": 51,
+              "self": 1,
+              "sample_records": 51,
+              "self_percent": 0.07087172218284904,
+              "inclusive_percent": 3.614457831325301
+            },
+            "hypothesis": "Investigate frequency, repeated work and caller context",
+            "next_experiments": [
+              "define behavior oracle",
+              "measure a representative operation",
+              "compare one controlled intervention"
+            ],
+            "priority_within_metric": 0.07087172218284904,
+            "root_cause_proven": false
+          },
+          {
+            "id": "hotspot-25",
+            "kind": "measured-hotspot",
+            "evidence": {
+              "frame": "f094b0b1397708b0369a",
+              "class": "net.minecraft.world.level.chunk.PalettedContainer",
+              "descriptor": "(Lnet/minecraft/core/IdMap;Lnet/minecraft/world/level/chunk/PalettedContainer$Strategy;)Lnet/minecraft/world/level/chunk/PalettedContainerRO$PackedData;",
+              "line": 353,
+              "method": "pack",
+              "owner": null,
+              "inclusive": 45,
+              "self": 1,
+              "sample_records": 45,
+              "self_percent": 0.07087172218284904,
+              "inclusive_percent": 3.1892274982282065
+            },
+            "hypothesis": "Investigate frequency, repeated work and caller context",
+            "next_experiments": [
+              "define behavior oracle",
+              "measure a representative operation",
+              "compare one controlled intervention"
+            ],
+            "priority_within_metric": 0.07087172218284904,
+            "root_cause_proven": false
+          },
+          {
+            "id": "hotspot-26",
+            "kind": "measured-hotspot",
+            "evidence": {
+              "frame": "bda193f99c5e1123d321",
+              "class": "net.minecraft.server.level.ServerLevel",
+              "descriptor": "(Lnet/minecraft/world/TickRateManager;Lnet/minecraft/util/profiling/ProfilerFiller;Lnet/minecraft/world/entity/Entity;)V",
+              "line": 817,
+              "method": "lambda$tick$4",
+              "owner": null,
+              "inclusive": 16,
+              "self": 1,
+              "sample_records": 16,
+              "self_percent": 0.07087172218284904,
+              "inclusive_percent": 1.1339475549255846
+            },
+            "hypothesis": "Investigate frequency, repeated work and caller context",
+            "next_experiments": [
+              "define behavior oracle",
+              "measure a representative operation",
+              "compare one controlled intervention"
+            ],
+            "priority_within_metric": 0.07087172218284904,
+            "root_cause_proven": false
+          },
+          {
+            "id": "hotspot-27",
+            "kind": "measured-hotspot",
+            "evidence": {
+              "frame": "d603e44802c44ad62644",
+              "class": "net.minecraft.world.level.levelgen.FlatLevelSource",
+              "descriptor": "(Lnet/minecraft/world/level/levelgen/blending/Blender;Lnet/minecraft/world/level/levelgen/RandomState;Lnet/minecraft/world/level/StructureManager;Lnet/minecraft/world/level/chunk/ChunkAccess;)Ljava/util/concurrent/CompletableFuture;",
+              "line": 86,
+              "method": "fillFromNoise",
+              "owner": null,
+              "inclusive": 7,
+              "self": 1,
+              "sample_records": 7,
+              "self_percent": 0.07087172218284904,
+              "inclusive_percent": 0.4961020552799433
+            },
+            "hypothesis": "Investigate frequency, repeated work and caller context",
+            "next_experiments": [
+              "define behavior oracle",
+              "measure a representative operation",
+              "compare one controlled intervention"
+            ],
+            "priority_within_metric": 0.07087172218284904,
+            "root_cause_proven": false
+          },
+          {
+            "id": "hotspot-28",
+            "kind": "measured-hotspot",
+            "evidence": {
+              "frame": "14c41c47f7bf51f9eb44",
+              "class": "ca.spottedleaf.moonrise.patches.chunk_system.scheduling.task.ChunkProgressionTask",
+              "descriptor": "(Lnet/minecraft/world/level/chunk/ChunkAccess;Ljava/lang/Throwable;)V",
+              "line": 74,
+              "method": "complete",
+              "owner": null,
+              "inclusive": 4,
+              "self": 1,
+              "sample_records": 4,
+              "self_percent": 0.07087172218284904,
+              "inclusive_percent": 0.28348688873139616
+            },
+            "hypothesis": "Investigate frequency, repeated work and caller context",
+            "next_experiments": [
+              "define behavior oracle",
+              "measure a representative operation",
+              "compare one controlled intervention"
+            ],
+            "priority_within_metric": 0.07087172218284904,
+            "root_cause_proven": false
+          },
+          {
+            "id": "hotspot-29",
+            "kind": "measured-hotspot",
+            "evidence": {
+              "frame": "bfcccae9174e461a6058",
+              "class": "me.lucko.spark.paper.lib.asm.ClassReader",
+              "descriptor": "(I[C)Ljava/lang/String;",
+              "line": 3688,
+              "method": "readUtf",
+              "owner": null,
+              "inclusive": 4,
+              "self": 1,
+              "sample_records": 4,
+              "self_percent": 0.07087172218284904,
+              "inclusive_percent": 0.28348688873139616
+            },
+            "hypothesis": "Investigate frequency, repeated work and caller context",
+            "next_experiments": [
+              "define behavior oracle",
+              "measure a representative operation",
+              "compare one controlled intervention"
+            ],
+            "priority_within_metric": 0.07087172218284904,
+            "root_cause_proven": false
+          },
+          {
+            "id": "wait-30",
+            "kind": "observed-wait",
+            "evidence": {
+              "kind": "jdk.ThreadPark",
+              "operation": "jdk.internal.misc.Unsafe.park",
+              "owner": null,
+              "thread": "pool-13-thread-1",
+              "count": 5,
+              "sum": 23700.54969,
+              "mean": 4740.109938,
+              "min": 24.625122,
+              "max": 20879.227005,
+              "p50": 256.951259,
+              "p95": 17181.600896799995,
+              "p99": 20139.701783359997
+            },
+            "hypothesis": "Check thread role, expected waits and synchronization/I/O boundaries",
+            "root_cause_proven": false
+          },
+          {
+            "id": "wait-31",
+            "kind": "observed-wait",
+            "evidence": {
+              "kind": "jdk.ThreadPark",
+              "operation": "jdk.internal.misc.Unsafe.park",
+              "owner": null,
+              "thread": "Craft Async Scheduler Management Thread",
+              "count": 458,
+              "sum": 23585.191752,
+              "mean": 51.49605186026201,
+              "min": 10.363985,
+              "max": 373.917909,
+              "p50": 49.9820505,
+              "p95": 57.53615499999998,
+              "p99": 115.73282988000007
+            },
+            "hypothesis": "Check thread role, expected waits and synchronization/I/O boundaries",
+            "root_cause_proven": false
+          },
+          {
+            "id": "wait-32",
+            "kind": "observed-wait",
+            "evidence": {
+              "kind": "jdk.ThreadPark",
+              "operation": "jdk.internal.misc.Unsafe.park",
+              "owner": null,
+              "thread": "Log4j2-AsyncAppenderEventDispatcher-1-Async",
+              "count": 16,
+              "sum": 23157.16515,
+              "mean": 1447.322821875,
+              "min": 15.346408,
+              "max": 16530.31045,
+              "p50": 333.156526,
+              "p95": 5339.88296125,
+              "p99": 14292.224952249995
+            },
+            "hypothesis": "Check thread role, expected waits and synchronization/I/O boundaries",
+            "root_cause_proven": false
+          },
+          {
+            "id": "wait-33",
+            "kind": "observed-wait",
+            "evidence": {
+              "kind": "jdk.ThreadPark",
+              "operation": "jdk.internal.misc.Unsafe.park",
+              "owner": null,
+              "thread": "spark-monitoring-thread",
+              "count": 25,
+              "sum": 22895.047203,
+              "mean": 915.80188812,
+              "min": 96.400209,
+              "max": 1010.301959,
+              "p50": 996.828228,
+              "p95": 998.8902559999999,
+              "p99": 1007.57529332
+            },
+            "hypothesis": "Check thread role, expected waits and synchronization/I/O boundaries",
+            "root_cause_proven": false
+          },
+          {
+            "id": "wait-34",
+            "kind": "observed-wait",
+            "evidence": {
+              "kind": "jdk.ThreadPark",
+              "operation": "jdk.internal.misc.Unsafe.park",
+              "owner": null,
+              "thread": "pool-13-thread-2",
+              "count": 5,
+              "sum": 21811.43999,
+              "mean": 4362.287998,
+              "min": 44.005313,
+              "max": 19054.582356,
+              "p50": 456.063448,
+              "p95": 15683.758969799997,
+              "p99": 18380.41767876
+            },
+            "hypothesis": "Check thread role, expected waits and synchronization/I/O boundaries",
+            "root_cause_proven": false
+          },
+          {
+            "id": "wait-35",
+            "kind": "observed-wait",
+            "evidence": {
+              "kind": "jdk.ThreadPark",
+              "operation": "jdk.internal.misc.Unsafe.park",
+              "owner": null,
+              "thread": "Paper Async Task Handler Thread - 0",
+              "count": 6,
+              "sum": 21719.646426,
+              "mean": 3619.9410709999997,
+              "min": 12.364803,
+              "max": 19422.92271,
+              "p50": 72.2659115,
+              "p95": 15094.418426749997,
+              "p99": 18557.22185335
+            },
+            "hypothesis": "Check thread role, expected waits and synchronization/I/O boundaries",
+            "root_cause_proven": false
+          },
+          {
+            "id": "wait-36",
+            "kind": "observed-wait",
+            "evidence": {
+              "kind": "jdk.ThreadPark",
+              "operation": "jdk.internal.misc.Unsafe.park",
+              "owner": null,
+              "thread": "Paper Async Task Handler Thread - 1",
+              "count": 3,
+              "sum": 21533.042978,
+              "mean": 7177.680992666667,
+              "min": 1235.602495,
+              "max": 18505.168073,
+              "p50": 1792.27241,
+              "p95": 16833.8785067,
+              "p99": 18170.91015974
+            },
+            "hypothesis": "Check thread role, expected waits and synchronization/I/O boundaries",
+            "root_cause_proven": false
+          },
+          {
+            "id": "wait-37",
+            "kind": "observed-wait",
+            "evidence": {
+              "kind": "jdk.ThreadPark",
+              "operation": "jdk.internal.misc.Unsafe.park",
+              "owner": null,
+              "thread": "Paper Common Worker #0",
+              "count": 63,
+              "sum": 21449.330524,
+              "mean": 340.46556387301587,
+              "min": 10.336914,
+              "max": 940.353448,
+              "p50": 489.400508,
+              "p95": 507.9630907,
+              "p99": 718.2211971200009
+            },
+            "hypothesis": "Check thread role, expected waits and synchronization/I/O boundaries",
+            "root_cause_proven": false
+          },
+          {
+            "id": "wait-38",
+            "kind": "observed-wait",
+            "evidence": {
+              "kind": "jdk.ThreadPark",
+              "operation": "jdk.internal.misc.Unsafe.park",
+              "owner": null,
+              "thread": "Server thread",
+              "count": 448,
+              "sum": 19296.061543,
+              "mean": 43.07156594419643,
+              "min": 10.460003,
+              "max": 114.859543,
+              "p50": 47.699196,
+              "p95": 49.5489892,
+              "p99": 57.891628299999944
+            },
+            "hypothesis": "Check thread role, expected waits and synchronization/I/O boundaries",
+            "root_cause_proven": false
+          },
+          {
+            "id": "wait-39",
+            "kind": "observed-wait",
+            "evidence": {
+              "kind": "jdk.ThreadPark",
+              "operation": "jdk.internal.misc.Unsafe.park",
+              "owner": null,
+              "thread": "Paper I/O Worker #0",
+              "count": 47,
+              "sum": 18947.922348,
+              "mean": 403.147284,
+              "min": 10.182024,
+              "max": 12055.584824,
+              "p50": 21.006586,
+              "p95": 321.4791912999987,
+              "p99": 8847.568878779994
+            },
+            "hypothesis": "Check thread role, expected waits and synchronization/I/O boundaries",
+            "root_cause_proven": false
+          },
+          {
+            "id": "wait-40",
+            "kind": "observed-wait",
+            "evidence": {
+              "kind": "jdk.ThreadPark",
+              "operation": "jdk.internal.misc.Unsafe.park",
+              "owner": null,
+              "thread": "Paper Common Worker #1",
+              "count": 30,
+              "sum": 18729.4784,
+              "mean": 624.3159466666667,
+              "min": 11.618783,
+              "max": 5495.729069,
+              "p50": 117.030644,
+              "p95": 2125.7244816999983,
+              "p99": 4598.090097870003
+            },
+            "hypothesis": "Check thread role, expected waits and synchronization/I/O boundaries",
+            "root_cause_proven": false
+          },
+          {
+            "id": "wait-41",
+            "kind": "observed-wait",
+            "evidence": {
+              "kind": "jdk.ThreadPark",
+              "operation": "jdk.internal.misc.Unsafe.park",
+              "owner": null,
+              "thread": "Paper Async Command Builder Thread Pool - 0",
+              "count": 1,
+              "sum": 18477.774198,
+              "mean": 18477.774198,
+              "min": 18477.774198,
+              "max": 18477.774198,
+              "p50": 18477.774198,
+              "p95": 18477.774198,
+              "p99": 18477.774198
+            },
+            "hypothesis": "Check thread role, expected waits and synchronization/I/O boundaries",
+            "root_cause_proven": false
+          },
+          {
+            "id": "wait-42",
+            "kind": "observed-wait",
+            "evidence": {
+              "kind": "jdk.ThreadPark",
+              "operation": "jdk.internal.misc.Unsafe.park",
+              "owner": null,
+              "thread": "User Authenticator #0",
+              "count": 2,
+              "sum": 18396.597103,
+              "mean": 9198.2985515,
+              "min": 1316.768442,
+              "max": 17079.828661,
+              "p50": 9198.2985515,
+              "p95": 16291.67565005,
+              "p99": 16922.198058809998
+            },
+            "hypothesis": "Check thread role, expected waits and synchronization/I/O boundaries",
+            "root_cause_proven": false
+          },
+          {
+            "id": "wait-43",
+            "kind": "observed-wait",
+            "evidence": {
+              "kind": "jdk.ThreadPark",
+              "operation": "jdk.internal.misc.Unsafe.park",
+              "owner": null,
+              "thread": "spark-java-sampler-0-0",
+              "count": 903,
+              "sum": 11423.930749,
+              "mean": 12.651086100775192,
+              "min": 10.024596,
+              "max": 96.466304,
+              "p50": 11.910256,
+              "p95": 16.737621199999996,
+              "p99": 23.783943180000033
+            },
+            "hypothesis": "Check thread role, expected waits and synchronization/I/O boundaries",
+            "root_cause_proven": false
+          },
+          {
+            "id": "wait-44",
+            "kind": "observed-wait",
+            "evidence": {
+              "kind": "jdk.ThreadPark",
+              "operation": "jdk.internal.misc.Unsafe.park",
+              "owner": null,
+              "thread": "spark-java-sampler-0-2",
+              "count": 854,
+              "sum": 11015.954079,
+              "mean": 12.899243652224824,
+              "min": 10.021189,
+              "max": 95.530168,
+              "p50": 11.935021500000001,
+              "p95": 17.691202599999993,
+              "p99": 27.488978470000045
+            },
+            "hypothesis": "Check thread role, expected waits and synchronization/I/O boundaries",
+            "root_cause_proven": false
+          },
+          {
+            "id": "wait-45",
+            "kind": "observed-wait",
+            "evidence": {
+              "kind": "jdk.ThreadPark",
+              "operation": "jdk.internal.misc.Unsafe.park",
+              "owner": null,
+              "thread": "spark-java-sampler-0-1",
+              "count": 850,
+              "sum": 10888.191268,
+              "mean": 12.809636785882354,
+              "min": 10.01882,
+              "max": 81.477703,
+              "p50": 11.961051999999999,
+              "p95": 16.92673119999999,
+              "p99": 26.771410839999973
+            },
+            "hypothesis": "Check thread role, expected waits and synchronization/I/O boundaries",
+            "root_cause_proven": false
+          },
+          {
+            "id": "wait-46",
+            "kind": "observed-wait",
+            "evidence": {
+              "kind": "jdk.ThreadPark",
+              "operation": "jdk.internal.misc.Unsafe.park",
+              "owner": null,
+              "thread": "spark-java-sampler-0-4",
+              "count": 832,
+              "sum": 10550.549083,
+              "mean": 12.680948417067308,
+              "min": 10.01872,
+              "max": 92.147591,
+              "p50": 11.934846499999999,
+              "p95": 16.239179749999998,
+              "p99": 25.97119579999998
+            },
+            "hypothesis": "Check thread role, expected waits and synchronization/I/O boundaries",
+            "root_cause_proven": false
+          },
+          {
+            "id": "wait-47",
+            "kind": "observed-wait",
+            "evidence": {
+              "kind": "jdk.ThreadPark",
+              "operation": "jdk.internal.misc.Unsafe.park",
+              "owner": null,
+              "thread": "spark-java-sampler-0-3",
+              "count": 820,
+              "sum": 10506.970815,
+              "mean": 12.813379042682927,
+              "min": 10.025639,
+              "max": 90.130687,
+              "p50": 11.9594705,
+              "p95": 16.525854699999996,
+              "p99": 27.516969409999952
+            },
+            "hypothesis": "Check thread role, expected waits and synchronization/I/O boundaries",
+            "root_cause_proven": false
+          }
+        ],
+        "limits": [
+          "Heuristic research leads, not automatic defect findings",
+          "Idle thread waits can be normal"
+        ]
+      }
+    }
+  ],
+  "budgets": {
+    "metrics": {},
+    "scope": "budget compliance only; no global optimization grade"
+  },
+  "specialized": {
+    "database": {
+      "prefix": "enslab.database",
+      "measured": false,
+      "groups": {},
+      "attributes": [],
+      "limits": [
+        "Absent custom SQL/cache/packet/region/client events are unmeasured, never inferred from generic CPU stacks"
+      ]
+    },
+    "cache": {
+      "prefix": "enslab.cache",
+      "measured": false,
+      "groups": {},
+      "attributes": [],
+      "limits": [
+        "Absent custom SQL/cache/packet/region/client events are unmeasured, never inferred from generic CPU stacks"
+      ]
+    },
+    "packets": {
+      "prefix": "enslab.packet",
+      "measured": false,
+      "groups": {},
+      "attributes": [],
+      "limits": [
+        "Absent custom SQL/cache/packet/region/client events are unmeasured, never inferred from generic CPU stacks"
+      ]
+    },
+    "regions": {
+      "prefix": "enslab.region",
+      "measured": false,
+      "groups": {},
+      "attributes": [],
+      "limits": [
+        "Absent custom SQL/cache/packet/region/client events are unmeasured, never inferred from generic CPU stacks"
+      ]
+    },
+    "client": {
+      "prefix": "enslab.client",
+      "measured": false,
+      "groups": {},
+      "attributes": [],
+      "limits": [
+        "Absent custom SQL/cache/packet/region/client events are unmeasured, never inferred from generic CPU stacks"
+      ]
+    }
+  },
+  "cache": {
+    "measured": false,
+    "caches": {},
+    "limits": [
+      "Only explicitly instrumented cache events; cumulative counters must not reset within the selected profile"
+    ]
+  },
+  "traffic": {
+    "measured": false,
+    "groups": [],
+    "limits": [
+      "No packet interception is assumed; only events supplied by an instrumentation adapter are counted",
+      "Observed bytes do not include uninstrumented packets or network framing unless the adapter measures them"
+    ]
+  },
+  "regions": {
+    "measured": false,
+    "regions": [],
+    "limits": [
+      "Requires explicit region-tick instrumentation; global scheduler observation intervals are not substituted",
+      "No single Folia TPS or ownership inference is fabricated"
+    ]
+  },
+  "benchmarks": [],
+  "complete": true,
+  "warnings": [
+    "Execution samples are not elapsed CPU milliseconds",
+    "Allocation sampling/reserved TLAB bytes are distinct metrics",
+    "Durations and series retain JFR provenance; missing event types are unmeasured"
+  ],
+  "limits": [
+    "This report records observations and research hypotheses; it does not prove a root cause or accept a source patch",
+    "Missing specialized instrumentation remains unmeasured",
+    "Optimization acceptance also requires an independent behavior oracle and comparable repeated measurements"
+  ]
+}

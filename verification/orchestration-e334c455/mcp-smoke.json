@@ -1,0 +1,526 @@
+[
+  {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": {
+      "protocolVersion": "2024-11-05",
+      "capabilities": {
+        "tools": {}
+      },
+      "serverInfo": {
+        "name": "EnsLab",
+        "version": "0.7.0"
+      }
+    }
+  },
+  {
+    "jsonrpc": "2.0",
+    "id": 2,
+    "result": {
+      "tools": [
+        {
+          "name": "enslab_inspect",
+          "description": "Inspect a local JAR without running it",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "path"
+            ]
+          }
+        },
+        {
+          "name": "enslab_start",
+          "description": "Start an owned mock or Paper session",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "backend": {
+                "enum": [
+                  "mock",
+                  "paper",
+                  "method",
+                  "bots"
+                ]
+              },
+              "options": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "backend",
+              "options"
+            ]
+          }
+        },
+        {
+          "name": "enslab_call",
+          "description": "Execute an operation; first query capabilities. Unsupported means unsupported.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "session": {
+                "type": "string"
+              },
+              "method": {
+                "type": "string"
+              },
+              "params": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "session",
+              "method"
+            ]
+          }
+        },
+        {
+          "name": "enslab_client",
+          "description": "Launch a preconfigured Fabric client with EnsLab client mod; returns child session id",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "session": {
+                "type": "string"
+              },
+              "argv": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "cwd": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "session",
+              "argv"
+            ]
+          }
+        },
+        {
+          "name": "enslab_report",
+          "description": "Collect server/client evidence and persist JSON/HTML",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "session": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "session"
+            ]
+          }
+        },
+        {
+          "name": "enslab_stop",
+          "description": "Save evidence and stop owned processes",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "session": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "session"
+            ]
+          }
+        },
+        {
+          "name": "enslab_profiler",
+          "description": "Optimization workspace: import spark/JFR, inspect typed metrics, live triggers, comparisons, notes and local UI; query catalog first",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "action": {
+                "type": "string"
+              },
+              "arguments": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "action"
+            ]
+          }
+        },
+        {
+          "name": "enslab_workbench",
+          "description": "Execution research tools: query catalog for discovery, recording, experiments, faults, heap, resource audits and evidence",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "action": {
+                "type": "string"
+              },
+              "arguments": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "action"
+            ]
+          }
+        },
+        {
+          "name": "enslab_profiles",
+          "description": "List verified, unverified and unsupported runtime profiles",
+          "inputSchema": {
+            "type": "object",
+            "properties": {},
+            "required": []
+          }
+        },
+        {
+          "name": "enslab_model",
+          "description": "Stateful ledger oracle with exact expected deltas; explicit observations required",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "session": {
+                "type": "string"
+              },
+              "plan": {
+                "type": "object"
+              },
+              "targets": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "session",
+              "plan"
+            ]
+          }
+        },
+        {
+          "name": "enslab_matrix",
+          "description": "Run plugin combinations in separate mock/Paper JVMs",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "plan": {
+                "type": "object"
+              },
+              "output": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "plan",
+              "output"
+            ]
+          }
+        },
+        {
+          "name": "enslab_bisect",
+          "description": "Find a first-parent regression in exported Git snapshots; no checkout",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "plan": {
+                "type": "object"
+              },
+              "output": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "plan",
+              "output"
+            ]
+          }
+        },
+        {
+          "name": "enslab_soak",
+          "description": "Run bounded repeated workloads, record trends and explicit budgets",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "session": {
+                "type": "string"
+              },
+              "plan": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "session",
+              "plan"
+            ]
+          }
+        },
+        {
+          "name": "enslab_visual_matrix",
+          "description": "Isolated Fabric GUI/language/resource-pack variants and baseline comparison",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "session": {
+                "type": "string"
+              },
+              "plan": {
+                "type": "object"
+              },
+              "output": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "session",
+              "plan",
+              "output"
+            ]
+          }
+        },
+        {
+          "name": "enslab_gate",
+          "description": "Statistical JMH regression gate; inconclusive evidence stays ungraded",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "before": {
+                "type": "string"
+              },
+              "after": {
+                "type": "string"
+              },
+              "max_regression": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "before",
+              "after"
+            ]
+          }
+        },
+        {
+          "name": "enslab_scenario",
+          "description": "Run assertions, waits, repeats and multi-session interactions",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "session": {
+                "type": "string"
+              },
+              "scenario": {
+                "type": "object"
+              },
+              "targets": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "session",
+              "scenario"
+            ]
+          }
+        },
+        {
+          "name": "enslab_fuzz",
+          "description": "Generate seeded method inputs and shrink a counterexample; requires an explicit oracle and a declared state-independent target",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "session": {
+                "type": "string"
+              },
+              "spec": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "session",
+              "spec"
+            ]
+          }
+        },
+        {
+          "name": "enslab_experiment",
+          "description": "Build and test candidate edits in isolated source copies, compare JMH evidence, never merge",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "plan": {
+                "type": "object"
+              },
+              "output": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "plan",
+              "output"
+            ]
+          }
+        },
+        {
+          "name": "enslab_mutations",
+          "description": "Evaluate explicit mutation patches against behavior tests",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "plan": {
+                "type": "object"
+              },
+              "output": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "plan",
+              "output"
+            ]
+          }
+        },
+        {
+          "name": "enslab_spark",
+          "description": "Read a local canonical spark JSON or binary/gzip sparkprofile and rank sampled hotspots",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string"
+              },
+              "package_prefix": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "path"
+            ]
+          }
+        },
+        {
+          "name": "enslab_provision",
+          "description": "Resolve version-pinned Paper/Purpur/Folia/Velocity/Waterfall/Vanilla/Fabric artifacts or prepare a Fabric client; runtime prepare/start is in enslab_profiler",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "enum": [
+                  "paper",
+                  "purpur",
+                  "folia",
+                  "velocity",
+                  "waterfall",
+                  "vanilla",
+                  "fabric",
+                  "client"
+                ]
+              },
+              "options": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "kind",
+              "options"
+            ]
+          }
+        },
+        {
+          "name": "enslab_explore",
+          "description": "Explore occupied menu slots in fresh mock sessions with explicit limits",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "runtime_jar": {
+                "type": "string"
+              },
+              "plugins": {
+                "type": "array"
+              },
+              "commands": {
+                "type": "array"
+              },
+              "max_states": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "runtime_jar",
+              "plugins",
+              "commands"
+            ]
+          }
+        },
+        {
+          "name": "enslab_visual",
+          "description": "Compare PNG screenshots with explicit masks and thresholds (Pillow optional extra)",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "expected": {
+                "type": "string"
+              },
+              "actual": {
+                "type": "string"
+              },
+              "options": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "expected",
+              "actual"
+            ]
+          }
+        },
+        {
+          "name": "enslab_http_fixture",
+          "description": "Start a local HTTP dependency fixture with delays, status failures and disconnects; owned until MCP exits",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "responses": {
+                "type": "array",
+                "items": {
+                  "type": "object"
+                }
+              }
+            },
+            "required": [
+              "responses"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "jsonrpc": "2.0",
+    "id": 3,
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"schema\": \"enslab.profiles/v1\", \"profiles\": [{\"id\": \"paper-1.21.4\", \"java\": 21, \"mock\": \"verified-0.6-runtime-tests\", \"paper\": \"verified-0.6-fixture-menu\", \"protocol_bots\": \"verified-0.6-fixture-menu\", \"automatic_hooks\": \"verified-0.6-listener-task-packet-world\", \"fabric\": \"historical-verified-0.2\", \"client_bridge\": \"1.21.4\"}, {\"id\": \"paper-1.21.11\", \"java\": 21, \"mock\": \"unsupported-bundled-runtime\", \"paper\": \"verified-0.6-fixture-menu\", \"protocol_bots\": \"verified-0.6-fixture-menu\", \"automatic_hooks\": \"verified-0.6-listener-task-packet-world\", \"fabric\": \"unsupported-bundled-bridge\", \"requires\": \"Target plugin acceptance remains separate; the supplied mock and graphical client runtimes still target 1.21.4\"}, {\"id\": \"folia-1.21.11\", \"java\": 21, \"mock\": \"unsupported\", \"paper_bridge\": \"unsupported\", \"process_control\": \"verified-0.6-agent-only\", \"protocol_bots\": \"verified-0.6-connect-console\", \"automatic_hooks\": \"verified-0.6-region-packet\", \"requires\": \"Use profiler process.* for agent-only launches; Bukkit RPC needs region/entity/global ownership routing; no folia-supported marker is added\"}, {\"id\": \"canvas\", \"process_control\": \"available-unverified\", \"automatic_hooks\": \"signature-dependent-unverified\", \"requires\": \"Supply and accept the exact Canvas build; Paper/Folia acceptance is not Canvas acceptance\"}, {\"id\": \"paper-1.20.4\", \"family\": \"paper\", \"version\": \"1.20.4\", \"java_recommended\": 21, \"process_control\": \"available-unverified\", \"availability\": \"query-runtime.versions\", \"paper_bridge\": \"unsupported-bundled-bridge\", \"mock\": \"unsupported-bundled-runtime\", \"fabric_client_bridge\": \"1.21.4-only; not implied by server version\"}, {\"id\": \"paper-1.20.6\", \"family\": \"paper\", \"version\": \"1.20.6\", \"java_recommended\": 21, \"process_control\": \"available-unverified\", \"availability\": \"query-runtime.versions\", \"paper_bridge\": \"unsupported-bundled-bridge\", \"mock\": \"unsupported-bundled-runtime\", \"fabric_client_bridge\": \"1.21.4-only; not implied by server version\"}, {\"id\": \"paper-1.21.1\", \"family\": \"paper\", \"version\": \"1.21.1\", \"java_recommended\": 21, \"process_control\": \"available-unverified\", \"availability\": \"query-runtime.versions\", \"paper_bridge\": \"candidate-unverified\", \"mock\": \"unsupported-bundled-runtime\", \"fabric_client_bridge\": \"1.21.4-only; not implied by server version\"}, {\"id\": \"paper-1.21.8\", \"family\": \"paper\", \"version\": \"1.21.8\", \"java_recommended\": 21, \"process_control\": \"available-unverified\", \"availability\": \"query-runtime.versions\", \"paper_bridge\": \"candidate-unverified\", \"mock\": \"unsupported-bundled-runtime\", \"fabric_client_bridge\": \"1.21.4-only; not implied by server version\"}, {\"id\": \"paper-26.1.2\", \"family\": \"paper\", \"version\": \"26.1.2\", \"java_recommended\": 25, \"process_control\": \"available-unverified\", \"availability\": \"query-runtime.versions\", \"paper_bridge\": \"unsupported-bundled-bridge\", \"mock\": \"unsupported-bundled-runtime\", \"fabric_client_bridge\": \"1.21.4-only; not implied by server version\"}, {\"id\": \"paper-26.2\", \"family\": \"paper\", \"version\": \"26.2\", \"java_recommended\": 25, \"process_control\": \"available-unverified\", \"availability\": \"query-runtime.versions\", \"paper_bridge\": \"unsupported-bundled-bridge\", \"mock\": \"unsupported-bundled-runtime\", \"fabric_client_bridge\": \"1.21.4-only; not implied by server version\"}, {\"id\": \"purpur-1.20.4\", \"family\": \"purpur\", \"version\": \"1.20.4\", \"java_recommended\": 21, \"process_control\": \"available-unverified\", \"availability\": \"query-runtime.versions\", \"paper_bridge\": \"unsupported-bundled-bridge\", \"mock\": \"unsupported-bundled-runtime\", \"fabric_client_bridge\": \"1.21.4-only; not implied by server version\"}, {\"id\": \"purpur-1.20.6\", \"family\": \"purpur\", \"version\": \"1.20.6\", \"java_recommended\": 21, \"process_control\": \"available-unverified\", \"availability\": \"query-runtime.versions\", \"paper_bridge\": \"unsupported-bundled-bridge\", \"mock\": \"unsupported-bundled-runtime\", \"fabric_client_bridge\": \"1.21.4-only; not implied by server version\"}, {\"id\": \"purpur-1.21.1\", \"family\": \"purpur\", \"version\": \"1.21.1\", \"java_recommended\": 21, \"process_control\": \"available-unverified\", \"availability\": \"query-runtime.versions\", \"paper_bridge\": \"candidate-unverified\", \"mock\": \"unsupported-bundled-runtime\", \"fabric_client_bridge\": \"1.21.4-only; not implied by server version\"}, {\"id\": \"purpur-1.21.4\", \"family\": \"purpur\", \"version\": \"1.21.4\", \"java_recommended\": 21, \"process_control\": \"available-unverified\", \"availability\": \"query-runtime.versions\", \"paper_bridge\": \"candidate-unverified\", \"mock\": \"unsupported-bundled-runtime\", \"fabric_client_bridge\": \"1.21.4-only; not implied by server version\"}, {\"id\": \"purpur-1.21.8\", \"family\": \"purpur\", \"version\": \"1.21.8\", \"java_recommended\": 21, \"process_control\": \"available-unverified\", \"availability\": \"query-runtime.versions\", \"paper_bridge\": \"candidate-unverified\", \"mock\": \"unsupported-bundled-runtime\", \"fabric_client_bridge\": \"1.21.4-only; not implied by server version\"}, {\"id\": \"purpur-1.21.11\", \"family\": \"purpur\", \"version\": \"1.21.11\", \"java_recommended\": 21, \"process_control\": \"available-unverified\", \"availability\": \"query-runtime.versions\", \"paper_bridge\": \"candidate-unverified\", \"mock\": \"unsupported-bundled-runtime\", \"fabric_client_bridge\": \"1.21.4-only; not implied by server version\"}, {\"id\": \"purpur-26.1.2\", \"family\": \"purpur\", \"version\": \"26.1.2\", \"java_recommended\": 25, \"process_control\": \"available-unverified\", \"availability\": \"query-runtime.versions\", \"paper_bridge\": \"unsupported-bundled-bridge\", \"mock\": \"unsupported-bundled-runtime\", \"fabric_client_bridge\": \"1.21.4-only; not implied by server version\"}, {\"id\": \"purpur-26.2\", \"family\": \"purpur\", \"version\": \"26.2\", \"java_recommended\": 25, \"process_control\": \"available-unverified\", \"availability\": \"query-runtime.versions\", \"paper_bridge\": \"unsupported-bundled-bridge\", \"mock\": \"unsupported-bundled-runtime\", \"fabric_client_bridge\": \"1.21.4-only; not implied by server version\"}, {\"id\": \"folia-1.20.4\", \"family\": \"folia\", \"version\": \"1.20.4\", \"java_recommended\": 21, \"process_control\": \"available-unverified\", \"availability\": \"query-runtime.versions\", \"paper_bridge\": \"unsupported-bundled-bridge\", \"mock\": \"unsupported-bundled-runtime\", \"fabric_client_bridge\": \"1.21.4-only; not implied by server version\"}, {\"id\": \"folia-1.20.6\", \"family\": \"folia\", \"version\": \"1.20.6\", \"java_recommended\": 21, \"process_control\": \"available-unverified\", \"availability\": \"query-runtime.versions\", \"paper_bridge\": \"unsupported-bundled-bridge\", \"mock\": \"unsupported-bundled-runtime\", \"fabric_client_bridge\": \"1.21.4-only; not implied by server version\"}, {\"id\": \"folia-1.21.1\", \"family\": \"folia\", \"version\": \"1.21.1\", \"java_recommended\": 21, \"process_control\": \"available-unverified\", \"availability\": \"query-runtime.versions\", \"paper_bridge\": \"unsupported-bundled-bridge\", \"mock\": \"unsupported-bundled-runtime\", \"fabric_client_bridge\": \"1.21.4-only; not implied by server version\"}, {\"id\": \"folia-1.21.4\", \"family\": \"folia\", \"version\": \"1.21.4\", \"java_recommended\": 21, \"process_control\": \"available-unverified\", \"availability\": \"query-runtime.versions\", \"paper_bridge\": \"unsupported-bundled-bridge\", \"mock\": \"unsupported-bundled-runtime\", \"fabric_client_bridge\": \"1.21.4-only; not implied by server version\"}, {\"id\": \"folia-1.21.8\", \"family\": \"folia\", \"version\": \"1.21.8\", \"java_recommended\": 21, \"process_control\": \"available-unverified\", \"availability\": \"query-runtime.versions\", \"paper_bridge\": \"unsupported-bundled-bridge\", \"mock\": \"unsupported-bundled-runtime\", \"fabric_client_bridge\": \"1.21.4-only; not implied by server version\"}, {\"id\": \"folia-26.1.2\", \"family\": \"folia\", \"version\": \"26.1.2\", \"java_recommended\": 25, \"process_control\": \"available-unverified\", \"availability\": \"query-runtime.versions\", \"paper_bridge\": \"unsupported-bundled-bridge\", \"mock\": \"unsupported-bundled-runtime\", \"fabric_client_bridge\": \"1.21.4-only; not implied by server version\"}, {\"id\": \"folia-26.2\", \"family\": \"folia\", \"version\": \"26.2\", \"java_recommended\": 25, \"process_control\": \"available-unverified\", \"availability\": \"query-runtime.versions\", \"paper_bridge\": \"unsupported-bundled-bridge\", \"mock\": \"unsupported-bundled-runtime\", \"fabric_client_bridge\": \"1.21.4-only; not implied by server version\"}, {\"id\": \"vanilla-1.20.4\", \"family\": \"vanilla\", \"version\": \"1.20.4\", \"java_recommended\": 21, \"process_control\": \"available-unverified\", \"availability\": \"query-runtime.versions\", \"paper_bridge\": \"unsupported-bundled-bridge\", \"mock\": \"unsupported-bundled-runtime\", \"fabric_client_bridge\": \"1.21.4-only; not implied by server version\"}, {\"id\": \"vanilla-1.20.6\", \"family\": \"vanilla\", \"version\": \"1.20.6\", \"java_recommended\": 21, \"process_control\": \"available-unverified\", \"availability\": \"query-runtime.versions\", \"paper_bridge\": \"unsupported-bundled-bridge\", \"mock\": \"unsupported-bundled-runtime\", \"fabric_client_bridge\": \"1.21.4-only; not implied by server version\"}, {\"id\": \"vanilla-1.21.1\", \"family\": \"vanilla\", \"version\": \"1.21.1\", \"java_recommended\": 21, \"process_control\": \"available-unverified\", \"availability\": \"query-runtime.versions\", \"paper_bridge\": \"unsupported-bundled-bridge\", \"mock\": \"unsupported-bundled-runtime\", \"fabric_client_bridge\": \"1.21.4-only; not implied by server version\"}, {\"id\": \"vanilla-1.21.4\", \"family\": \"vanilla\", \"version\": \"1.21.4\", \"java_recommended\": 21, \"process_control\": \"available-unverified\", \"availability\": \"query-runtime.versions\", \"paper_bridge\": \"unsupported-bundled-bridge\", \"mock\": \"unsupported-bundled-runtime\", \"fabric_client_bridge\": \"1.21.4-only; not implied by server version\"}, {\"id\": \"vanilla-1.21.8\", \"family\": \"vanilla\", \"version\": \"1.21.8\", \"java_recommended\": 21, \"process_control\": \"available-unverified\", \"availability\": \"query-runtime.versions\", \"paper_bridge\": \"unsupported-bundled-bridge\", \"mock\": \"unsupported-bundled-runtime\", \"fabric_client_bridge\": \"1.21.4-only; not implied by server version\"}, {\"id\": \"vanilla-1.21.11\", \"family\": \"vanilla\", \"version\": \"1.21.11\", \"java_recommended\": 21, \"process_control\": \"available-unverified\", \"availability\": \"query-runtime.versions\", \"paper_bridge\": \"unsupported-bundled-bridge\", \"mock\": \"unsupported-bundled-runtime\", \"fabric_client_bridge\": \"1.21.4-only; not implied by server version\"}, {\"id\": \"vanilla-26.1.2\", \"family\": \"vanilla\", \"version\": \"26.1.2\", \"java_recommended\": 25, \"process_control\": \"available-unverified\", \"availability\": \"query-runtime.versions\", \"paper_bridge\": \"unsupported-bundled-bridge\", \"mock\": \"unsupported-bundled-runtime\", \"fabric_client_bridge\": \"1.21.4-only; not implied by server version\"}, {\"id\": \"vanilla-26.2\", \"family\": \"vanilla\", \"version\": \"26.2\", \"java_recommended\": 25, \"process_control\": \"available-unverified\", \"availability\": \"query-runtime.versions\", \"paper_bridge\": \"unsupported-bundled-bridge\", \"mock\": \"unsupported-bundled-runtime\", \"fabric_client_bridge\": \"1.21.4-only; not implied by server version\"}, {\"id\": \"fabric-1.20.4\", \"family\": \"fabric\", \"version\": \"1.20.4\", \"java_recommended\": 21, \"process_control\": \"available-unverified\", \"availability\": \"query-runtime.versions\", \"paper_bridge\": \"unsupported-bundled-bridge\", \"mock\": \"unsupported-bundled-runtime\", \"fabric_client_bridge\": \"1.21.4-only; not implied by server version\"}, {\"id\": \"fabric-1.20.6\", \"family\": \"fabric\", \"version\": \"1.20.6\", \"java_recommended\": 21, \"process_control\": \"available-unverified\", \"availability\": \"query-runtime.versions\", \"paper_bridge\": \"unsupported-bundled-bridge\", \"mock\": \"unsupported-bundled-runtime\", \"fabric_client_bridge\": \"1.21.4-only; not implied by server version\"}, {\"id\": \"fabric-1.21.1\", \"family\": \"fabric\", \"version\": \"1.21.1\", \"java_recommended\": 21, \"process_control\": \"available-unverified\", \"availability\": \"query-runtime.versions\", \"paper_bridge\": \"unsupported-bundled-bridge\", \"mock\": \"unsupported-bundled-runtime\", \"fabric_client_bridge\": \"1.21.4-only; not implied by server version\"}, {\"id\": \"fabric-1.21.4\", \"family\": \"fabric\", \"version\": \"1.21.4\", \"java_recommended\": 21, \"process_control\": \"available-unverified\", \"availability\": \"query-runtime.versions\", \"paper_bridge\": \"unsupported-bundled-bridge\", \"mock\": \"unsupported-bundled-runtime\", \"fabric_client_bridge\": \"1.21.4-only; not implied by server version\"}, {\"id\": \"fabric-1.21.8\", \"family\": \"fabric\", \"version\": \"1.21.8\", \"java_recommended\": 21, \"process_control\": \"available-unverified\", \"availability\": \"query-runtime.versions\", \"paper_bridge\": \"unsupported-bundled-bridge\", \"mock\": \"unsupported-bundled-runtime\", \"fabric_client_bridge\": \"1.21.4-only; not implied by server version\"}, {\"id\": \"fabric-1.21.11\", \"family\": \"fabric\", \"version\": \"1.21.11\", \"java_recommended\": 21, \"process_control\": \"available-unverified\", \"availability\": \"query-runtime.versions\", \"paper_bridge\": \"unsupported-bundled-bridge\", \"mock\": \"unsupported-bundled-runtime\", \"fabric_client_bridge\": \"1.21.4-only; not implied by server version\"}, {\"id\": \"fabric-26.1.2\", \"family\": \"fabric\", \"version\": \"26.1.2\", \"java_recommended\": 25, \"process_control\": \"available-unverified\", \"availability\": \"query-runtime.versions\", \"paper_bridge\": \"unsupported-bundled-bridge\", \"mock\": \"unsupported-bundled-runtime\", \"fabric_client_bridge\": \"1.21.4-only; not implied by server version\"}, {\"id\": \"fabric-26.2\", \"family\": \"fabric\", \"version\": \"26.2\", \"java_recommended\": 25, \"process_control\": \"available-unverified\", \"availability\": \"query-runtime.versions\", \"paper_bridge\": \"unsupported-bundled-bridge\", \"mock\": \"unsupported-bundled-runtime\", \"fabric_client_bridge\": \"1.21.4-only; not implied by server version\"}, {\"id\": \"velocity-3.4.0-SNAPSHOT\", \"family\": \"velocity\", \"version\": \"3.4.0-SNAPSHOT\", \"java_recommended\": 21, \"process_control\": \"available-unverified\", \"paper_bridge\": \"unsupported-proxy\", \"availability\": \"query-runtime.versions\"}, {\"id\": \"velocity-4.1.2-SNAPSHOT\", \"family\": \"velocity\", \"version\": \"4.1.2-SNAPSHOT\", \"java_recommended\": 25, \"process_control\": \"available-unverified\", \"paper_bridge\": \"unsupported-proxy\", \"availability\": \"query-runtime.versions\"}, {\"id\": \"waterfall-1.21\", \"family\": \"waterfall\", \"version\": \"1.21\", \"java_recommended\": 21, \"process_control\": \"available-unverified\", \"paper_bridge\": \"unsupported-proxy\", \"availability\": \"query-runtime.versions\"}, {\"id\": \"spigot\", \"family\": \"spigot\", \"process_control\": \"external-launch-only-unverified\", \"availability\": \"caller-supplied-artifacts\", \"paper_bridge\": \"unsupported-native-adapter\"}, {\"id\": \"craftbukkit\", \"family\": \"craftbukkit\", \"process_control\": \"external-launch-only-unverified\", \"availability\": \"caller-supplied-artifacts\", \"paper_bridge\": \"unsupported-native-adapter\"}, {\"id\": \"forge\", \"family\": \"forge\", \"process_control\": \"external-launch-only-unverified\", \"availability\": \"caller-supplied-artifacts\", \"paper_bridge\": \"unsupported-native-adapter\"}, {\"id\": \"neoforge\", \"family\": \"neoforge\", \"process_control\": \"external-launch-only-unverified\", \"availability\": \"caller-supplied-artifacts\", \"paper_bridge\": \"unsupported-native-adapter\"}, {\"id\": \"quilt\", \"family\": \"quilt\", \"process_control\": \"external-launch-only-unverified\", \"availability\": \"caller-supplied-artifacts\", \"paper_bridge\": \"unsupported-native-adapter\"}, {\"id\": \"custom\", \"family\": \"custom\", \"process_control\": \"external-launch-only-unverified\", \"availability\": \"caller-supplied-artifacts\", \"paper_bridge\": \"unsupported-native-adapter\"}], \"sources\": [\"https://docs.papermc.io/paper/getting-started/\", \"https://docs.papermc.io/paper/dev/folia-support/\"], \"limits\": [\"0.6 acceptance records are under verification/v0.6; historical graphical acceptance remains labeled 0.2\", \"Catalog reports tested flows and exact fixture scope, not automatic universal compatibility\", \"Selected version profiles are launch candidates, not evidence that every provider publishes each tuple\", \"Availability comes from runtime.versions; only recorded flows are verified\", \"Fabric server preparation does not extend the graphical client bridge\"], \"runtime_families\": {\"paper\": {\"provider\": \"fill\", \"content\": \"plugins\", \"bridge\": true, \"stop\": \"stop\", \"hooks\": [\"listener\", \"task\", \"packet\", \"world\"], \"source\": \"https://docs.papermc.io/misc/downloads-service/\", \"availability\": \"live-provider-query\", \"bukkit_bridge\": \"candidate-paper-api-only\", \"limits\": [\"Hooks are signature-specific; startup is not plugin compatibility acceptance\"]}, \"purpur\": {\"provider\": \"purpur\", \"content\": \"plugins\", \"bridge\": true, \"stop\": \"stop\", \"hooks\": [\"listener\", \"task\", \"packet\", \"world\"], \"source\": \"https://purpurmc.org/docs/purpur/\", \"availability\": \"live-provider-query\", \"bukkit_bridge\": \"candidate-paper-api-only\", \"limits\": [\"Hooks are signature-specific; startup is not plugin compatibility acceptance\"]}, \"folia\": {\"provider\": \"fill\", \"content\": \"plugins\", \"bridge\": false, \"stop\": \"stop\", \"hooks\": [\"region\", \"packet\"], \"source\": \"https://docs.papermc.io/misc/downloads-service/\", \"availability\": \"live-provider-query\", \"bukkit_bridge\": \"unsupported\", \"limits\": [\"Hooks are signature-specific; startup is not plugin compatibility acceptance\"]}, \"velocity\": {\"provider\": \"fill\", \"content\": \"plugins\", \"bridge\": false, \"stop\": \"shutdown\", \"hooks\": [\"jdbc\", \"cache\"], \"proxy\": true, \"source\": \"https://docs.papermc.io/misc/downloads-service/\", \"availability\": \"live-provider-query\", \"bukkit_bridge\": \"unsupported\", \"limits\": [\"Hooks are signature-specific; startup is not plugin compatibility acceptance\"]}, \"waterfall\": {\"provider\": \"fill\", \"content\": \"plugins\", \"bridge\": false, \"stop\": \"end\", \"hooks\": [\"jdbc\"], \"proxy\": true, \"legacy\": true, \"source\": \"https://docs.papermc.io/misc/downloads-service/\", \"availability\": \"live-provider-query\", \"bukkit_bridge\": \"unsupported\", \"limits\": [\"Hooks are signature-specific; startup is not plugin compatibility acceptance\"]}, \"vanilla\": {\"provider\": \"mojang\", \"content\": null, \"bridge\": false, \"stop\": \"stop\", \"hooks\": [\"jdbc\"], \"source\": \"https://www.minecraft.net/en-us/download/server\", \"availability\": \"live-provider-query\", \"bukkit_bridge\": \"unsupported\", \"limits\": [\"Hooks are signature-specific; startup is not plugin compatibility acceptance\"]}, \"fabric\": {\"provider\": \"fabric\", \"content\": \"mods\", \"bridge\": false, \"stop\": \"stop\", \"hooks\": [\"jdbc\", \"cache\"], \"source\": \"https://fabricmc.net/use/server/\", \"availability\": \"live-provider-query\", \"bukkit_bridge\": \"unsupported\", \"limits\": [\"Hooks are signature-specific; startup is not plugin compatibility acceptance\"]}, \"canvas\": {\"provider\": \"external\", \"content\": \"plugins\", \"bridge\": false, \"stop\": \"stop\", \"hooks\": [\"jdbc\", \"cache\"], \"source\": null, \"availability\": \"caller-supplied-artifacts-and-argv\", \"bukkit_bridge\": \"unsupported\", \"limits\": [\"Hooks are signature-specific; startup is not plugin compatibility acceptance\"]}, \"spigot\": {\"provider\": \"external\", \"content\": \"plugins\", \"bridge\": false, \"stop\": \"stop\", \"hooks\": [\"jdbc\", \"cache\"], \"source\": null, \"availability\": \"caller-supplied-artifacts-and-argv\", \"bukkit_bridge\": \"unsupported\", \"limits\": [\"Hooks are signature-specific; startup is not plugin compatibility acceptance\"]}, \"craftbukkit\": {\"provider\": \"external\", \"content\": \"plugins\", \"bridge\": false, \"stop\": \"stop\", \"hooks\": [\"jdbc\", \"cache\"], \"source\": null, \"availability\": \"caller-supplied-artifacts-and-argv\", \"bukkit_bridge\": \"unsupported\", \"limits\": [\"Hooks are signature-specific; startup is not plugin compatibility acceptance\"]}, \"forge\": {\"provider\": \"external\", \"content\": \"mods\", \"bridge\": false, \"stop\": \"stop\", \"hooks\": [\"jdbc\", \"cache\"], \"source\": null, \"availability\": \"caller-supplied-artifacts-and-argv\", \"bukkit_bridge\": \"unsupported\", \"limits\": [\"Hooks are signature-specific; startup is not plugin compatibility acceptance\"]}, \"neoforge\": {\"provider\": \"external\", \"content\": \"mods\", \"bridge\": false, \"stop\": \"stop\", \"hooks\": [\"jdbc\", \"cache\"], \"source\": null, \"availability\": \"caller-supplied-artifacts-and-argv\", \"bukkit_bridge\": \"unsupported\", \"limits\": [\"Hooks are signature-specific; startup is not plugin compatibility acceptance\"]}, \"quilt\": {\"provider\": \"external\", \"content\": \"mods\", \"bridge\": false, \"stop\": \"stop\", \"hooks\": [\"jdbc\", \"cache\"], \"source\": null, \"availability\": \"caller-supplied-artifacts-and-argv\", \"bukkit_bridge\": \"unsupported\", \"limits\": [\"Hooks are signature-specific; startup is not plugin compatibility acceptance\"]}, \"custom\": {\"provider\": \"external\", \"content\": null, \"bridge\": false, \"stop\": null, \"hooks\": [\"jdbc\"], \"source\": null, \"availability\": \"caller-supplied-artifacts-and-argv\", \"bukkit_bridge\": \"unsupported\", \"limits\": [\"Hooks are signature-specific; startup is not plugin compatibility acceptance\"]}}, \"selected_version_profiles\": [\"1.20.4\", \"1.20.6\", \"1.21.1\", \"1.21.4\", \"1.21.8\", \"1.21.11\", \"26.1.2\", \"26.2\"]}"
+        }
+      ],
+      "isError": false
+    }
+  },
+  {
+    "jsonrpc": "2.0",
+    "id": 4,
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"schema\": \"enslab.performance-gate/v1\", \"passed\": true, \"status\": \"pass\", \"results\": [{\"benchmark\": \"dev.ensisdev.enslab.example.CalculationBenchmark.calculate\", \"params\": {\"size\": \"100\"}, \"unit\": \"ns/op\", \"before\": 33.98705252859825, \"after\": 1.4850562650429622, \"relativeChange\": -0.9563052352423509, \"status\": \"improved\"}, {\"benchmark\": \"dev.ensisdev.enslab.example.CalculationBenchmark.calculate\", \"params\": {\"size\": \"10000\"}, \"unit\": \"ns/op\", \"before\": 3724.01494406538, \"after\": 1.2927538319071152, \"relativeChange\": -0.9996528601922053, \"status\": \"improved\"}], \"note\": \"Compare on the same hardware/JDK/settings. Confidence overlap uses a conservative heuristic, not a paired significance test.\"}"
+        }
+      ],
+      "isError": false
+    }
+  }
+]

@@ -1,0 +1,502 @@
+[
+  {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": {
+      "protocolVersion": "2024-11-05",
+      "capabilities": {
+        "tools": {}
+      },
+      "serverInfo": {
+        "name": "EnsLab",
+        "version": "0.4.0"
+      }
+    }
+  },
+  {
+    "jsonrpc": "2.0",
+    "id": 2,
+    "result": {
+      "tools": [
+        {
+          "name": "enslab_inspect",
+          "description": "Inspect a local JAR without running it",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "path"
+            ]
+          }
+        },
+        {
+          "name": "enslab_start",
+          "description": "Start an owned mock or Paper session",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "backend": {
+                "enum": [
+                  "mock",
+                  "paper",
+                  "method",
+                  "bots"
+                ]
+              },
+              "options": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "backend",
+              "options"
+            ]
+          }
+        },
+        {
+          "name": "enslab_call",
+          "description": "Execute an operation; first query capabilities. Unsupported means unsupported.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "session": {
+                "type": "string"
+              },
+              "method": {
+                "type": "string"
+              },
+              "params": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "session",
+              "method"
+            ]
+          }
+        },
+        {
+          "name": "enslab_client",
+          "description": "Launch a preconfigured Fabric client with EnsLab client mod; returns child session id",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "session": {
+                "type": "string"
+              },
+              "argv": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "cwd": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "session",
+              "argv"
+            ]
+          }
+        },
+        {
+          "name": "enslab_report",
+          "description": "Collect server/client evidence and persist JSON/HTML",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "session": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "session"
+            ]
+          }
+        },
+        {
+          "name": "enslab_stop",
+          "description": "Save evidence and stop owned processes",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "session": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "session"
+            ]
+          }
+        },
+        {
+          "name": "enslab_workbench",
+          "description": "Execution research tools: query catalog for discovery, recording, experiments, faults, heap, resource audits and evidence",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "action": {
+                "type": "string"
+              },
+              "arguments": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "action"
+            ]
+          }
+        },
+        {
+          "name": "enslab_profiles",
+          "description": "List verified, unverified and unsupported runtime profiles",
+          "inputSchema": {
+            "type": "object",
+            "properties": {},
+            "required": []
+          }
+        },
+        {
+          "name": "enslab_model",
+          "description": "Stateful ledger oracle with exact expected deltas; explicit observations required",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "session": {
+                "type": "string"
+              },
+              "plan": {
+                "type": "object"
+              },
+              "targets": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "session",
+              "plan"
+            ]
+          }
+        },
+        {
+          "name": "enslab_matrix",
+          "description": "Run plugin combinations in separate mock/Paper JVMs",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "plan": {
+                "type": "object"
+              },
+              "output": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "plan",
+              "output"
+            ]
+          }
+        },
+        {
+          "name": "enslab_bisect",
+          "description": "Find a first-parent regression in exported Git snapshots; no checkout",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "plan": {
+                "type": "object"
+              },
+              "output": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "plan",
+              "output"
+            ]
+          }
+        },
+        {
+          "name": "enslab_soak",
+          "description": "Run bounded repeated workloads, record trends and explicit budgets",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "session": {
+                "type": "string"
+              },
+              "plan": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "session",
+              "plan"
+            ]
+          }
+        },
+        {
+          "name": "enslab_visual_matrix",
+          "description": "Isolated Fabric GUI/language/resource-pack variants and baseline comparison",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "session": {
+                "type": "string"
+              },
+              "plan": {
+                "type": "object"
+              },
+              "output": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "session",
+              "plan",
+              "output"
+            ]
+          }
+        },
+        {
+          "name": "enslab_gate",
+          "description": "Statistical JMH regression gate; inconclusive evidence stays ungraded",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "before": {
+                "type": "string"
+              },
+              "after": {
+                "type": "string"
+              },
+              "max_regression": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "before",
+              "after"
+            ]
+          }
+        },
+        {
+          "name": "enslab_scenario",
+          "description": "Run assertions, waits, repeats and multi-session interactions",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "session": {
+                "type": "string"
+              },
+              "scenario": {
+                "type": "object"
+              },
+              "targets": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "session",
+              "scenario"
+            ]
+          }
+        },
+        {
+          "name": "enslab_fuzz",
+          "description": "Generate seeded method inputs and shrink a counterexample; requires an explicit oracle and a declared state-independent target",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "session": {
+                "type": "string"
+              },
+              "spec": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "session",
+              "spec"
+            ]
+          }
+        },
+        {
+          "name": "enslab_experiment",
+          "description": "Build and test candidate edits in isolated source copies, compare JMH evidence, never merge",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "plan": {
+                "type": "object"
+              },
+              "output": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "plan",
+              "output"
+            ]
+          }
+        },
+        {
+          "name": "enslab_mutations",
+          "description": "Evaluate explicit mutation patches against behavior tests",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "plan": {
+                "type": "object"
+              },
+              "output": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "plan",
+              "output"
+            ]
+          }
+        },
+        {
+          "name": "enslab_spark",
+          "description": "Read a local canonical spark JSON or binary/gzip sparkprofile and rank sampled hotspots",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string"
+              },
+              "package_prefix": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "path"
+            ]
+          }
+        },
+        {
+          "name": "enslab_provision",
+          "description": "Download checksum-verified Paper or prepare an offline development Fabric client",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "enum": [
+                  "paper",
+                  "client"
+                ]
+              },
+              "options": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "kind",
+              "options"
+            ]
+          }
+        },
+        {
+          "name": "enslab_explore",
+          "description": "Explore occupied menu slots in fresh mock sessions with explicit limits",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "runtime_jar": {
+                "type": "string"
+              },
+              "plugins": {
+                "type": "array"
+              },
+              "commands": {
+                "type": "array"
+              },
+              "max_states": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "runtime_jar",
+              "plugins",
+              "commands"
+            ]
+          }
+        },
+        {
+          "name": "enslab_visual",
+          "description": "Compare PNG screenshots with explicit masks and thresholds (Pillow optional extra)",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "expected": {
+                "type": "string"
+              },
+              "actual": {
+                "type": "string"
+              },
+              "options": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "expected",
+              "actual"
+            ]
+          }
+        },
+        {
+          "name": "enslab_http_fixture",
+          "description": "Start a local HTTP dependency fixture with delays, status failures and disconnects; owned until MCP exits",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "responses": {
+                "type": "array",
+                "items": {
+                  "type": "object"
+                }
+              }
+            },
+            "required": [
+              "responses"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "jsonrpc": "2.0",
+    "id": 3,
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"schema\": \"enslab.workbench/v1\", \"actions\": [\"catalog\", \"workflow\", \"session.start\", \"session.stop\", \"scenario\", \"goal.generate\", \"entities\", \"targeted-block\", \"record.start\", \"record.stop\", \"analyze.jar\", \"analyze.behavior\", \"dependencies\", \"dependencies.resolve\", \"backend.choose\", \"backend.escalate\", \"learn\", \"goal.plan\", \"goal.search\", \"rules.suggest\", \"state\", \"world\", \"console\", \"record.calls\", \"record.events\", \"persona\", \"replay\", \"minimize\", \"metamorphic\", \"differential\", \"roles\", \"actors\", \"lifecycle\", \"capacity\", \"timing.crash\", \"checkpoint.create\", \"checkpoint.restore\", \"process.crash\", \"process.restart\", \"sqlite.inspect\", \"migration\", \"network.start\", \"network.stop\", \"heap.analyze\", \"resources.audit\", \"layout.audit\", \"layout.client\", \"coverage\", \"memory.add\", \"memory.search\", \"reproduction.create\", \"reproduction.verify\", \"reproduction.restore\", \"reproduction.run\", \"repair\", \"isolate\", \"timeline\", \"collect\", \"experiment.manifest\", \"mark\"], \"extensions\": [], \"limits\": [\"No embedded LLM; external coding agent supplies reasoning, oracles and patches\", \"Runtime acceptance remains version-specific\", \"Profiler UI is deferred; structured telemetry foundation is included\"]}"
+        }
+      ],
+      "isError": false
+    }
+  },
+  {
+    "jsonrpc": "2.0",
+    "id": 4,
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"schema\": \"enslab.bytecode/v1\", \"sha256\": \"76ba6395e2d59c91e6d1d74ca9432998cf3a23915a252f4c15ff06c0c7f06beb\", \"descriptors\": {\"plugin.yml\": \"name: EnsLabFixture\\nversion: '0.2.0'\\nmain: dev.ensisdev.enslab.fixture.FixturePlugin\\napi-version: '1.21'\\ncommands:\\n  labmenu:\\n    description: Open the observable test market\\n  labhud:\\n    description: Produce observable client HUD events\\n\"}, \"classes\": [{\"class\": \"dev.ensisdev.enslab.fixture.FixturePlugin\", \"super\": \"org.bukkit.plugin.java.JavaPlugin\", \"interfaces\": [\"org.bukkit.event.Listener\"], \"major\": 65, \"source_file\": \"FixturePlugin.kt\", \"methods\": [{\"name\": \"<init>\", \"descriptor\": \"()V\", \"access\": 1, \"calls\": [{\"offset\": 1, \"opcode\": 183, \"class\": \"org.bukkit.plugin.java.JavaPlugin\", \"name\": \"<init>\", \"descriptor\": \"()V\"}], \"lines\": [{\"offset\": 0, \"line\": 14}]}, {\"name\": \"onEnable\", \"descriptor\": \"()V\", \"access\": 1, \"calls\": [{\"offset\": 1, \"opcode\": 182, \"class\": \"dev.ensisdev.enslab.fixture.FixturePlugin\", \"name\": \"getServer\", \"descriptor\": \"()Lorg/bukkit/Server;\"}, {\"offset\": 4, \"opcode\": 185, \"class\": \"org.bukkit.Server\", \"name\": \"getPluginManager\", \"descriptor\": \"()Lorg/bukkit/plugin/PluginManager;\"}, {\"offset\": 17, \"opcode\": 185, \"class\": \"org.bukkit.plugin.PluginManager\", \"name\": \"registerEvents\", \"descriptor\": \"(Lorg/bukkit/event/Listener;Lorg/bukkit/plugin/Plugin;)V\"}], \"lines\": [{\"offset\": 0, \"line\": 15}]}, {\"name\": \"onCommand\", \"descriptor\": \"(Lorg/bukkit/command/CommandSender;Lorg/bukkit/command/Command;Ljava/lang/String;[Ljava/lang/String;)Z\", \"access\": 1, \"calls\": [{\"offset\": 3, \"opcode\": 184, \"class\": \"kotlin.jvm.internal.Intrinsics\", \"name\": \"checkNotNullParameter\", \"descriptor\": \"(Ljava/lang/Object;Ljava/lang/String;)V\"}, {\"offset\": 9, \"opcode\": 184, \"class\": \"kotlin.jvm.internal.Intrinsics\", \"name\": \"checkNotNullParameter\", \"descriptor\": \"(Ljava/lang/Object;Ljava/lang/String;)V\"}, {\"offset\": 15, \"opcode\": 184, \"class\": \"kotlin.jvm.internal.Intrinsics\", \"name\": \"checkNotNullParameter\", \"descriptor\": \"(Ljava/lang/Object;Ljava/lang/String;)V\"}, {\"offset\": 22, \"opcode\": 184, \"class\": \"kotlin.jvm.internal.Intrinsics\", \"name\": \"checkNotNullParameter\", \"descriptor\": \"(Ljava/lang/Object;Ljava/lang/String;)V\"}, {\"offset\": 35, \"opcode\": 182, \"class\": \"org.bukkit.command.Command\", \"name\": \"getName\", \"descriptor\": \"()Ljava/lang/String;\"}, {\"offset\": 40, \"opcode\": 184, \"class\": \"kotlin.jvm.internal.Intrinsics\", \"name\": \"areEqual\", \"descriptor\": \"(Ljava/lang/Object;Ljava/lang/Object;)Z\"}, {\"offset\": 49, \"opcode\": 184, \"class\": \"net.kyori.adventure.text.Component\", \"name\": \"text\", \"descriptor\": \"(Ljava/lang/String;)Lnet/kyori/adventure/text/TextComponent;\"}, {\"offset\": 57, \"opcode\": 184, \"class\": \"net.kyori.adventure.text.Component\", \"name\": \"text\", \"descriptor\": \"(Ljava/lang/String;)Lnet/kyori/adventure/text/TextComponent;\"}, {\"offset\": 63, \"opcode\": 184, \"class\": \"net.kyori.adventure.title.Title\", \"name\": \"title\", \"descriptor\": \"(Lnet/kyori/adventure/text/Component;Lnet/kyori/adventure/text/Component;)Lnet/kyori/adventure/title/Title;\"}, {\"offset\": 66, \"opcode\": 185, \"class\": \"org.bukkit.command.CommandSender\", \"name\": \"showTitle\", \"descriptor\": \"(Lnet/kyori/adventure/title/Title;)V\"}, {\"offset\": 74, \"opcode\": 184, \"class\": \"net.kyori.adventure.text.Component\", \"name\": \"text\", \"descriptor\": \"(Ljava/lang/String;)Lnet/kyori/adventure/text/TextComponent;\"}, {\"offset\": 80, \"opcode\": 185, \"class\": \"org.bukkit.command.CommandSender\", \"name\": \"sendActionBar\", \"descriptor\": \"(Lnet/kyori/adventure/text/Component;)V\"}, {\"offset\": 88, \"opcode\": 184, \"class\": \"net.kyori.adventure.text.Component\", \"name\": \"text\", \"descriptor\": \"(Ljava/lang/String;)Lnet/kyori/adventure/text/TextComponent;\"}, {\"offset\": 102, \"opcode\": 184, \"class\": \"net.kyori.adventure.bossbar.BossBar\", \"name\": \"bossBar\", \"descriptor\": \"(Lnet/kyori/adventure/text/Component;FLnet/kyori/adventure/bossbar/BossBar$Color;Lnet/kyori/adventure/bossbar/BossBar$Overlay;)Lnet/kyori/adventure/bossbar/BossBar;\"}, {\"offset\": 105, \"opcode\": 185, \"class\": \"org.bukkit.command.CommandSender\", \"name\": \"showBossBar\", \"descriptor\": \"(Lnet/kyori/adventure/bossbar/BossBar;)V\"}, {\"offset\": 118, \"opcode\": 185, \"class\": \"org.bukkit.entity.Player\", \"name\": \"getLocation\", \"descriptor\": \"()Lorg/bukkit/Location;\"}, {\"offset\": 128, \"opcode\": 185, \"class\": \"org.bukkit.entity.Player\", \"name\": \"playSound\", \"descriptor\": \"(Lorg/bukkit/Location;Lorg/bukkit/Sound;FF)V\"}, {\"offset\": 144, \"opcode\": 185, \"class\": \"org.bukkit.entity.Player\", \"name\": \"getLocation\", \"descriptor\": \"()Lorg/bukkit/Location;\"}, {\"offset\": 152, \"opcode\": 182, \"class\": \"org.bukkit.Location\", \"name\": \"add\", \"descriptor\": \"(DDD)Lorg/bukkit/Location;\"}, {\"offset\": 156, \"opcode\": 185, \"class\": \"org.bukkit.entity.Player\", \"name\": \"spawnParticle\", \"descriptor\": \"(Lorg/bukkit/Particle;Lorg/bukkit/Location;I)V\"}, {\"offset\": 168, \"opcode\": 184, \"class\": \"org.bukkit.Bukkit\", \"name\": \"createInventory\", \"descriptor\": \"(Lorg/bukkit/inventory/InventoryHolder;ILjava/lang/String;)Lorg/bukkit/inventory/Inventory;\"}, {\"offset\": 174, \"opcode\": 184, \"class\": \"kotlin.jvm.internal.Intrinsics\", \"name\": \"checkNotNullExpressionValue\", \"descriptor\": \"(Ljava/lang/Object;Ljava/lang/String;)V\"}, {\"offset\": 186, \"opcode\": 183, \"class\": \"org.bukkit.inventory.ItemStack\", \"name\": \"<init>\", \"descriptor\": \"(Lorg/bukkit/Material;)V\"}, {\"offset\": 195, \"opcode\": 182, \"class\": \"org.bukkit.inventory.ItemStack\", \"name\": \"getItemMeta\", \"descriptor\": \"()Lorg/bukkit/inventory/meta/ItemMeta;\"}, {\"offset\": 213, \"opcode\": 185, \"class\": \"org.bukkit.inventory.meta.ItemMeta\", \"name\": \"setDisplayName\", \"descriptor\": \"(Ljava/lang/String;)V\"}, {\"offset\": 240, \"opcode\": 184, \"class\": \"kotlin.collections.CollectionsKt\", \"name\": \"listOf\", \"descriptor\": \"([Ljava/lang/Object;)Ljava/util/List;\"}, {\"offset\": 243, \"opcode\": 185, \"class\": \"org.bukkit.inventory.meta.ItemMeta\", \"name\": \"setLore\", \"descriptor\": \"(Ljava/util/List;)V\"}, {\"offset\": 253, \"opcode\": 182, \"class\": \"org.bukkit.inventory.ItemStack\", \"name\": \"setItemMeta\", \"descriptor\": \"(Lorg/bukkit/inventory/meta/ItemMeta;)Z\"}, {\"offset\": 263, \"opcode\": 185, \"class\": \"org.bukkit.inventory.Inventory\", \"name\": \"setItem\", \"descriptor\": \"(ILorg/bukkit/inventory/ItemStack;)V\"}, {\"offset\": 274, \"opcode\": 185, \"class\": \"org.bukkit.entity.Player\", \"name\": \"openInventory\", \"descriptor\": \"(Lorg/bukkit/inventory/Inventory;)Lorg/bukkit/inventory/InventoryView;\"}], \"lines\": [{\"offset\": 25, \"line\": 17}, {\"offset\": 34, \"line\": 18}, {\"offset\": 46, \"line\": 19}, {\"offset\": 47, \"line\": 20}, {\"offset\": 63, \"line\": 19}, {\"offset\": 71, \"line\": 21}, {\"offset\": 85, \"line\": 22}, {\"offset\": 94, \"line\": 23}, {\"offset\": 102, \"line\": 22}, {\"offset\": 110, \"line\": 24}, {\"offset\": 133, \"line\": 25}, {\"offset\": 161, \"line\": 26}, {\"offset\": 163, \"line\": 28}, {\"offset\": 179, \"line\": 29}, {\"offset\": 191, \"line\": 30}, {\"offset\": 209, \"line\": 31}, {\"offset\": 218, \"line\": 32}, {\"offset\": 248, \"line\": 33}, {\"offset\": 251, \"line\": 30}, {\"offset\": 253, \"line\": 30}, {\"offset\": 257, \"line\": 34}, {\"offset\": 268, \"line\": 35}, {\"offset\": 280, \"line\": 36}]}, {\"name\": \"click\", \"descriptor\": \"(Lorg/bukkit/event/inventory/InventoryClickEvent;)V\", \"access\": 17, \"calls\": [{\"offset\": 3, \"opcode\": 184, \"class\": \"kotlin.jvm.internal.Intrinsics\", \"name\": \"checkNotNullParameter\", \"descriptor\": \"(Ljava/lang/Object;Ljava/lang/String;)V\"}, {\"offset\": 7, \"opcode\": 182, \"class\": \"org.bukkit.event.inventory.InventoryClickEvent\", \"name\": \"getView\", \"descriptor\": \"()Lorg/bukkit/inventory/InventoryView;\"}, {\"offset\": 10, \"opcode\": 185, \"class\": \"org.bukkit.inventory.InventoryView\", \"name\": \"getTitle\", \"descriptor\": \"()Ljava/lang/String;\"}, {\"offset\": 17, \"opcode\": 184, \"class\": \"kotlin.jvm.internal.Intrinsics\", \"name\": \"areEqual\", \"descriptor\": \"(Ljava/lang/Object;Ljava/lang/Object;)Z\"}, {\"offset\": 26, \"opcode\": 182, \"class\": \"org.bukkit.event.inventory.InventoryClickEvent\", \"name\": \"setCancelled\", \"descriptor\": \"(Z)V\"}, {\"offset\": 30, \"opcode\": 182, \"class\": \"org.bukkit.event.inventory.InventoryClickEvent\", \"name\": \"getRawSlot\", \"descriptor\": \"()I\"}, {\"offset\": 39, \"opcode\": 182, \"class\": \"org.bukkit.event.inventory.InventoryClickEvent\", \"name\": \"getWhoClicked\", \"descriptor\": \"()Lorg/bukkit/entity/HumanEntity;\"}, {\"offset\": 44, \"opcode\": 185, \"class\": \"org.bukkit.entity.HumanEntity\", \"name\": \"sendMessage\", \"descriptor\": \"(Ljava/lang/String;)V\"}, {\"offset\": 50, \"opcode\": 182, \"class\": \"org.bukkit.event.inventory.InventoryClickEvent\", \"name\": \"getWhoClicked\", \"descriptor\": \"()Lorg/bukkit/entity/HumanEntity;\"}, {\"offset\": 53, \"opcode\": 185, \"class\": \"org.bukkit.entity.HumanEntity\", \"name\": \"getInventory\", \"descriptor\": \"()Lorg/bukkit/inventory/PlayerInventory;\"}, {\"offset\": 72, \"opcode\": 183, \"class\": \"org.bukkit.inventory.ItemStack\", \"name\": \"<init>\", \"descriptor\": \"(Lorg/bukkit/Material;)V\"}, {\"offset\": 77, \"opcode\": 185, \"class\": \"org.bukkit.inventory.PlayerInventory\", \"name\": \"addItem\", \"descriptor\": \"([Lorg/bukkit/inventory/ItemStack;)Ljava/util/HashMap;\"}], \"lines\": [{\"offset\": 6, \"line\": 39}, {\"offset\": 24, \"line\": 40}, {\"offset\": 29, \"line\": 41}, {\"offset\": 38, \"line\": 42}, {\"offset\": 49, \"line\": 43}, {\"offset\": 83, \"line\": 45}]}, {\"name\": \"close\", \"descriptor\": \"(Lorg/bukkit/event/inventory/InventoryCloseEvent;)V\", \"access\": 17, \"calls\": [{\"offset\": 3, \"opcode\": 184, \"class\": \"kotlin.jvm.internal.Intrinsics\", \"name\": \"checkNotNullParameter\", \"descriptor\": \"(Ljava/lang/Object;Ljava/lang/String;)V\"}, {\"offset\": 7, \"opcode\": 182, \"class\": \"org.bukkit.event.inventory.InventoryCloseEvent\", \"name\": \"getView\", \"descriptor\": \"()Lorg/bukkit/inventory/InventoryView;\"}, {\"offset\": 10, \"opcode\": 185, \"class\": \"org.bukkit.inventory.InventoryView\", \"name\": \"getTitle\", \"descriptor\": \"()Ljava/lang/String;\"}, {\"offset\": 17, \"opcode\": 184, \"class\": \"kotlin.jvm.internal.Intrinsics\", \"name\": \"areEqual\", \"descriptor\": \"(Ljava/lang/Object;Ljava/lang/Object;)Z\"}, {\"offset\": 24, \"opcode\": 182, \"class\": \"org.bukkit.event.inventory.InventoryCloseEvent\", \"name\": \"getPlayer\", \"descriptor\": \"()Lorg/bukkit/entity/HumanEntity;\"}, {\"offset\": 30, \"opcode\": 185, \"class\": \"org.bukkit.entity.HumanEntity\", \"name\": \"sendMessage\", \"descriptor\": \"(Ljava/lang/String;)V\"}], \"lines\": [{\"offset\": 6, \"line\": 47}, {\"offset\": 35, \"line\": 48}]}], \"strings\": [\"sender\", \"command\", \"label\", \"args\", \"labhud\", \"EnsLab Title\", \"Observed subtitle\", \"EnsLab ActionBar\", \"EnsLab BossBar\", \"EnsLab Market\", \"createInventory(...)\", \"Special Sword\", \"Price: 1000\", \"Click to purchase\", \"event\", \"Purchase accepted\", \"Market closed\"]}], \"errors\": [], \"truncated\": false, \"limits\": [\"Static invoke sites; reflection, dynamic dispatch and invokedynamic targets need runtime evidence\", \"Strings are hints, not proven commands or business rules\"]}"
+        }
+      ],
+      "isError": false
+    }
+  }
+]

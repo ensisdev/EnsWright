@@ -1,0 +1,48 @@
+{
+  "schema": "enslab.doctor/v1",
+  "passed": false,
+  "platform": "Linux",
+  "java": {
+    "argv": [
+      "java",
+      "-Duser.language=en",
+      "-Duser.country=US",
+      "-Dfile.encoding=UTF-8",
+      "-Dstdout.encoding=UTF-8",
+      "-Dstderr.encoding=UTF-8",
+      "-Dsun.stdout.encoding=UTF-8",
+      "-Dsun.stderr.encoding=UTF-8",
+      "-version"
+    ],
+    "major": 17,
+    "exit_code": 0,
+    "output": "openjdk version \"17.0.20\" 2026-07-21\nOpenJDK Runtime Environment (build 17.0.20+8-1-24.04-Ubuntu)\nOpenJDK 64-Bit Server VM (build 17.0.20+8-1-24.04-Ubuntu, mixed mode, sharing)\n\n"
+  },
+  "jvm_defaults": [
+    "-Duser.language=en",
+    "-Duser.country=US",
+    "-Dfile.encoding=UTF-8",
+    "-Dstdout.encoding=UTF-8",
+    "-Dstderr.encoding=UTF-8",
+    "-Dsun.stdout.encoding=UTF-8",
+    "-Dsun.stderr.encoding=UTF-8"
+  ],
+  "process_encoding": "UTF-8; strict RPC stdout, replacement decoding for diagnostic logs",
+  "plugins": [
+    {
+      "path": "/workspace/scratch/d89925f3354d/enslab/dist/EnsLab-Fixture.jar",
+      "sha256": "76ba6395e2d59c91e6d1d74ca9432998cf3a23915a252f4c15ff06c0c7f06beb",
+      "name_hint": "EnsLabFixture",
+      "api_version_hint": "1.21",
+      "base_class_major_hint": 65,
+      "folia_supported_hint": null
+    }
+  ],
+  "verified_profile": "Paper/Fabric 1.21.4 + JDK21",
+  "mock_profile": "MockBukkit 4.39.0 / Paper API 1.21.4",
+  "limits": [
+    "passed grades the Java >=21 requirement only; this is not plugin compatibility acceptance",
+    "Paper server_jar is configurable; other versions remain unverified",
+    "Folia/Canvas region scheduling compatibility is not supplied by the Paper bridge"
+  ]
+}

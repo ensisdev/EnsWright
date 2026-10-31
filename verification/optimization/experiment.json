@@ -1,0 +1,167 @@
+{
+  "schema": "enslab.experiment-result/v1",
+  "variants": [
+    {
+      "name": "baseline",
+      "workspace": "/tmp/enslab-validation/optimization-v3/variant-0",
+      "phases": [
+        {
+          "phase": "build",
+          "argv": [
+            "/tmp/enslab-tools/gradle-8.14.3/bin/gradle",
+            "jar",
+            "--no-daemon",
+            "--console",
+            "plain",
+            "--offline"
+          ],
+          "exit_code": 0,
+          "timeout": false,
+          "elapsed_seconds": 16.53870351600017,
+          "log": "/tmp/enslab-validation/optimization-v3/0-build-0.log"
+        },
+        {
+          "phase": "test",
+          "argv": [
+            "/tmp/enslab-tools/jdk-21.0.13+9/bin/java",
+            "-cp",
+            "build/libs/experiment.jar",
+            "dev.ensisdev.enslab.example.BehaviorCheck"
+          ],
+          "exit_code": 0,
+          "timeout": false,
+          "elapsed_seconds": 0.06517186200017022,
+          "log": "/tmp/enslab-validation/optimization-v3/0-test-0.log"
+        },
+        {
+          "phase": "benchmark",
+          "argv": [
+            "/tmp/enslab-tools/jdk-21.0.13+9/bin/java",
+            "-jar",
+            "build/libs/experiment.jar",
+            "-wi",
+            "2",
+            "-i",
+            "3",
+            "-f",
+            "2",
+            "-w",
+            "200ms",
+            "-r",
+            "200ms",
+            "-rf",
+            "json",
+            "-rff",
+            "jmh.json"
+          ],
+          "exit_code": 0,
+          "timeout": false,
+          "elapsed_seconds": 5.597477973999958,
+          "log": "/tmp/enslab-validation/optimization-v3/0-benchmark.log"
+        }
+      ],
+      "eligible": true,
+      "jmh": "/tmp/enslab-validation/optimization-v3/0-jmh.json"
+    },
+    {
+      "name": "arithmetic-series",
+      "workspace": "/tmp/enslab-validation/optimization-v3/variant-1",
+      "phases": [
+        {
+          "phase": "build",
+          "argv": [
+            "/tmp/enslab-tools/gradle-8.14.3/bin/gradle",
+            "jar",
+            "--no-daemon",
+            "--console",
+            "plain",
+            "--offline"
+          ],
+          "exit_code": 0,
+          "timeout": false,
+          "elapsed_seconds": 9.309168087000216,
+          "log": "/tmp/enslab-validation/optimization-v3/1-build-0.log"
+        },
+        {
+          "phase": "test",
+          "argv": [
+            "/tmp/enslab-tools/jdk-21.0.13+9/bin/java",
+            "-cp",
+            "build/libs/experiment.jar",
+            "dev.ensisdev.enslab.example.BehaviorCheck"
+          ],
+          "exit_code": 0,
+          "timeout": false,
+          "elapsed_seconds": 0.06752104099996359,
+          "log": "/tmp/enslab-validation/optimization-v3/1-test-0.log"
+        },
+        {
+          "phase": "benchmark",
+          "argv": [
+            "/tmp/enslab-tools/jdk-21.0.13+9/bin/java",
+            "-jar",
+            "build/libs/experiment.jar",
+            "-wi",
+            "2",
+            "-i",
+            "3",
+            "-f",
+            "2",
+            "-w",
+            "200ms",
+            "-r",
+            "200ms",
+            "-rf",
+            "json",
+            "-rff",
+            "jmh.json"
+          ],
+          "exit_code": 0,
+          "timeout": false,
+          "elapsed_seconds": 5.751505168000222,
+          "log": "/tmp/enslab-validation/optimization-v3/1-benchmark.log"
+        }
+      ],
+      "eligible": true,
+      "jmh": "/tmp/enslab-validation/optimization-v3/1-jmh.json",
+      "selection": "measured-improvement",
+      "comparison": {
+        "results": [
+          {
+            "benchmark": "dev.ensisdev.enslab.example.CalculationBenchmark.calculate",
+            "params": {
+              "size": "100"
+            },
+            "unit": "ns/op",
+            "before": 33.98705252859825,
+            "after": 1.4850562650429622,
+            "relativeChange": -0.9563052352423509,
+            "status": "improved"
+          },
+          {
+            "benchmark": "dev.ensisdev.enslab.example.CalculationBenchmark.calculate",
+            "params": {
+              "size": "10000"
+            },
+            "unit": "ns/op",
+            "before": 3724.01494406538,
+            "after": 1.2927538319071152,
+            "relativeChange": -0.9996528601922053,
+            "status": "improved"
+          }
+        ],
+        "note": "Compare on the same hardware/JDK/settings. Confidence overlap uses a conservative heuristic, not a paired significance test."
+      }
+    }
+  ],
+  "source_unchanged": true,
+  "accepted": [
+    "arithmetic-series"
+  ],
+  "limits": [
+    "Candidate edits are supplied by the coding agent; no embedded LLM",
+    "Validation is limited to supplied behavior tests",
+    "No candidate is merged into original source",
+    "Benchmarks require equivalent environment and JMH settings"
+  ]
+}

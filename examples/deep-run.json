@@ -1,0 +1,11 @@
+{
+  "action": "run",
+  "arguments": {
+    "max_workers": 2,
+    "capacity": {
+      "cpu": 2,
+      "memory_mb": 3072,
+      "clients": 2
+    }
+  }
+}

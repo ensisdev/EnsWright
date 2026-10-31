@@ -1,0 +1,156 @@
+name: EnsLab verification
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      game_tests:
+        description: Run real Paper and Fabric with Xvfb
+        type: boolean
+        default: false
+      runtime_matrix:
+        description: Run the exact server-family/version acceptance matrix
+        type: boolean
+        default: false
+      deep_tests:
+        description: Run parallel DeepTest Paper market acceptance
+        type: boolean
+        default: false
+      accept_eula:
+        description: I accept the Minecraft EULA for this development run
+        type: boolean
+        default: false
+jobs:
+  core:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[visual]'
+      - run: python scripts/build.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: python -m unittest discover -s tests -v
+      - run: node --test bot-runtime/test-components.mjs
+      - run: python scripts/validate_orchestration.py
+      - run: python scripts/validate_workbench.py
+      - run: python scripts/validate_profiler.py
+      - run: python scripts/validate_hooks.py
+      - run: python scripts/validate_hook_libraries.py --cache .enslab-downloads/hook-libraries --output verification/hook-libraries-ci
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+        working-directory: ui-tests
+      - run: npx playwright install --with-deps chromium
+        working-directory: ui-tests
+      - run: npm test
+        working-directory: ui-tests
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+        working-directory: bot-runtime
+        if: inputs.game_tests && inputs.accept_eula
+      - run: python scripts/build_client_portable.py
+        if: inputs.game_tests && inputs.accept_eula
+      - run: xvfb-run -a python scripts/ci_game.py
+        if: inputs.game_tests && inputs.accept_eula
+        env:
+          ENSLAB_ACCEPT_EULA: 'true'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: enslab-verification
+          path: |
+            verification/
+            bridge-core/build/test-results/
+
+  portability:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[visual]'
+      - run: python scripts/build.py
+      - run: python -m unittest discover -s tests -p test_portability.py -v
+      - run: python -m unittest discover -s tests -p test_runtime.py -v
+        env:
+          JAVA_TOOL_OPTIONS: '-Duser.language=tr -Duser.country=TR'
+      - run: python scripts/validate_portability.py --output verification/portability-ci.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: enslab-portability-${{ matrix.os }}
+          path: verification/portability-ci.json
+
+  runtime-matrix:
+    if: github.event_name == 'workflow_dispatch' && inputs.runtime_matrix && inputs.accept_eula
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: python -m pip install -e .
+      - run: python scripts/build.py
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+        working-directory: bot-runtime
+      - run: python scripts/validate_runtimes.py --plan examples/runtime-acceptance.json --cache .enslab-downloads --runs .enslab-game-runs/matrix-ci --output verification/runtime-matrix-ci --java java --accept-eula --bots
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: enslab-runtime-matrix
+          path: verification/runtime-matrix-ci/
+
+  deep-acceptance:
+    if: inputs.deep_tests && inputs.accept_eula
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '8'
+      - run: echo "ENSLAB_JAVA8=$JAVA_HOME/bin/java" >> "$GITHUB_ENV"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: python -m pip install -e '.[visual]'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+        working-directory: bot-runtime
+      - run: python scripts/build.py
+      - run: python scripts/validate_deep.py --java8 "$ENSLAB_JAVA8" --cache .enslab-downloads --runs .enslab-game-runs/deep-ci --output verification/deep-ci --accept-eula
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: enslab-deep-acceptance
+          path: verification/deep-ci/

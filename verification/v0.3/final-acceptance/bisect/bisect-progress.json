@@ -1,0 +1,147 @@
+[
+  {
+    "commit": "8832748514e68f2cdc5fa3ca084d8c2d1234a3a5",
+    "index": 0,
+    "status": "good",
+    "runs": [
+      {
+        "argv": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "-c",
+          "from pathlib import Path;raise SystemExit(0 if int(Path('value.txt').read_text())<4 else 1)"
+        ],
+        "exit_code": 0,
+        "timeout": false,
+        "elapsed_seconds": 0.032235699000011664,
+        "log": "/workspace/scratch/d89925f3354d/enslab/verification/v0.3/final-acceptance/bisect/8832748514e68f2cdc5fa3ca084d8c2d1234a3a5/oracle-0.log"
+      },
+      {
+        "argv": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "-c",
+          "from pathlib import Path;raise SystemExit(0 if int(Path('value.txt').read_text())<4 else 1)"
+        ],
+        "exit_code": 0,
+        "timeout": false,
+        "elapsed_seconds": 0.032449170000290906,
+        "log": "/workspace/scratch/d89925f3354d/enslab/verification/v0.3/final-acceptance/bisect/8832748514e68f2cdc5fa3ca084d8c2d1234a3a5/oracle-1.log"
+      }
+    ]
+  },
+  {
+    "commit": "d85f2c462528ebdde386c9e29faf21639ff8c598",
+    "index": 7,
+    "status": "bad",
+    "runs": [
+      {
+        "argv": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "-c",
+          "from pathlib import Path;raise SystemExit(0 if int(Path('value.txt').read_text())<4 else 1)"
+        ],
+        "exit_code": 1,
+        "timeout": false,
+        "elapsed_seconds": 0.032331898999927944,
+        "log": "/workspace/scratch/d89925f3354d/enslab/verification/v0.3/final-acceptance/bisect/d85f2c462528ebdde386c9e29faf21639ff8c598/oracle-0.log"
+      },
+      {
+        "argv": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "-c",
+          "from pathlib import Path;raise SystemExit(0 if int(Path('value.txt').read_text())<4 else 1)"
+        ],
+        "exit_code": 1,
+        "timeout": false,
+        "elapsed_seconds": 0.03245296100021733,
+        "log": "/workspace/scratch/d89925f3354d/enslab/verification/v0.3/final-acceptance/bisect/d85f2c462528ebdde386c9e29faf21639ff8c598/oracle-1.log"
+      }
+    ]
+  },
+  {
+    "commit": "d39bb84e4475f6bf63249fe9cf2a35ae90b66777",
+    "index": 3,
+    "status": "good",
+    "runs": [
+      {
+        "argv": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "-c",
+          "from pathlib import Path;raise SystemExit(0 if int(Path('value.txt').read_text())<4 else 1)"
+        ],
+        "exit_code": 0,
+        "timeout": false,
+        "elapsed_seconds": 0.03248810299965044,
+        "log": "/workspace/scratch/d89925f3354d/enslab/verification/v0.3/final-acceptance/bisect/d39bb84e4475f6bf63249fe9cf2a35ae90b66777/oracle-0.log"
+      },
+      {
+        "argv": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "-c",
+          "from pathlib import Path;raise SystemExit(0 if int(Path('value.txt').read_text())<4 else 1)"
+        ],
+        "exit_code": 0,
+        "timeout": false,
+        "elapsed_seconds": 0.032360081000206264,
+        "log": "/workspace/scratch/d89925f3354d/enslab/verification/v0.3/final-acceptance/bisect/d39bb84e4475f6bf63249fe9cf2a35ae90b66777/oracle-1.log"
+      }
+    ]
+  },
+  {
+    "commit": "8007d69aa827e7994c5470278a589e2820c1b47c",
+    "index": 5,
+    "status": "bad",
+    "runs": [
+      {
+        "argv": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "-c",
+          "from pathlib import Path;raise SystemExit(0 if int(Path('value.txt').read_text())<4 else 1)"
+        ],
+        "exit_code": 1,
+        "timeout": false,
+        "elapsed_seconds": 0.03227992499978427,
+        "log": "/workspace/scratch/d89925f3354d/enslab/verification/v0.3/final-acceptance/bisect/8007d69aa827e7994c5470278a589e2820c1b47c/oracle-0.log"
+      },
+      {
+        "argv": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "-c",
+          "from pathlib import Path;raise SystemExit(0 if int(Path('value.txt').read_text())<4 else 1)"
+        ],
+        "exit_code": 1,
+        "timeout": false,
+        "elapsed_seconds": 0.032357606000005035,
+        "log": "/workspace/scratch/d89925f3354d/enslab/verification/v0.3/final-acceptance/bisect/8007d69aa827e7994c5470278a589e2820c1b47c/oracle-1.log"
+      }
+    ]
+  },
+  {
+    "commit": "8aac3cb0cb6aeeb51af5ee088b5e9fe206ed1c10",
+    "index": 4,
+    "status": "bad",
+    "runs": [
+      {
+        "argv": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "-c",
+          "from pathlib import Path;raise SystemExit(0 if int(Path('value.txt').read_text())<4 else 1)"
+        ],
+        "exit_code": 1,
+        "timeout": false,
+        "elapsed_seconds": 0.03237857400017674,
+        "log": "/workspace/scratch/d89925f3354d/enslab/verification/v0.3/final-acceptance/bisect/8aac3cb0cb6aeeb51af5ee088b5e9fe206ed1c10/oracle-0.log"
+      },
+      {
+        "argv": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "-c",
+          "from pathlib import Path;raise SystemExit(0 if int(Path('value.txt').read_text())<4 else 1)"
+        ],
+        "exit_code": 1,
+        "timeout": false,
+        "elapsed_seconds": 0.03248788400014746,
+        "log": "/workspace/scratch/d89925f3354d/enslab/verification/v0.3/final-acceptance/bisect/8aac3cb0cb6aeeb51af5ee088b5e9fe206ed1c10/oracle-1.log"
+      }
+    ]
+  }
+]

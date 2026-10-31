@@ -1,0 +1,54 @@
+[
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "dev.ensisdev.enslab.benchmark.MethodBenchmark.execute",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "/tmp/enslab-tools/jdk-21.0.13+9/bin/java",
+        "jvmArgs" : [
+        ],
+        "jdkVersion" : "21.0.13",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "21.0.13+9-LTS",
+        "warmupIterations" : 1,
+        "warmupTime" : "100 ms",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 1,
+        "measurementTime" : "100 ms",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "size" : "100"
+        },
+        "primaryMetric" : {
+            "score" : 33.98335946121714,
+            "scoreError" : "NaN",
+            "scoreConfidence" : [
+                "NaN",
+                "NaN"
+            ],
+            "scorePercentiles" : {
+                "0.0" : 33.98335946121714,
+                "50.0" : 33.98335946121714,
+                "90.0" : 33.98335946121714,
+                "95.0" : 33.98335946121714,
+                "99.0" : 33.98335946121714,
+                "99.9" : 33.98335946121714,
+                "99.99" : 33.98335946121714,
+                "99.999" : 33.98335946121714,
+                "99.9999" : 33.98335946121714,
+                "100.0" : 33.98335946121714
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    33.98335946121714
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    }
+]
+
+

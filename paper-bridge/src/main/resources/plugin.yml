@@ -1,0 +1,7 @@
+name: EnsLabBridge
+version: '0.2.0'
+main: dev.ensisdev.enslab.PaperBridge
+api-version: '1.21'
+description: Local agent observation and control bridge
+author: EnsStudios
+load: STARTUP

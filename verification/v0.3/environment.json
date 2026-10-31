@@ -1,0 +1,9 @@
+{
+  "python_validation": "43 tests passed, no skips in JVM-independent suite",
+  "java_available": 17,
+  "required_for_runtime": 21,
+  "new_game_run": false,
+  "runtime_binaries": "unchanged 0.2.0",
+  "historical_game_evidence": "verification/game",
+  "new_acceptance": "verification/v0.3/final-acceptance/result.json"
+}

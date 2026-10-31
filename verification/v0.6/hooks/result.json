@@ -1,0 +1,47 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "case": "normal",
+      "observed": {
+        "cache": 4,
+        "task": 1,
+        "world": 1,
+        "listener": 2,
+        "client": 2,
+        "jdbc": 2,
+        "packet": 2,
+        "region": 1
+      },
+      "limited": 0,
+      "failures": 0
+    },
+    {
+      "case": "isolated",
+      "observed": {
+        "cache": 4,
+        "task": 1,
+        "world": 1,
+        "listener": 2,
+        "client": 2,
+        "jdbc": 2,
+        "packet": 2,
+        "region": 1
+      },
+      "limited": 0,
+      "failures": 0
+    },
+    {
+      "case": "bounded",
+      "observed": {
+        "jdbc": 2
+      },
+      "limited": 13,
+      "failures": 0
+    }
+  ],
+  "limits": [
+    "Real JVM instrumentation and JFR tested against interface/signature fixtures",
+    "No production Paper/Folia/client or JDBC-driver/Caffeine/Netty library acceptance was run"
+  ]
+}

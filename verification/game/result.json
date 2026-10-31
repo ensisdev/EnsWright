@@ -1,0 +1,272 @@
+{
+  "schema": "enslab.game-validation/v1",
+  "passed": true,
+  "checks": [
+    {
+      "kind": "protocol-menu",
+      "name": "EnsLabBot0",
+      "menu": {
+        "title": "EnsLab Market",
+        "titleComponent": {
+          "type": "string",
+          "value": "EnsLab Market"
+        },
+        "size": 63,
+        "source": "protocol-bot",
+        "windowId": 1,
+        "items": [
+          {
+            "slot": 13,
+            "material": "diamond_sword",
+            "amount": 1,
+            "name": "Special Sword",
+            "components": [
+              {
+                "type": "custom_name",
+                "data": {
+                  "type": "compound",
+                  "value": {
+                    "extra": {
+                      "type": "list",
+                      "value": {
+                        "type": "string",
+                        "value": [
+                          "Special Sword"
+                        ]
+                      }
+                    },
+                    "text": {
+                      "type": "string",
+                      "value": ""
+                    }
+                  }
+                }
+              },
+              {
+                "type": "lore",
+                "data": [
+                  {
+                    "type": "compound",
+                    "value": {
+                      "extra": {
+                        "type": "list",
+                        "value": {
+                          "type": "string",
+                          "value": [
+                            "Price: 1000"
+                          ]
+                        }
+                      },
+                      "text": {
+                        "type": "string",
+                        "value": ""
+                      }
+                    }
+                  },
+                  {
+                    "type": "compound",
+                    "value": {
+                      "extra": {
+                        "type": "list",
+                        "value": {
+                          "type": "string",
+                          "value": [
+                            "Click to purchase"
+                          ]
+                        }
+                      },
+                      "text": {
+                        "type": "string",
+                        "value": ""
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "slotScope": "full protocol window including player inventory"
+      },
+      "messages": [
+        "EnsLabBot0 joined the game",
+        "Purchase accepted",
+        "Market closed"
+      ]
+    },
+    {
+      "kind": "protocol-menu",
+      "name": "EnsLabBot1",
+      "menu": {
+        "title": "EnsLab Market",
+        "titleComponent": {
+          "type": "string",
+          "value": "EnsLab Market"
+        },
+        "size": 63,
+        "source": "protocol-bot",
+        "windowId": 1,
+        "items": [
+          {
+            "slot": 13,
+            "material": "diamond_sword",
+            "amount": 1,
+            "name": "Special Sword",
+            "components": [
+              {
+                "type": "custom_name",
+                "data": {
+                  "type": "compound",
+                  "value": {
+                    "extra": {
+                      "type": "list",
+                      "value": {
+                        "type": "string",
+                        "value": [
+                          "Special Sword"
+                        ]
+                      }
+                    },
+                    "text": {
+                      "type": "string",
+                      "value": ""
+                    }
+                  }
+                }
+              },
+              {
+                "type": "lore",
+                "data": [
+                  {
+                    "type": "compound",
+                    "value": {
+                      "extra": {
+                        "type": "list",
+                        "value": {
+                          "type": "string",
+                          "value": [
+                            "Price: 1000"
+                          ]
+                        }
+                      },
+                      "text": {
+                        "type": "string",
+                        "value": ""
+                      }
+                    }
+                  },
+                  {
+                    "type": "compound",
+                    "value": {
+                      "extra": {
+                        "type": "list",
+                        "value": {
+                          "type": "string",
+                          "value": [
+                            "Click to purchase"
+                          ]
+                        }
+                      },
+                      "text": {
+                        "type": "string",
+                        "value": ""
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "slotScope": "full protocol window including player inventory"
+      },
+      "messages": [
+        "EnsLabBot1 joined the game",
+        "Purchase accepted",
+        "Market closed"
+      ]
+    },
+    {
+      "kind": "visual-menu",
+      "menu": {
+        "source": "client",
+        "title": "EnsLab Market",
+        "items": [
+          {
+            "material": "minecraft:diamond_sword",
+            "amount": 1,
+            "name": "Special Sword",
+            "slot": 13
+          }
+        ],
+        "syncId": 1,
+        "size": 63,
+        "slotScope": "full screen handler including player inventory"
+      },
+      "messages": [
+        "EnsLabTest joined the game",
+        "Purchase accepted",
+        "Market closed"
+      ],
+      "screenshot": "market.png"
+    },
+    {
+      "kind": "hud-events",
+      "observations": [
+        {
+          "seq": 64,
+          "type": "hud.subtitle",
+          "data": {
+            "text": "Observed subtitle"
+          },
+          "source": "client",
+          "scenario": "interactive"
+        },
+        {
+          "seq": 65,
+          "type": "hud.title",
+          "data": {
+            "text": "EnsLab Title"
+          },
+          "source": "client",
+          "scenario": "interactive"
+        },
+        {
+          "seq": 66,
+          "type": "hud.bossbar-update",
+          "data": {
+            "received": true
+          },
+          "source": "client",
+          "scenario": "interactive"
+        },
+        {
+          "seq": 67,
+          "type": "world.sound-packet",
+          "data": {
+            "received": true
+          },
+          "source": "client",
+          "scenario": "interactive"
+        },
+        {
+          "seq": 68,
+          "type": "world.particle-packet",
+          "data": {
+            "received": true
+          },
+          "source": "client",
+          "scenario": "interactive"
+        }
+      ]
+    },
+    {
+      "kind": "spark-profile",
+      "threads": 34
+    },
+    {
+      "kind": "jfr",
+      "file": "recording.jfr"
+    }
+  ]
+}

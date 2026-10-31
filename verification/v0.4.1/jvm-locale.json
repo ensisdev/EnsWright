@@ -1,0 +1,25 @@
+{
+  "schema": "enslab.portability/v1",
+  "passed": true,
+  "cases": {
+    "turkish-control": {
+      "locale": "tr-TR",
+      "uppercase_codepoints": "41,43,41,43,130,41,5f,42,4f,41,54",
+      "charset": "UTF-8",
+      "unicode": "İstanbul ışık çığ öçşüğ ✓",
+      "unicode_stderr": true
+    },
+    "normalized-defaults": {
+      "locale": "en-US",
+      "uppercase_codepoints": "41,43,41,43,49,41,5f,42,4f,41,54",
+      "charset": "UTF-8",
+      "unicode": "İstanbul ışık çığ öçşüğ ✓",
+      "unicode_stderr": true
+    }
+  },
+  "limits": [
+    "Real JVM source fixture; not a fresh MockBukkit/Paper test",
+    "Host is not assumed to be Windows; dedicated Windows CI is separate",
+    "Explicit JVM options may intentionally select Turkish for plugin locale tests"
+  ]
+}

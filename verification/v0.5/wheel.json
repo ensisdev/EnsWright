@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "wheel": "enslab-0.5.0-py3-none-any.whl",
+  "sha256": "24977b1f5a8b04f0206576f243687f3d8b8b8e37d61aa062c66ac0be0dcb311e",
+  "assets": [
+    "profiler.html",
+    "JfrExport.java"
+  ],
+  "source_matches": true
+}

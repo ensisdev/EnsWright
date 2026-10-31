@@ -1,0 +1,1411 @@
+{
+  "schema": "enslab.property/v1",
+  "seed": 42,
+  "requested_cases": 100,
+  "executed_cases": 100,
+  "invocations": 100,
+  "passed": true,
+  "failure": null,
+  "cases": [
+    {
+      "index": 0,
+      "arguments": [
+        0
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 192792,
+        "elapsedNs": 6714489,
+        "value": 0,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 1,
+      "arguments": [
+        10000
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 287166,
+        "value": 49995000,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 2,
+      "arguments": [
+        1
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 32,
+        "elapsedNs": 14156,
+        "value": 0,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 3,
+      "arguments": [
+        1824
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 61815,
+        "value": 1662576,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 4,
+      "arguments": [
+        409
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 23624,
+        "value": 83436,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 5,
+      "arguments": [
+        4506
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 123580,
+        "value": 10149765,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 6,
+      "arguments": [
+        4012
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 213077,
+        "value": 8046066,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 7,
+      "arguments": [
+        3657
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 165568,
+        "value": 6684996,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 8,
+      "arguments": [
+        2286
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 59331,
+        "value": 2611755,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 9,
+      "arguments": [
+        1679
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 85900,
+        "value": 1408681,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 10,
+      "arguments": [
+        8935
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 351836,
+        "value": 39912645,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 11,
+      "arguments": [
+        1424
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 74189,
+        "value": 1013176,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 12,
+      "arguments": [
+        9674
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 308525,
+        "value": 46788301,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 13,
+      "arguments": [
+        6912
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 170668,
+        "value": 23884416,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 14,
+      "arguments": [
+        520
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 28794,
+        "value": 134940,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 15,
+      "arguments": [
+        488
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 31769,
+        "value": 118828,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 16,
+      "arguments": [
+        1535
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 47879,
+        "value": 1177345,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 17,
+      "arguments": [
+        3582
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 99886,
+        "value": 6413571,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 18,
+      "arguments": [
+        3811
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 107120,
+        "value": 7259955,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 19,
+      "arguments": [
+        8279
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 309818,
+        "value": 34266781,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 20,
+      "arguments": [
+        9863
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 65622,
+        "value": 48634453,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 21,
+      "arguments": [
+        434
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 20729,
+        "value": 93961,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 22,
+      "arguments": [
+        9195
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 26309,
+        "value": 42269415,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 23,
+      "arguments": [
+        3257
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 17272,
+        "value": 5302396,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 24,
+      "arguments": [
+        8928
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 26549,
+        "value": 39850128,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 25,
+      "arguments": [
+        6873
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 40636,
+        "value": 23615628,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 26,
+      "arguments": [
+        3611
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 16731,
+        "value": 6517855,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 27,
+      "arguments": [
+        7359
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 105877,
+        "value": 27073761,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 28,
+      "arguments": [
+        9654
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 72274,
+        "value": 46595031,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 29,
+      "arguments": [
+        4557
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 17893,
+        "value": 10380846,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 30,
+      "arguments": [
+        106
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 11171,
+        "value": 5565,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 31,
+      "arguments": [
+        2615
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 18976,
+        "value": 3417805,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 32,
+      "arguments": [
+        6924
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 24665,
+        "value": 23967426,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 33,
+      "arguments": [
+        5574
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 13244,
+        "value": 15531951,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 34,
+      "arguments": [
+        4552
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 12524,
+        "value": 10358076,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 35,
+      "arguments": [
+        2547
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 12053,
+        "value": 3242331,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 36,
+      "arguments": [
+        3527
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 12894,
+        "value": 6218101,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 37,
+      "arguments": [
+        5514
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 36478,
+        "value": 15199341,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 38,
+      "arguments": [
+        1674
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 23985,
+        "value": 1400301,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 39,
+      "arguments": [
+        1519
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 11382,
+        "value": 1152921,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 40,
+      "arguments": [
+        6224
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 12914,
+        "value": 19365976,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 41,
+      "arguments": [
+        1584
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 11902,
+        "value": 1253736,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 42,
+      "arguments": [
+        5881
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 13195,
+        "value": 17290140,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 43,
+      "arguments": [
+        5635
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 13495,
+        "value": 15873795,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 44,
+      "arguments": [
+        9891
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 14998,
+        "value": 48910995,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 45,
+      "arguments": [
+        4333
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 15149,
+        "value": 9385278,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 46,
+      "arguments": [
+        711
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 11301,
+        "value": 252405,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 47,
+      "arguments": [
+        7527
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 13506,
+        "value": 28324101,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 48,
+      "arguments": [
+        8785
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 20708,
+        "value": 38583720,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 49,
+      "arguments": [
+        2045
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 12082,
+        "value": 2089990,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 50,
+      "arguments": [
+        6201
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 12864,
+        "value": 19223100,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 51,
+      "arguments": [
+        1291
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 11411,
+        "value": 832695,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 52,
+      "arguments": [
+        9044
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 14056,
+        "value": 40892446,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 53,
+      "arguments": [
+        4803
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 12503,
+        "value": 11532003,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 54,
+      "arguments": [
+        5925
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 42389,
+        "value": 17549850,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 55,
+      "arguments": [
+        9459
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 36077,
+        "value": 44731611,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 56,
+      "arguments": [
+        3150
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 14787,
+        "value": 4959675,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 57,
+      "arguments": [
+        1139
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 19637,
+        "value": 648091,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 58,
+      "arguments": [
+        750
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 11812,
+        "value": 280875,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 59,
+      "arguments": [
+        3733
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 14206,
+        "value": 6965778,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 60,
+      "arguments": [
+        4741
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 12884,
+        "value": 11236170,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 61,
+      "arguments": [
+        1307
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 11462,
+        "value": 853471,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 62,
+      "arguments": [
+        3814
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 12343,
+        "value": 7271391,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 63,
+      "arguments": [
+        1654
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 13756,
+        "value": 1367031,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 64,
+      "arguments": [
+        6227
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 15058,
+        "value": 19384651,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 65,
+      "arguments": [
+        4554
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 12453,
+        "value": 10367181,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 66,
+      "arguments": [
+        7428
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 13565,
+        "value": 27583878,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 67,
+      "arguments": [
+        5977
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 19416,
+        "value": 17859276,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 68,
+      "arguments": [
+        2664
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 11882,
+        "value": 3547116,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 69,
+      "arguments": [
+        6065
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 13926,
+        "value": 18389080,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 70,
+      "arguments": [
+        5820
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 14618,
+        "value": 16933290,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 71,
+      "arguments": [
+        3432
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 12123,
+        "value": 5887596,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 72,
+      "arguments": [
+        4374
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 46156,
+        "value": 9563751,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 73,
+      "arguments": [
+        1169
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 20859,
+        "value": 682696,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 74,
+      "arguments": [
+        9980
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 18925,
+        "value": 49795210,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 75,
+      "arguments": [
+        2803
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 16190,
+        "value": 3927003,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 76,
+      "arguments": [
+        8751
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 50314,
+        "value": 38285625,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 77,
+      "arguments": [
+        4010
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 34704,
+        "value": 8038045,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 78,
+      "arguments": [
+        2677
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 15599,
+        "value": 3581826,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 79,
+      "arguments": [
+        7573
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 18224,
+        "value": 28671378,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 80,
+      "arguments": [
+        6216
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 14187,
+        "value": 19316220,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 81,
+      "arguments": [
+        4422
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 15088,
+        "value": 9774831,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 82,
+      "arguments": [
+        9125
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 17343,
+        "value": 41628250,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 83,
+      "arguments": [
+        3598
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 16200,
+        "value": 6471003,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 84,
+      "arguments": [
+        5313
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 16601,
+        "value": 14111328,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 85,
+      "arguments": [
+        916
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 15519,
+        "value": 419070,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 86,
+      "arguments": [
+        3752
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 15800,
+        "value": 7036876,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 87,
+      "arguments": [
+        525
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 11882,
+        "value": 137550,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 88,
+      "arguments": [
+        5168
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 13124,
+        "value": 13351528,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 89,
+      "arguments": [
+        6572
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 123911,
+        "value": 21592306,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 90,
+      "arguments": [
+        4386
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 24817,
+        "value": 9616305,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 91,
+      "arguments": [
+        1084
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 11792,
+        "value": 586986,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 92,
+      "arguments": [
+        3456
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 15409,
+        "value": 5970240,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 93,
+      "arguments": [
+        9292
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 18354,
+        "value": 43165986,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 94,
+      "arguments": [
+        5155
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 14707,
+        "value": 13284435,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 95,
+      "arguments": [
+        3483
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 16260,
+        "value": 6063903,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 96,
+      "arguments": [
+        8179
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 17734,
+        "value": 33443931,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 97,
+      "arguments": [
+        6482
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 17372,
+        "value": 21004921,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 98,
+      "arguments": [
+        7517
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 13936,
+        "value": 28248886,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    },
+    {
+      "index": 99,
+      "arguments": [
+        2340
+      ],
+      "passed": true,
+      "value": {
+        "threadAllocatedBytes": 56,
+        "elapsedNs": 11602,
+        "value": 2736630,
+        "measurement": "single invocation including reflection; class initialization and argument conversion excluded; not a benchmark"
+      },
+      "failure_kind": null
+    }
+  ]
+}

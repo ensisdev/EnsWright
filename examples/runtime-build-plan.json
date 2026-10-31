@@ -1,0 +1,9 @@
+{
+  "action": "runtime.build.plan",
+  "arguments": {
+    "family": "spigot",
+    "version": "1.8.8",
+    "cache": ".enslab-downloads",
+    "java": "/jdk8/bin/java"
+  }
+}

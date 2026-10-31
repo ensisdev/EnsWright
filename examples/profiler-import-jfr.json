@@ -1,0 +1,8 @@
+{
+  "action": "import",
+  "arguments": {
+    "kind": "jfr",
+    "path": "verification/game/recording.jfr",
+    "name": "Paper 1.21.4 historical recording"
+  }
+}

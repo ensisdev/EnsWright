@@ -1,0 +1,4 @@
+Note: /workspace/scratch/d89925f3354d/enslab/client-bridge/src/main/java/dev/ensisdev/enslab/client/EnsClient.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Finished after 4429.64 ms.
+Client bridge: /workspace/scratch/d89925f3354d/enslab/dist/EnsLab-ClientBridge-1.21.4.jar

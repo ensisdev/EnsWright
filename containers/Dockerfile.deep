@@ -1,0 +1,13 @@
+# Caller builds this image explicitly. Pin the base digest in your CI lock file.
+FROM eclipse-temurin:21-jdk
+RUN apt-get update && apt-get install -y --no-install-recommends python3 python3-venv nodejs npm && rm -rf /var/lib/apt/lists/*
+WORKDIR /opt/enslab
+COPY python/ ./python/
+COPY bot-runtime/package*.json ./bot-runtime/
+RUN cd bot-runtime && npm ci --ignore-scripts --no-audit --no-fund
+COPY bot-runtime/*.mjs ./bot-runtime/
+COPY dist/*.jar ./dist/
+ENV PYTHONPATH=/opt/enslab/python
+WORKDIR /work
+ENTRYPOINT []
+CMD ["python3", "-m", "enslab", "--help"]

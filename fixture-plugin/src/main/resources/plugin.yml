@@ -1,0 +1,9 @@
+name: EnsLabFixture
+version: '0.2.0'
+main: dev.ensisdev.enslab.fixture.FixturePlugin
+api-version: '1.21'
+commands:
+  labmenu:
+    description: Open the observable test market
+  labhud:
+    description: Produce observable client HUD events

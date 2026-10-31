@@ -1,0 +1,30 @@
+{
+  "schema": "enslab.performance-gate/v1",
+  "passed": true,
+  "status": "pass",
+  "results": [
+    {
+      "benchmark": "dev.ensisdev.enslab.example.CalculationBenchmark.calculate",
+      "params": {
+        "size": "100"
+      },
+      "unit": "ns/op",
+      "before": 33.98705252859825,
+      "after": 1.4850562650429622,
+      "relativeChange": -0.9563052352423509,
+      "status": "improved"
+    },
+    {
+      "benchmark": "dev.ensisdev.enslab.example.CalculationBenchmark.calculate",
+      "params": {
+        "size": "10000"
+      },
+      "unit": "ns/op",
+      "before": 3724.01494406538,
+      "after": 1.2927538319071152,
+      "relativeChange": -0.9996528601922053,
+      "status": "improved"
+    }
+  ],
+  "note": "Compare on the same hardware/JDK/settings. Confidence overlap uses a conservative heuristic, not a paired significance test."
+}

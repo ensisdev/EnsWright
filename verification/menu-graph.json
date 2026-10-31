@@ -1,0 +1,100 @@
+{
+  "schema": "enslab.menu-graph/v1",
+  "states": [
+    {
+      "id": "6a8b22975de9e6e2ffd1db65b683ce0f2739f0d9700135061cce253e34fb9a48",
+      "command": "labmenu",
+      "clicks": [],
+      "inventory": {
+        "title": "EnsLab Market",
+        "type": "CHEST",
+        "size": 27,
+        "items": [
+          {
+            "slot": 13,
+            "material": "DIAMOND_SWORD",
+            "amount": 1,
+            "name": "Special Sword",
+            "nameComponent": "\"Special Sword\"",
+            "lore": [
+              "Price: 1000",
+              "Click to purchase"
+            ],
+            "loreComponents": [
+              "\"Price: 1000\"",
+              "\"Click to purchase\""
+            ],
+            "enchantments": {},
+            "pdcKeys": []
+          }
+        ],
+        "playerItems": [],
+        "source": "mock"
+      }
+    },
+    {
+      "id": "d3a739409dfca050540e9639aa38435ad162c7db8e472692397da9593026a1b4",
+      "command": "labmenu",
+      "clicks": [
+        13
+      ],
+      "inventory": {
+        "title": "EnsLab Market",
+        "type": "CHEST",
+        "size": 27,
+        "items": [
+          {
+            "slot": 13,
+            "material": "DIAMOND_SWORD",
+            "amount": 1,
+            "name": "Special Sword",
+            "nameComponent": "\"Special Sword\"",
+            "lore": [
+              "Price: 1000",
+              "Click to purchase"
+            ],
+            "loreComponents": [
+              "\"Price: 1000\"",
+              "\"Click to purchase\""
+            ],
+            "enchantments": {},
+            "pdcKeys": []
+          }
+        ],
+        "playerItems": [
+          {
+            "slot": 0,
+            "material": "DIAMOND_SWORD",
+            "amount": 1,
+            "enchantments": {},
+            "pdcKeys": []
+          }
+        ],
+        "source": "mock"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "6a8b22975de9e6e2ffd1db65b683ce0f2739f0d9700135061cce253e34fb9a48",
+      "action": {
+        "slot": 13
+      },
+      "replay": {
+        "command": "labmenu",
+        "clicks": [
+          13
+        ]
+      }
+    }
+  ],
+  "errors": [],
+  "runs": 2,
+  "pending_paths": 0,
+  "bounded": false,
+  "limits": [
+    "Factory must provide a clean mock session; each branch starts fresh",
+    "Only discovered occupied-slot clicks explored",
+    "No claim of exhaustive command, permission, or world coverage"
+  ]
+}

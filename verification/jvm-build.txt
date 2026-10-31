@@ -1,0 +1,36 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :bridge-core:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :bridge-core:processResources NO-SOURCE
+> Task :mock-runtime:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :mock-runtime:processResources NO-SOURCE
+> Task :paper-bridge:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :paper-bridge:processResources UP-TO-DATE
+> Task :bridge-core:processTestResources NO-SOURCE
+
+> Task :bridge-core:compileKotlin
+w: file:///workspace/scratch/d89925f3354d/enslab/bridge-core/src/main/kotlin/dev/ensisdev/enslab/Engine.kt:94:38 'var title: @NotNull() String' is deprecated. Deprecated in Java.
+w: file:///workspace/scratch/d89925f3354d/enslab/bridge-core/src/main/kotlin/dev/ensisdev/enslab/Engine.kt:108:41 'val description: @NotNull() PluginDescriptionFile' is deprecated. Deprecated in Java.
+w: file:///workspace/scratch/d89925f3354d/enslab/bridge-core/src/main/kotlin/dev/ensisdev/enslab/Engine.kt:109:42 'val description: @NotNull() PluginDescriptionFile' is deprecated. Deprecated in Java.
+w: file:///workspace/scratch/d89925f3354d/enslab/bridge-core/src/main/kotlin/dev/ensisdev/enslab/Engine.kt:109:84 'val description: @NotNull() PluginDescriptionFile' is deprecated. Deprecated in Java.
+w: file:///workspace/scratch/d89925f3354d/enslab/bridge-core/src/main/kotlin/dev/ensisdev/enslab/Engine.kt:213:90 'var title: @NotNull() String' is deprecated. Deprecated in Java.
+w: file:///workspace/scratch/d89925f3354d/enslab/bridge-core/src/main/kotlin/dev/ensisdev/enslab/Engine.kt:215:91 'var title: @NotNull() String' is deprecated. Deprecated in Java.
+
+> Task :bridge-core:compileJava NO-SOURCE
+> Task :bridge-core:classes UP-TO-DATE
+> Task :bridge-core:jar
+> Task :bridge-core:compileTestKotlin
+> Task :bridge-core:compileTestJava NO-SOURCE
+> Task :bridge-core:testClasses UP-TO-DATE
+> Task :paper-bridge:compileKotlin
+> Task :mock-runtime:compileKotlin
+> Task :bridge-core:test
+> Task :mock-runtime:compileJava NO-SOURCE
+> Task :mock-runtime:classes UP-TO-DATE
+> Task :mock-runtime:jar
+> Task :paper-bridge:compileJava NO-SOURCE
+> Task :paper-bridge:classes UP-TO-DATE
+> Task :paper-bridge:jar
+
+BUILD SUCCESSFUL in 28s
+9 actionable tasks: 8 executed, 1 up-to-date

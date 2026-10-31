@@ -1,0 +1,14 @@
+{
+  "action": "claim",
+  "arguments": {
+    "worker": "coding-agent",
+    "kinds": [
+      "research"
+    ],
+    "capacity": {
+      "cpu": 1,
+      "memory_mb": 512,
+      "clients": 0
+    }
+  }
+}

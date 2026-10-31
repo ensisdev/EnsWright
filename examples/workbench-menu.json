@@ -1,0 +1,11 @@
+{
+  "action":"workflow",
+  "arguments":{"steps":[
+    {"action":"session.start","arguments":{"backend":"mock","options":{"runtime_jar":"dist/EnsLab-MockRuntime.jar","plugins":["dist/EnsLab-Fixture.jar"]}},"save":"server"},
+    {"action":"learn","arguments":{"session":"$server.session","commands":["labmenu"],"player":"EnsLabLearner"},"save":"usage"},
+    {"action":"goal.generate","arguments":{"usage":"$usage","player":"EnsLabLearner","max_paths":20},"save":"paths"},
+    {"action":"state","arguments":{"session":"$server.session","players":["EnsLabLearner"]}},
+    {"action":"record.calls","arguments":{"session":"$server.session","name":"learned-menu"}},
+    {"action":"session.stop","arguments":{"session":"$server.session"}}
+  ]}
+}

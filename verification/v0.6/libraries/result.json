@@ -1,0 +1,164 @@
+{
+  "passed": true,
+  "libraries": {
+    "h2": {
+      "path": "/tmp/enslab-hook-libraries/h2.jar",
+      "url": "https://repo.maven.apache.org/maven2/com/h2database/h2/2.3.232/h2-2.3.232.jar",
+      "sha256": "8dae62d22db8982c3dcb3826edb9c727c5d302063a67eef7d63d82de401f07d3"
+    },
+    "caffeine": {
+      "path": "/tmp/enslab-hook-libraries/caffeine.jar",
+      "url": "https://repo.maven.apache.org/maven2/com/github/ben-manes/caffeine/caffeine/3.2.3/caffeine-3.2.3.jar",
+      "sha256": "ca70c90a5d1ce1511880ce9c93d4ad22108f61111d3daf91eb52762b571bd179"
+    }
+  },
+  "cache": {
+    "measured": true,
+    "caches": {
+      "com.github.benmanes.caffeine.cache.UnboundedLocalCache$UnboundedLocalManualCache@2daf06fc": {
+        "hits": 3,
+        "misses": 1,
+        "entries": null,
+        "counter_mode": "delta",
+        "inconsistent_modes": false,
+        "hit_ratio": 0.75
+      }
+    },
+    "limits": [
+      "Only explicitly instrumented cache events; cumulative counters must not reset within the selected profile"
+    ]
+  },
+  "database": {
+    "prefix": "enslab.database",
+    "measured": true,
+    "groups": {
+      "enslab.database.query": {
+        "count": 4,
+        "sum": 502.27599100000003,
+        "mean": 125.56899775000001,
+        "min": 3.519487,
+        "max": 391.680826,
+        "p50": 53.537839,
+        "p95": 347.9184462999999,
+        "p99": 382.92835005999996
+      }
+    },
+    "attributes": [
+      {
+        "stackTruncated": false,
+        "operation": "execute",
+        "owner": "unknown",
+        "scope": "outermost same-category invocation per thread; elapsed wall duration",
+        "implementation": "org.h2.jdbc.JdbcStatement",
+        "outcome": "ok"
+      },
+      {
+        "stackTruncated": false,
+        "operation": "executeUpdate",
+        "owner": "unknown",
+        "scope": "outermost same-category invocation per thread; elapsed wall duration",
+        "implementation": "org.h2.jdbc.JdbcStatement",
+        "outcome": "ok"
+      },
+      {
+        "stackTruncated": false,
+        "operation": "executeQuery",
+        "owner": "unknown",
+        "scope": "outermost same-category invocation per thread; elapsed wall duration",
+        "implementation": "org.h2.jdbc.JdbcStatement",
+        "outcome": "ok"
+      },
+      {
+        "stackTruncated": false,
+        "operation": "execute",
+        "owner": "unknown",
+        "scope": "outermost same-category invocation per thread; elapsed wall duration",
+        "implementation": "org.h2.jdbc.JdbcStatement",
+        "outcome": "org.h2.jdbc.JdbcSQLSyntaxErrorException"
+      }
+    ],
+    "limits": [
+      "Absent custom SQL/cache/packet/region/client events are unmeasured, never inferred from generic CPU stacks"
+    ]
+  },
+  "coverage": {
+    "schema": "enslab.hook-coverage/v1",
+    "process_state": "closed",
+    "categories": [
+      {
+        "category": "jdbc",
+        "state": "measured",
+        "observed": 4,
+        "transformed_classes": [
+          "org.h2.jdbc.JdbcStatement",
+          "org.h2.jdbc.JdbcPreparedStatement"
+        ],
+        "scope": "Outermost Statement.execute* wall duration; SQL/bind values are not collected"
+      },
+      {
+        "category": "cache",
+        "state": "measured",
+        "observed": 4,
+        "transformed_classes": [
+          "com.github.benmanes.caffeine.cache.LocalAsyncCache",
+          "com.github.benmanes.caffeine.cache.LocalManualCache"
+        ],
+        "scope": "getIfPresent null/non-null hits; loading get/bulk/async hit ratios are not inferred"
+      },
+      {
+        "category": "listener",
+        "state": "disabled",
+        "observed": 0,
+        "transformed_classes": [],
+        "scope": "RegisteredListener.callEvent dispatch including cancelled/filtered dispatch overhead"
+      },
+      {
+        "category": "task",
+        "state": "disabled",
+        "observed": 0,
+        "transformed_classes": [],
+        "scope": "CraftTask.run and ScheduledTask implementation run bodies; unsupported internal entry points remain unmatched"
+      },
+      {
+        "category": "packet",
+        "state": "disabled",
+        "observed": 0,
+        "transformed_classes": [],
+        "scope": "Mojang-named PacketEncoder/Decoder codec bytes; excludes unseen framing/encryption and player identity"
+      },
+      {
+        "category": "world",
+        "state": "disabled",
+        "observed": 0,
+        "transformed_classes": [],
+        "scope": "Mojang-named ServerLevel.tick body; not all entity/chunk costs"
+      },
+      {
+        "category": "region",
+        "state": "disabled",
+        "observed": 0,
+        "transformed_classes": [],
+        "scope": "ConcreteRegionTickHandle.tickRegion body; JVM-local identity, no fabricated coordinates"
+      },
+      {
+        "category": "client",
+        "state": "disabled",
+        "observed": 0,
+        "transformed_classes": [],
+        "scope": "Mojang/Yarn/intermediary 1.21.4 GameRenderer render body; graphical runtime acceptance is separate; not GPU time"
+      }
+    ],
+    "limited": 0,
+    "failures": 0,
+    "partial": false,
+    "errors": [],
+    "retention": "JFR rolling window: at most 64MiB / 5min; not a full-lifetime log",
+    "limits": [
+      "Coverage describes this run only; fixture coverage does not certify a server implementation",
+      "Measured duration includes instrumentation disturbance; compare independent control runs"
+    ]
+  },
+  "limits": [
+    "These exact H2/Caffeine versions and operations only; no guarantee for other drivers/shaded libraries"
+  ]
+}

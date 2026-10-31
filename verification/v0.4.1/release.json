@@ -1,0 +1,17 @@
+{
+  "version": "0.4.1",
+  "python_tests": 95,
+  "failures": 0,
+  "errors": 0,
+  "skips_in_selected_suite": 0,
+  "mcp_tools": 23,
+  "workbench_actions": 61,
+  "java_fixture": 17,
+  "runtime_jars": "unchanged 0.2.0",
+  "windows_ci": "configured, not run in this session",
+  "not_run": [
+    "3 JDK21 runtime integration tests",
+    "new Paper/Fabric/Canvas/Folia game acceptance"
+  ],
+  "field_report_root_cause": "EnsSmpCore PluginLoadException remains unresolved without the actual nested cause"
+}

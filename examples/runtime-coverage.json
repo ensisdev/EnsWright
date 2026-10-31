@@ -1,0 +1,16 @@
+{
+  "action": "runtime.coverage",
+  "arguments": {
+    "min_version": "1.8",
+    "families": [
+      "purpur",
+      "leaf",
+      "bukkit",
+      "paper",
+      "spigot",
+      "folia",
+      "velocity",
+      "bungeecord"
+    ]
+  }
+}

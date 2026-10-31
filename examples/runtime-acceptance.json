@@ -1,0 +1,68 @@
+{
+  "cases": [
+    {
+      "family": "paper",
+      "version": "1.20.4",
+      "mode": "agent"
+    },
+    {
+      "family": "paper",
+      "version": "1.21.1",
+      "mode": "bridge"
+    },
+    {
+      "family": "paper",
+      "version": "1.21.8",
+      "mode": "bridge"
+    },
+    {
+      "family": "purpur",
+      "version": "1.20.6",
+      "mode": "agent"
+    },
+    {
+      "family": "purpur",
+      "version": "1.21.4",
+      "mode": "bridge"
+    },
+    {
+      "family": "purpur",
+      "version": "1.21.8",
+      "mode": "bridge"
+    },
+    {
+      "family": "purpur",
+      "version": "1.21.11",
+      "mode": "bridge"
+    },
+    {
+      "family": "folia",
+      "version": "1.21.8",
+      "mode": "agent"
+    },
+    {
+      "family": "velocity",
+      "version": "3.4.0-SNAPSHOT",
+      "mode": "agent"
+    },
+    {
+      "family": "vanilla",
+      "version": "1.20.4",
+      "mode": "native"
+    },
+    {
+      "family": "vanilla",
+      "version": "1.21.8",
+      "mode": "agent"
+    },
+    {
+      "family": "fabric",
+      "version": "1.21.8",
+      "mode": "agent",
+      "options": {
+        "loader": "0.17.2",
+        "installer": "1.1.0"
+      }
+    }
+  ]
+}

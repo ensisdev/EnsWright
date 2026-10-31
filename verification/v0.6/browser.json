@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "views": 13,
+  "modes": [
+    "authenticated-loopback",
+    "offline-file"
+  ],
+  "desktop": true,
+  "mobile": true,
+  "annotation": true,
+  "console_errors": []
+}

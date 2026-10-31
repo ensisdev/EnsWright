@@ -1,0 +1,50 @@
+{
+  "schema": "enslab.soak/v1",
+  "samples": 100,
+  "interval_seconds": 0.1,
+  "max_seconds": 120,
+  "warmup_samples": 10,
+  "workload": {
+    "schema": "enslab.scenario/v1",
+    "steps": [
+      {
+        "method": "player.command",
+        "params": {
+          "player": "SoakUser",
+          "command": "labmenu"
+        }
+      },
+      {
+        "method": "inventory.close",
+        "params": {
+          "player": "SoakUser"
+        }
+      },
+      {
+        "method": "time.advance",
+        "params": {
+          "ticks": 20
+        }
+      }
+    ]
+  },
+  "budgets": {
+    "threads": {
+      "delta": 4
+    },
+    "tasks": {
+      "delta": 2
+    }
+  },
+  "setup": {
+    "schema": "enslab.scenario/v1",
+    "steps": [
+      {
+        "method": "player.create",
+        "params": {
+          "name": "SoakUser"
+        }
+      }
+    ]
+  }
+}

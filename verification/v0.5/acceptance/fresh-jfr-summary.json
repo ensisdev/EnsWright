@@ -1,0 +1,1238 @@
+{
+  "schema": "enslab.optimization-evidence/v1",
+  "profile": "36deb735d94442ec9987d559c59f4bb3",
+  "name": "Fresh JVM \u00b7 instrumentation fixture",
+  "sources": [
+    {
+      "bytes": 112768,
+      "kind": "JFR",
+      "name": "fresh.jfr",
+      "sha256": "9d53b2d821aaefe2998a35a4dd1de7a67537b76e4c0ff8864fc0bb948a91702e"
+    }
+  ],
+  "environment": {},
+  "hotspots": {
+    "schema": "enslab.hotspots/v1",
+    "metric": "execution-samples",
+    "unit": "samples",
+    "excluded_untimed": 0,
+    "available_dimensions": [
+      [
+        "execution-samples",
+        "samples"
+      ]
+    ],
+    "total": 6,
+    "records": 6,
+    "hotspots": [
+      {
+        "frame": "5049d4752de142ca4ea9",
+        "class": "EnsLabProfilerFixture",
+        "descriptor": "()V",
+        "line": 11,
+        "method": "busy",
+        "owner": null,
+        "inclusive": 5,
+        "self": 5,
+        "sample_records": 5,
+        "self_percent": 83.33333333333334,
+        "inclusive_percent": 83.33333333333334
+      },
+      {
+        "frame": "d8e2dc769b93cd99ea2e",
+        "class": "jdk.jfr.internal.EventInstrumentation",
+        "descriptor": "(Ljdk/internal/org/objectweb/asm/MethodVisitor;)V",
+        "line": 479,
+        "method": "getEventHandler",
+        "owner": null,
+        "inclusive": 1,
+        "self": 1,
+        "sample_records": 1,
+        "self_percent": 16.666666666666664,
+        "inclusive_percent": 16.666666666666664
+      },
+      {
+        "frame": "1e10c77b9d616cf4f923",
+        "class": "java.lang.reflect.Method",
+        "descriptor": "(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;",
+        "line": 569,
+        "method": "invoke",
+        "owner": null,
+        "inclusive": 6,
+        "self": 0,
+        "sample_records": 6,
+        "self_percent": 0.0,
+        "inclusive_percent": 100.0
+      },
+      {
+        "frame": "2541dd1dada8b7cf4ba3",
+        "class": "jdk.internal.reflect.NativeMethodAccessorImpl",
+        "descriptor": "(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;",
+        "line": 77,
+        "method": "invoke",
+        "owner": null,
+        "inclusive": 6,
+        "self": 0,
+        "sample_records": 6,
+        "self_percent": 0.0,
+        "inclusive_percent": 100.0
+      },
+      {
+        "frame": "2b91bd2f3190268da061",
+        "class": "jdk.internal.reflect.NativeMethodAccessorImpl",
+        "descriptor": "(Ljava/lang/reflect/Method;Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;",
+        "line": -1,
+        "method": "invoke0",
+        "owner": null,
+        "inclusive": 6,
+        "self": 0,
+        "sample_records": 6,
+        "self_percent": 0.0,
+        "inclusive_percent": 100.0
+      },
+      {
+        "frame": "4890f5d568a4abfec859",
+        "class": "com.sun.tools.javac.launcher.Main",
+        "descriptor": "(Ljava/lang/String;[Ljava/lang/String;Lcom/sun/tools/javac/launcher/Main$Context;)V",
+        "line": 419,
+        "method": "execute",
+        "owner": null,
+        "inclusive": 6,
+        "self": 0,
+        "sample_records": 6,
+        "self_percent": 0.0,
+        "inclusive_percent": 100.0
+      },
+      {
+        "frame": "afccf20dd3fb361919d2",
+        "class": "com.sun.tools.javac.launcher.Main",
+        "descriptor": "([Ljava/lang/String;[Ljava/lang/String;)V",
+        "line": 192,
+        "method": "run",
+        "owner": null,
+        "inclusive": 6,
+        "self": 0,
+        "sample_records": 6,
+        "self_percent": 0.0,
+        "inclusive_percent": 100.0
+      },
+      {
+        "frame": "f050368fc1ee08cab930",
+        "class": "jdk.internal.reflect.DelegatingMethodAccessorImpl",
+        "descriptor": "(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;",
+        "line": 43,
+        "method": "invoke",
+        "owner": null,
+        "inclusive": 6,
+        "self": 0,
+        "sample_records": 6,
+        "self_percent": 0.0,
+        "inclusive_percent": 100.0
+      },
+      {
+        "frame": "fc6008230dba166e8f9c",
+        "class": "com.sun.tools.javac.launcher.Main",
+        "descriptor": "([Ljava/lang/String;)V",
+        "line": 132,
+        "method": "main",
+        "owner": null,
+        "inclusive": 6,
+        "self": 0,
+        "sample_records": 6,
+        "self_percent": 0.0,
+        "inclusive_percent": 100.0
+      },
+      {
+        "frame": "f0367488c68aa5827f75",
+        "class": "EnsLabProfilerFixture",
+        "descriptor": "([Ljava/lang/String;)V",
+        "line": 19,
+        "method": "main",
+        "owner": null,
+        "inclusive": 5,
+        "self": 0,
+        "sample_records": 5,
+        "self_percent": 0.0,
+        "inclusive_percent": 83.33333333333334
+      },
+      {
+        "frame": "016c44efd668bf8b57b0",
+        "class": "EnsLabProfilerFixture",
+        "descriptor": "([Ljava/lang/String;)V",
+        "line": 21,
+        "method": "main",
+        "owner": null,
+        "inclusive": 1,
+        "self": 0,
+        "sample_records": 1,
+        "self_percent": 0.0,
+        "inclusive_percent": 16.666666666666664
+      },
+      {
+        "frame": "029e419ec3f13e9fbb98",
+        "class": "jdk.jfr.internal.SettingsManager",
+        "descriptor": "(Ljava/util/List;)V",
+        "line": 170,
+        "method": "updateRetransform",
+        "owner": null,
+        "inclusive": 1,
+        "self": 0,
+        "sample_records": 1,
+        "self_percent": 0.0,
+        "inclusive_percent": 16.666666666666664
+      },
+      {
+        "frame": "363b8ed204ec3511aa6a",
+        "class": "jdk.jfr.internal.EventInstrumentation",
+        "descriptor": "(Ljdk/internal/org/objectweb/asm/commons/Method;Ljava/util/function/Consumer;)V",
+        "line": 519,
+        "method": "updateMethod",
+        "owner": null,
+        "inclusive": 1,
+        "self": 0,
+        "sample_records": 1,
+        "self_percent": 0.0,
+        "inclusive_percent": 16.666666666666664
+      },
+      {
+        "frame": "5068f5dbd17b0c106da6",
+        "class": "jdk.jfr.internal.MetadataRepository",
+        "descriptor": "(Ljava/lang/Class;Ljava/util/List;Ljava/util/List;)Ljdk/jfr/EventType;",
+        "line": 148,
+        "method": "register",
+        "owner": null,
+        "inclusive": 1,
+        "self": 0,
+        "sample_records": 1,
+        "self_percent": 0.0,
+        "inclusive_percent": 16.666666666666664
+      },
+      {
+        "frame": "64d9082046e19eb0e825",
+        "class": "jdk.jfr.internal.JVMUpcalls",
+        "descriptor": "(JZLjava/lang/Class;[B)[B",
+        "line": 64,
+        "method": "onRetransform",
+        "owner": null,
+        "inclusive": 1,
+        "self": 0,
+        "sample_records": 1,
+        "self_percent": 0.0,
+        "inclusive_percent": 16.666666666666664
+      },
+      {
+        "frame": "7f536c4c130c16988ce1",
+        "class": "jdk.jfr.internal.MetadataRepository",
+        "descriptor": "(Ljava/lang/Class;)Ljdk/jfr/EventType;",
+        "line": 130,
+        "method": "register",
+        "owner": null,
+        "inclusive": 1,
+        "self": 0,
+        "sample_records": 1,
+        "self_percent": 0.0,
+        "inclusive_percent": 16.666666666666664
+      },
+      {
+        "frame": "a681242c22b38258bcc3",
+        "class": "<unresolved>",
+        "descriptor": "",
+        "line": -1,
+        "method": "<unresolved>",
+        "owner": null,
+        "inclusive": 1,
+        "self": 0,
+        "sample_records": 1,
+        "self_percent": 0.0,
+        "inclusive_percent": 16.666666666666664
+      },
+      {
+        "frame": "aed9ebb14b3996dc85b6",
+        "class": "jdk.jfr.FlightRecorder",
+        "descriptor": "(Ljava/lang/Class;)V",
+        "line": 136,
+        "method": "register",
+        "owner": null,
+        "inclusive": 1,
+        "self": 0,
+        "sample_records": 1,
+        "self_percent": 0.0,
+        "inclusive_percent": 16.666666666666664
+      },
+      {
+        "frame": "beb7c5f99ad9c8268e02",
+        "class": "jdk.jfr.internal.JVM",
+        "descriptor": "([Ljava/lang/Class;)V",
+        "line": -1,
+        "method": "retransformClasses",
+        "owner": null,
+        "inclusive": 1,
+        "self": 0,
+        "sample_records": 1,
+        "self_percent": 0.0,
+        "inclusive_percent": 16.666666666666664
+      },
+      {
+        "frame": "c38f91ec6c1ca49a9574",
+        "class": "jdk.jfr.internal.EventInstrumentation",
+        "descriptor": "()[B",
+        "line": 313,
+        "method": "buildInstrumented",
+        "owner": null,
+        "inclusive": 1,
+        "self": 0,
+        "sample_records": 1,
+        "self_percent": 0.0,
+        "inclusive_percent": 16.666666666666664
+      },
+      {
+        "frame": "c79d44e5ccdeaf4e79dc",
+        "class": "jdk.jfr.internal.EventInstrumentation",
+        "descriptor": "()V",
+        "line": 369,
+        "method": "makeInstrumented",
+        "owner": null,
+        "inclusive": 1,
+        "self": 0,
+        "sample_records": 1,
+        "self_percent": 0.0,
+        "inclusive_percent": 16.666666666666664
+      },
+      {
+        "frame": "e740a9dab72284cdcbd2",
+        "class": "jdk.jfr.internal.EventInstrumentation",
+        "descriptor": "(Ljdk/internal/org/objectweb/asm/MethodVisitor;)V",
+        "line": 421,
+        "method": "lambda$makeInstrumented$3",
+        "owner": null,
+        "inclusive": 1,
+        "self": 0,
+        "sample_records": 1,
+        "self_percent": 0.0,
+        "inclusive_percent": 16.666666666666664
+      },
+      {
+        "frame": "e883465baeb5150e4779",
+        "class": "jdk.jfr.internal.EventInstrumentation$$Lambda$291+0x00007fbce81c0470.1081769770",
+        "descriptor": "(Ljava/lang/Object;)V",
+        "line": -1,
+        "method": "accept",
+        "owner": null,
+        "inclusive": 1,
+        "self": 0,
+        "sample_records": 1,
+        "self_percent": 0.0,
+        "inclusive_percent": 16.666666666666664
+      }
+    ],
+    "limits": [
+      "Inclusive weights overlap across frames",
+      "Percentages apply only to the selected metric/filter"
+    ]
+  },
+  "timings": {
+    "schema": "enslab.timings/v1",
+    "unit": "ms",
+    "groups": [
+      {
+        "kind": "jdk.ThreadSleep",
+        "operation": "java.lang.Thread.sleep",
+        "owner": null,
+        "thread": "main",
+        "count": 17,
+        "sum": 175.332664,
+        "mean": 10.313686117647059,
+        "min": 1.070381,
+        "max": 150.088491,
+        "p50": 2.069645,
+        "p95": 31.7042733999999,
+        "p99": 126.41164748
+      },
+      {
+        "kind": "enslab.database.query",
+        "operation": "fixture.find",
+        "owner": "EnsLabFixture",
+        "thread": "main",
+        "count": 8,
+        "sum": 16.712845,
+        "mean": 2.089105625,
+        "min": 2.071107,
+        "max": 2.121944,
+        "p50": 2.082249,
+        "p95": 2.11959025,
+        "p99": 2.12147325
+      },
+      {
+        "kind": "jdk.GarbageCollection",
+        "operation": "jdk.GarbageCollection",
+        "owner": null,
+        "thread": "unknown",
+        "count": 1,
+        "sum": 10.014654,
+        "mean": 10.014654,
+        "min": 10.014654,
+        "max": 10.014654,
+        "p50": 10.014654,
+        "p95": 10.014654,
+        "p99": 10.014654
+      },
+      {
+        "kind": "enslab.region.tick",
+        "operation": "EnsLabProfilerFixture.main",
+        "owner": null,
+        "thread": "main",
+        "count": 8,
+        "sum": 8.63987,
+        "mean": 1.07998375,
+        "min": 1.071663,
+        "max": 1.110256,
+        "p50": 1.07602,
+        "p95": 1.0995631499999998,
+        "p99": 1.1081174299999998
+      },
+      {
+        "kind": "enslab.cache",
+        "operation": "EnsLabProfilerFixture.main",
+        "owner": null,
+        "thread": "main",
+        "count": 8,
+        "sum": 0.0,
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      {
+        "kind": "enslab.packet",
+        "operation": "EnsLabProfilerFixture.main",
+        "owner": null,
+        "thread": "main",
+        "count": 8,
+        "sum": 0.0,
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0
+      }
+    ],
+    "limits": [
+      "Elapsed durations can overlap/nest; sums are not unique wall-clock utilization",
+      "Sample quantiles have no automatic confidence guarantee"
+    ]
+  },
+  "hypotheses": {
+    "schema": "enslab.optimization-hypotheses/v1",
+    "findings": [
+      {
+        "id": "hotspot-0",
+        "kind": "measured-hotspot",
+        "evidence": {
+          "frame": "5049d4752de142ca4ea9",
+          "class": "EnsLabProfilerFixture",
+          "descriptor": "()V",
+          "line": 11,
+          "method": "busy",
+          "owner": null,
+          "inclusive": 5,
+          "self": 5,
+          "sample_records": 5,
+          "self_percent": 83.33333333333334,
+          "inclusive_percent": 83.33333333333334
+        },
+        "hypothesis": "Investigate frequency, repeated work and caller context",
+        "next_experiments": [
+          "define behavior oracle",
+          "measure a representative operation",
+          "compare one controlled intervention"
+        ],
+        "priority_within_metric": 83.33333333333334,
+        "root_cause_proven": false
+      },
+      {
+        "id": "hotspot-1",
+        "kind": "measured-hotspot",
+        "evidence": {
+          "frame": "d8e2dc769b93cd99ea2e",
+          "class": "jdk.jfr.internal.EventInstrumentation",
+          "descriptor": "(Ljdk/internal/org/objectweb/asm/MethodVisitor;)V",
+          "line": 479,
+          "method": "getEventHandler",
+          "owner": null,
+          "inclusive": 1,
+          "self": 1,
+          "sample_records": 1,
+          "self_percent": 16.666666666666664,
+          "inclusive_percent": 16.666666666666664
+        },
+        "hypothesis": "Investigate frequency, repeated work and caller context",
+        "next_experiments": [
+          "define behavior oracle",
+          "measure a representative operation",
+          "compare one controlled intervention"
+        ],
+        "priority_within_metric": 16.666666666666664,
+        "root_cause_proven": false
+      }
+    ],
+    "limits": [
+      "Heuristic research leads, not automatic defect findings",
+      "Idle thread waits can be normal"
+    ]
+  },
+  "stack_views": [
+    {
+      "hotspots": {
+        "schema": "enslab.hotspots/v1",
+        "metric": "execution-samples",
+        "unit": "samples",
+        "excluded_untimed": 0,
+        "available_dimensions": [
+          [
+            "execution-samples",
+            "samples"
+          ]
+        ],
+        "total": 6,
+        "records": 6,
+        "hotspots": [
+          {
+            "frame": "5049d4752de142ca4ea9",
+            "class": "EnsLabProfilerFixture",
+            "descriptor": "()V",
+            "line": 11,
+            "method": "busy",
+            "owner": null,
+            "inclusive": 5,
+            "self": 5,
+            "sample_records": 5,
+            "self_percent": 83.33333333333334,
+            "inclusive_percent": 83.33333333333334
+          },
+          {
+            "frame": "d8e2dc769b93cd99ea2e",
+            "class": "jdk.jfr.internal.EventInstrumentation",
+            "descriptor": "(Ljdk/internal/org/objectweb/asm/MethodVisitor;)V",
+            "line": 479,
+            "method": "getEventHandler",
+            "owner": null,
+            "inclusive": 1,
+            "self": 1,
+            "sample_records": 1,
+            "self_percent": 16.666666666666664,
+            "inclusive_percent": 16.666666666666664
+          },
+          {
+            "frame": "1e10c77b9d616cf4f923",
+            "class": "java.lang.reflect.Method",
+            "descriptor": "(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;",
+            "line": 569,
+            "method": "invoke",
+            "owner": null,
+            "inclusive": 6,
+            "self": 0,
+            "sample_records": 6,
+            "self_percent": 0.0,
+            "inclusive_percent": 100.0
+          },
+          {
+            "frame": "2541dd1dada8b7cf4ba3",
+            "class": "jdk.internal.reflect.NativeMethodAccessorImpl",
+            "descriptor": "(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;",
+            "line": 77,
+            "method": "invoke",
+            "owner": null,
+            "inclusive": 6,
+            "self": 0,
+            "sample_records": 6,
+            "self_percent": 0.0,
+            "inclusive_percent": 100.0
+          },
+          {
+            "frame": "2b91bd2f3190268da061",
+            "class": "jdk.internal.reflect.NativeMethodAccessorImpl",
+            "descriptor": "(Ljava/lang/reflect/Method;Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;",
+            "line": -1,
+            "method": "invoke0",
+            "owner": null,
+            "inclusive": 6,
+            "self": 0,
+            "sample_records": 6,
+            "self_percent": 0.0,
+            "inclusive_percent": 100.0
+          },
+          {
+            "frame": "4890f5d568a4abfec859",
+            "class": "com.sun.tools.javac.launcher.Main",
+            "descriptor": "(Ljava/lang/String;[Ljava/lang/String;Lcom/sun/tools/javac/launcher/Main$Context;)V",
+            "line": 419,
+            "method": "execute",
+            "owner": null,
+            "inclusive": 6,
+            "self": 0,
+            "sample_records": 6,
+            "self_percent": 0.0,
+            "inclusive_percent": 100.0
+          },
+          {
+            "frame": "afccf20dd3fb361919d2",
+            "class": "com.sun.tools.javac.launcher.Main",
+            "descriptor": "([Ljava/lang/String;[Ljava/lang/String;)V",
+            "line": 192,
+            "method": "run",
+            "owner": null,
+            "inclusive": 6,
+            "self": 0,
+            "sample_records": 6,
+            "self_percent": 0.0,
+            "inclusive_percent": 100.0
+          },
+          {
+            "frame": "f050368fc1ee08cab930",
+            "class": "jdk.internal.reflect.DelegatingMethodAccessorImpl",
+            "descriptor": "(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;",
+            "line": 43,
+            "method": "invoke",
+            "owner": null,
+            "inclusive": 6,
+            "self": 0,
+            "sample_records": 6,
+            "self_percent": 0.0,
+            "inclusive_percent": 100.0
+          },
+          {
+            "frame": "fc6008230dba166e8f9c",
+            "class": "com.sun.tools.javac.launcher.Main",
+            "descriptor": "([Ljava/lang/String;)V",
+            "line": 132,
+            "method": "main",
+            "owner": null,
+            "inclusive": 6,
+            "self": 0,
+            "sample_records": 6,
+            "self_percent": 0.0,
+            "inclusive_percent": 100.0
+          },
+          {
+            "frame": "f0367488c68aa5827f75",
+            "class": "EnsLabProfilerFixture",
+            "descriptor": "([Ljava/lang/String;)V",
+            "line": 19,
+            "method": "main",
+            "owner": null,
+            "inclusive": 5,
+            "self": 0,
+            "sample_records": 5,
+            "self_percent": 0.0,
+            "inclusive_percent": 83.33333333333334
+          },
+          {
+            "frame": "016c44efd668bf8b57b0",
+            "class": "EnsLabProfilerFixture",
+            "descriptor": "([Ljava/lang/String;)V",
+            "line": 21,
+            "method": "main",
+            "owner": null,
+            "inclusive": 1,
+            "self": 0,
+            "sample_records": 1,
+            "self_percent": 0.0,
+            "inclusive_percent": 16.666666666666664
+          },
+          {
+            "frame": "029e419ec3f13e9fbb98",
+            "class": "jdk.jfr.internal.SettingsManager",
+            "descriptor": "(Ljava/util/List;)V",
+            "line": 170,
+            "method": "updateRetransform",
+            "owner": null,
+            "inclusive": 1,
+            "self": 0,
+            "sample_records": 1,
+            "self_percent": 0.0,
+            "inclusive_percent": 16.666666666666664
+          },
+          {
+            "frame": "363b8ed204ec3511aa6a",
+            "class": "jdk.jfr.internal.EventInstrumentation",
+            "descriptor": "(Ljdk/internal/org/objectweb/asm/commons/Method;Ljava/util/function/Consumer;)V",
+            "line": 519,
+            "method": "updateMethod",
+            "owner": null,
+            "inclusive": 1,
+            "self": 0,
+            "sample_records": 1,
+            "self_percent": 0.0,
+            "inclusive_percent": 16.666666666666664
+          },
+          {
+            "frame": "5068f5dbd17b0c106da6",
+            "class": "jdk.jfr.internal.MetadataRepository",
+            "descriptor": "(Ljava/lang/Class;Ljava/util/List;Ljava/util/List;)Ljdk/jfr/EventType;",
+            "line": 148,
+            "method": "register",
+            "owner": null,
+            "inclusive": 1,
+            "self": 0,
+            "sample_records": 1,
+            "self_percent": 0.0,
+            "inclusive_percent": 16.666666666666664
+          },
+          {
+            "frame": "64d9082046e19eb0e825",
+            "class": "jdk.jfr.internal.JVMUpcalls",
+            "descriptor": "(JZLjava/lang/Class;[B)[B",
+            "line": 64,
+            "method": "onRetransform",
+            "owner": null,
+            "inclusive": 1,
+            "self": 0,
+            "sample_records": 1,
+            "self_percent": 0.0,
+            "inclusive_percent": 16.666666666666664
+          },
+          {
+            "frame": "7f536c4c130c16988ce1",
+            "class": "jdk.jfr.internal.MetadataRepository",
+            "descriptor": "(Ljava/lang/Class;)Ljdk/jfr/EventType;",
+            "line": 130,
+            "method": "register",
+            "owner": null,
+            "inclusive": 1,
+            "self": 0,
+            "sample_records": 1,
+            "self_percent": 0.0,
+            "inclusive_percent": 16.666666666666664
+          },
+          {
+            "frame": "a681242c22b38258bcc3",
+            "class": "<unresolved>",
+            "descriptor": "",
+            "line": -1,
+            "method": "<unresolved>",
+            "owner": null,
+            "inclusive": 1,
+            "self": 0,
+            "sample_records": 1,
+            "self_percent": 0.0,
+            "inclusive_percent": 16.666666666666664
+          },
+          {
+            "frame": "aed9ebb14b3996dc85b6",
+            "class": "jdk.jfr.FlightRecorder",
+            "descriptor": "(Ljava/lang/Class;)V",
+            "line": 136,
+            "method": "register",
+            "owner": null,
+            "inclusive": 1,
+            "self": 0,
+            "sample_records": 1,
+            "self_percent": 0.0,
+            "inclusive_percent": 16.666666666666664
+          },
+          {
+            "frame": "beb7c5f99ad9c8268e02",
+            "class": "jdk.jfr.internal.JVM",
+            "descriptor": "([Ljava/lang/Class;)V",
+            "line": -1,
+            "method": "retransformClasses",
+            "owner": null,
+            "inclusive": 1,
+            "self": 0,
+            "sample_records": 1,
+            "self_percent": 0.0,
+            "inclusive_percent": 16.666666666666664
+          },
+          {
+            "frame": "c38f91ec6c1ca49a9574",
+            "class": "jdk.jfr.internal.EventInstrumentation",
+            "descriptor": "()[B",
+            "line": 313,
+            "method": "buildInstrumented",
+            "owner": null,
+            "inclusive": 1,
+            "self": 0,
+            "sample_records": 1,
+            "self_percent": 0.0,
+            "inclusive_percent": 16.666666666666664
+          },
+          {
+            "frame": "c79d44e5ccdeaf4e79dc",
+            "class": "jdk.jfr.internal.EventInstrumentation",
+            "descriptor": "()V",
+            "line": 369,
+            "method": "makeInstrumented",
+            "owner": null,
+            "inclusive": 1,
+            "self": 0,
+            "sample_records": 1,
+            "self_percent": 0.0,
+            "inclusive_percent": 16.666666666666664
+          },
+          {
+            "frame": "e740a9dab72284cdcbd2",
+            "class": "jdk.jfr.internal.EventInstrumentation",
+            "descriptor": "(Ljdk/internal/org/objectweb/asm/MethodVisitor;)V",
+            "line": 421,
+            "method": "lambda$makeInstrumented$3",
+            "owner": null,
+            "inclusive": 1,
+            "self": 0,
+            "sample_records": 1,
+            "self_percent": 0.0,
+            "inclusive_percent": 16.666666666666664
+          },
+          {
+            "frame": "e883465baeb5150e4779",
+            "class": "jdk.jfr.internal.EventInstrumentation$$Lambda$291+0x00007fbce81c0470.1081769770",
+            "descriptor": "(Ljava/lang/Object;)V",
+            "line": -1,
+            "method": "accept",
+            "owner": null,
+            "inclusive": 1,
+            "self": 0,
+            "sample_records": 1,
+            "self_percent": 0.0,
+            "inclusive_percent": 16.666666666666664
+          }
+        ],
+        "limits": [
+          "Inclusive weights overlap across frames",
+          "Percentages apply only to the selected metric/filter"
+        ]
+      },
+      "hypotheses": {
+        "schema": "enslab.optimization-hypotheses/v1",
+        "findings": [
+          {
+            "id": "hotspot-0",
+            "kind": "measured-hotspot",
+            "evidence": {
+              "frame": "5049d4752de142ca4ea9",
+              "class": "EnsLabProfilerFixture",
+              "descriptor": "()V",
+              "line": 11,
+              "method": "busy",
+              "owner": null,
+              "inclusive": 5,
+              "self": 5,
+              "sample_records": 5,
+              "self_percent": 83.33333333333334,
+              "inclusive_percent": 83.33333333333334
+            },
+            "hypothesis": "Investigate frequency, repeated work and caller context",
+            "next_experiments": [
+              "define behavior oracle",
+              "measure a representative operation",
+              "compare one controlled intervention"
+            ],
+            "priority_within_metric": 83.33333333333334,
+            "root_cause_proven": false
+          },
+          {
+            "id": "hotspot-1",
+            "kind": "measured-hotspot",
+            "evidence": {
+              "frame": "d8e2dc769b93cd99ea2e",
+              "class": "jdk.jfr.internal.EventInstrumentation",
+              "descriptor": "(Ljdk/internal/org/objectweb/asm/MethodVisitor;)V",
+              "line": 479,
+              "method": "getEventHandler",
+              "owner": null,
+              "inclusive": 1,
+              "self": 1,
+              "sample_records": 1,
+              "self_percent": 16.666666666666664,
+              "inclusive_percent": 16.666666666666664
+            },
+            "hypothesis": "Investigate frequency, repeated work and caller context",
+            "next_experiments": [
+              "define behavior oracle",
+              "measure a representative operation",
+              "compare one controlled intervention"
+            ],
+            "priority_within_metric": 16.666666666666664,
+            "root_cause_proven": false
+          }
+        ],
+        "limits": [
+          "Heuristic research leads, not automatic defect findings",
+          "Idle thread waits can be normal"
+        ]
+      }
+    }
+  ],
+  "budgets": {
+    "metrics": {},
+    "scope": "budget compliance only; no global optimization grade"
+  },
+  "specialized": {
+    "database": {
+      "prefix": "enslab.database",
+      "measured": true,
+      "groups": {
+        "enslab.database.query": {
+          "count": 8,
+          "sum": 16.712845,
+          "mean": 2.089105625,
+          "min": 2.071107,
+          "max": 2.121944,
+          "p50": 2.082249,
+          "p95": 2.11959025,
+          "p99": 2.12147325
+        }
+      },
+      "attributes": [
+        {
+          "operation": "fixture.find",
+          "owner": "EnsLabFixture",
+          "stackTruncated": false
+        },
+        {
+          "operation": "fixture.find",
+          "owner": "EnsLabFixture",
+          "stackTruncated": false
+        },
+        {
+          "operation": "fixture.find",
+          "owner": "EnsLabFixture",
+          "stackTruncated": false
+        },
+        {
+          "operation": "fixture.find",
+          "owner": "EnsLabFixture",
+          "stackTruncated": false
+        },
+        {
+          "operation": "fixture.find",
+          "owner": "EnsLabFixture",
+          "stackTruncated": false
+        },
+        {
+          "operation": "fixture.find",
+          "owner": "EnsLabFixture",
+          "stackTruncated": false
+        },
+        {
+          "operation": "fixture.find",
+          "owner": "EnsLabFixture",
+          "stackTruncated": false
+        },
+        {
+          "operation": "fixture.find",
+          "owner": "EnsLabFixture",
+          "stackTruncated": false
+        }
+      ],
+      "limits": [
+        "Absent custom SQL/cache/packet/region/client events are unmeasured, never inferred from generic CPU stacks"
+      ]
+    },
+    "cache": {
+      "prefix": "enslab.cache",
+      "measured": true,
+      "groups": {
+        "enslab.cache": {
+          "count": 8,
+          "sum": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "p50": 0.0,
+          "p95": 0.0,
+          "p99": 0.0
+        }
+      },
+      "attributes": [
+        {
+          "cacheName": "menu",
+          "counter_mode": "delta",
+          "entries": 5,
+          "hits": 3,
+          "misses": 1,
+          "stackTruncated": false
+        },
+        {
+          "cacheName": "menu",
+          "counter_mode": "delta",
+          "entries": 5,
+          "hits": 3,
+          "misses": 1,
+          "stackTruncated": false
+        },
+        {
+          "cacheName": "menu",
+          "counter_mode": "delta",
+          "entries": 5,
+          "hits": 3,
+          "misses": 1,
+          "stackTruncated": false
+        },
+        {
+          "cacheName": "menu",
+          "counter_mode": "delta",
+          "entries": 5,
+          "hits": 3,
+          "misses": 1,
+          "stackTruncated": false
+        },
+        {
+          "cacheName": "menu",
+          "counter_mode": "delta",
+          "entries": 5,
+          "hits": 3,
+          "misses": 1,
+          "stackTruncated": false
+        },
+        {
+          "cacheName": "menu",
+          "counter_mode": "delta",
+          "entries": 5,
+          "hits": 3,
+          "misses": 1,
+          "stackTruncated": false
+        },
+        {
+          "cacheName": "menu",
+          "counter_mode": "delta",
+          "entries": 5,
+          "hits": 3,
+          "misses": 1,
+          "stackTruncated": false
+        },
+        {
+          "cacheName": "menu",
+          "counter_mode": "delta",
+          "entries": 5,
+          "hits": 3,
+          "misses": 1,
+          "stackTruncated": false
+        }
+      ],
+      "limits": [
+        "Absent custom SQL/cache/packet/region/client events are unmeasured, never inferred from generic CPU stacks"
+      ]
+    },
+    "packets": {
+      "prefix": "enslab.packet",
+      "measured": true,
+      "groups": {
+        "enslab.packet": {
+          "count": 8,
+          "sum": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "p50": 0.0,
+          "p95": 0.0,
+          "p99": 0.0
+        }
+      },
+      "attributes": [
+        {
+          "bytes": 128,
+          "direction": "outbound",
+          "player": "FixturePlayer",
+          "stackTruncated": false
+        },
+        {
+          "bytes": 128,
+          "direction": "outbound",
+          "player": "FixturePlayer",
+          "stackTruncated": false
+        },
+        {
+          "bytes": 128,
+          "direction": "outbound",
+          "player": "FixturePlayer",
+          "stackTruncated": false
+        },
+        {
+          "bytes": 128,
+          "direction": "outbound",
+          "player": "FixturePlayer",
+          "stackTruncated": false
+        },
+        {
+          "bytes": 128,
+          "direction": "outbound",
+          "player": "FixturePlayer",
+          "stackTruncated": false
+        },
+        {
+          "bytes": 128,
+          "direction": "outbound",
+          "player": "FixturePlayer",
+          "stackTruncated": false
+        },
+        {
+          "bytes": 128,
+          "direction": "outbound",
+          "player": "FixturePlayer",
+          "stackTruncated": false
+        },
+        {
+          "bytes": 128,
+          "direction": "outbound",
+          "player": "FixturePlayer",
+          "stackTruncated": false
+        }
+      ],
+      "limits": [
+        "Absent custom SQL/cache/packet/region/client events are unmeasured, never inferred from generic CPU stacks"
+      ]
+    },
+    "regions": {
+      "prefix": "enslab.region",
+      "measured": true,
+      "groups": {
+        "enslab.region.tick": {
+          "count": 8,
+          "sum": 8.63987,
+          "mean": 1.07998375,
+          "min": 1.071663,
+          "max": 1.110256,
+          "p50": 1.07602,
+          "p95": 1.0995631499999998,
+          "p99": 1.1081174299999998
+        }
+      },
+      "attributes": [
+        {
+          "region": "fixture-region",
+          "stackTruncated": false,
+          "x": 10,
+          "z": 20
+        },
+        {
+          "region": "fixture-region",
+          "stackTruncated": false,
+          "x": 10,
+          "z": 20
+        },
+        {
+          "region": "fixture-region",
+          "stackTruncated": false,
+          "x": 10,
+          "z": 20
+        },
+        {
+          "region": "fixture-region",
+          "stackTruncated": false,
+          "x": 10,
+          "z": 20
+        },
+        {
+          "region": "fixture-region",
+          "stackTruncated": false,
+          "x": 10,
+          "z": 20
+        },
+        {
+          "region": "fixture-region",
+          "stackTruncated": false,
+          "x": 10,
+          "z": 20
+        },
+        {
+          "region": "fixture-region",
+          "stackTruncated": false,
+          "x": 10,
+          "z": 20
+        },
+        {
+          "region": "fixture-region",
+          "stackTruncated": false,
+          "x": 10,
+          "z": 20
+        }
+      ],
+      "limits": [
+        "Absent custom SQL/cache/packet/region/client events are unmeasured, never inferred from generic CPU stacks"
+      ]
+    },
+    "client": {
+      "prefix": "enslab.client",
+      "measured": false,
+      "groups": {},
+      "attributes": [],
+      "limits": [
+        "Absent custom SQL/cache/packet/region/client events are unmeasured, never inferred from generic CPU stacks"
+      ]
+    }
+  },
+  "cache": {
+    "measured": true,
+    "caches": {
+      "menu": {
+        "hits": 24,
+        "misses": 8,
+        "entries": 5,
+        "counter_mode": "delta",
+        "inconsistent_modes": false,
+        "hit_ratio": 0.75
+      }
+    },
+    "limits": [
+      "Only explicitly instrumented cache events; cumulative counters must not reset within the selected profile"
+    ]
+  },
+  "traffic": {
+    "measured": true,
+    "groups": [
+      {
+        "direction": "outbound",
+        "player": "FixturePlayer",
+        "observed_packets": 8,
+        "observed_bytes": 1024,
+        "byte_measurements": 8
+      }
+    ],
+    "limits": [
+      "No packet interception is assumed; only events supplied by an instrumentation adapter are counted",
+      "Observed bytes do not include uninstrumented packets or network framing unless the adapter measures them"
+    ]
+  },
+  "regions": {
+    "measured": true,
+    "regions": [
+      {
+        "region": "fixture-region",
+        "observed_tick_ms": {
+          "count": 8,
+          "sum": 8.63987,
+          "mean": 1.07998375,
+          "min": 1.071663,
+          "max": 1.110256,
+          "p50": 1.07602,
+          "p95": 1.0995631499999998,
+          "p99": 1.1081174299999998
+        },
+        "location": {
+          "x": 10,
+          "z": 20
+        }
+      }
+    ],
+    "limits": [
+      "Requires explicit region-tick instrumentation; global scheduler observation intervals are not substituted",
+      "No single Folia TPS or ownership inference is fabricated"
+    ]
+  },
+  "benchmarks": [],
+  "complete": true,
+  "warnings": [
+    "JFR contains unresolved frame metadata; placeholders preserve stack position",
+    "Execution samples are not elapsed CPU milliseconds",
+    "Allocation sampling/reserved TLAB bytes are distinct metrics",
+    "Durations and series retain JFR provenance; missing event types are unmeasured"
+  ],
+  "limits": [
+    "This report records observations and research hypotheses; it does not prove a root cause or accept a source patch",
+    "Missing specialized instrumentation remains unmeasured",
+    "Optimization acceptance also requires an independent behavior oracle and comparable repeated measurements"
+  ]
+}

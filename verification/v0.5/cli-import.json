@@ -1,0 +1,11 @@
+{
+  "id": "ba10620107354e00906f7e198c2a9cb0",
+  "name": "Paper 1.21.4 historical recording",
+  "samples": 4833,
+  "spans": 6471,
+  "warnings": [
+    "Execution samples are not elapsed CPU milliseconds",
+    "Allocation sampling/reserved TLAB bytes are distinct metrics",
+    "Durations and series retain JFR provenance; missing event types are unmeasured"
+  ]
+}

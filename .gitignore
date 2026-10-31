@@ -1,0 +1,12 @@
+.gradle/
+**/build/
+.enslab/
+.client-build-cache/
+__pycache__/
+*.egg-info/
+.venv/
+dist/
+node_modules/
+.kotlin/
+.enslab-downloads/
+.enslab-game-runs/

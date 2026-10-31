@@ -1,0 +1,144 @@
+{
+  "schema": "enslab.compatibility-acceptance/v1",
+  "release": "0.8.0",
+  "cases": [
+    {
+      "family": "bungeecord",
+      "version": "latest",
+      "build": "2107",
+      "sha256": "9f178e6b6db2b09fbc25407f872f30a007ee0a171622787407318662377e9b48",
+      "passed": true,
+      "mode": "agent",
+      "scope": "startup, console and JFR; no player acceptance",
+      "evidence": "verification/v0.8/servers/bungeecord-latest.json"
+    },
+    {
+      "family": "folia",
+      "version": "26.3",
+      "build": "5",
+      "sha256": "c105f6be9463b2da37568b620e81b9ab2f6a6ae771f8fff9caf7a1c0946b340a",
+      "passed": true,
+      "mode": "native",
+      "scope": "startup, console and JFR; no player acceptance",
+      "evidence": "verification/v0.8/servers/folia-26.3.json"
+    },
+    {
+      "family": "leaf",
+      "version": "1.21.8",
+      "build": "175",
+      "sha256": "6b12678404efd09b353911df60a09724d4732a25725168e77b72e5d07a35378e",
+      "passed": true,
+      "mode": "bridge",
+      "scope": "protocol menu and JFR",
+      "evidence": "verification/v0.8/servers/leaf-1.21.8.json"
+    },
+    {
+      "family": "leaf",
+      "version": "26.3",
+      "build": "12",
+      "sha256": "7bf8096fa8c52cfbffba3ba12bf22d0136be69870b6fff53d30b92c25da78a25",
+      "passed": true,
+      "mode": "native",
+      "scope": "startup, console and JFR; no player acceptance",
+      "evidence": "verification/v0.8/servers/leaf-26.3.json"
+    },
+    {
+      "family": "paper",
+      "version": "26.3",
+      "build": "222",
+      "sha256": "f649771a2190214306fb0cfba22c7b2cbac5df6308b1158309593603ed07d488",
+      "passed": true,
+      "mode": "native",
+      "scope": "startup, console and JFR; no player acceptance",
+      "evidence": "verification/v0.8/servers/paper-26.3.json"
+    },
+    {
+      "family": "paper",
+      "version": "1.8.8",
+      "build": "445",
+      "sha256": "7ff6d2cec671ef0d95b3723b5c92890118fb882d73b7f8fa0a2cd31d97c55f86",
+      "passed": true,
+      "mode": "legacy",
+      "scope": "real bot menu, click, item delivery and close messages; not all Bukkit APIs",
+      "click_confirmation": "library-completed",
+      "evidence": "verification/v0.8/paper-1.8.8/result.json"
+    },
+    {
+      "family": "paper",
+      "version": "1.12.2",
+      "build": "1620",
+      "sha256": "3a2041807f492dcdc34ebb324a287414946e3e05ec3df6fd03f5b5f7d9afc210",
+      "passed": true,
+      "mode": "legacy",
+      "scope": "real bot menu, click, item delivery and close messages; not all Bukkit APIs",
+      "click_confirmation": "library-completed",
+      "evidence": "verification/v0.8/paper-1.12.2/result.json"
+    },
+    {
+      "family": "paper",
+      "version": "1.16.5",
+      "build": "794",
+      "sha256": "e67da4851d08cde378ab2b89be58849238c303351ed2482181a99c2c2b489276",
+      "passed": true,
+      "mode": "legacy",
+      "scope": "real bot menu, click, item delivery and close messages; not all Bukkit APIs",
+      "click_confirmation": "timed-out",
+      "evidence": "verification/v0.8/paper-1.16.5/result.json"
+    },
+    {
+      "family": "spigot",
+      "version": "1.8.8",
+      "build": "latest",
+      "sha256": "eab9c7035235bb56b4f0942c77b08238dec2acc13c182dce303fe501aa7923d2",
+      "passed": true,
+      "mode": "legacy",
+      "scope": "real bot menu, click, item delivery and close messages; not all Bukkit APIs",
+      "click_confirmation": "library-completed",
+      "evidence": "verification/v0.8/spigot-1.8.8/result.json"
+    },
+    {
+      "family": "craftbukkit",
+      "version": "1.8.8",
+      "build": "latest",
+      "sha256": "4257441374ceab1e31947776a5b3d581e0dde7a3ef18da977aa55fa9744f10f3",
+      "passed": true,
+      "mode": "legacy",
+      "scope": "real bot menu, click, item delivery and close messages; not all Bukkit APIs",
+      "click_confirmation": "library-completed",
+      "evidence": "verification/v0.8/craftbukkit-1.8.8/result.json"
+    }
+  ],
+  "proxy_routes": [
+    {
+      "id": "velocity-3.4.0-SNAPSHOT-to-1.8.8",
+      "passed": true
+    },
+    {
+      "id": "bungeecord-latest-to-1.8.8",
+      "passed": true
+    },
+    {
+      "id": "velocity-4.3.0-to-1.8.8",
+      "passed": true
+    },
+    {
+      "id": "velocity-3.4.0-SNAPSHOT-to-1.21.11",
+      "passed": true
+    },
+    {
+      "id": "bungeecord-latest-to-1.21.11",
+      "passed": true
+    },
+    {
+      "id": "velocity-4.3.0-to-1.21.11",
+      "passed": true
+    }
+  ],
+  "limits": [
+    "Availability cells are not execution tests; absent fork versions stay absent",
+    "26.3 actual server/JFR acceptance only; bundled bot protocols stop at 26.1",
+    "Proxy acceptance is six exact offline forwarding=none routes, not every intermediate protocol",
+    "Mock and graphical Fabric bridge remain 1.21.4; full Folia Bukkit RPC is unavailable",
+    "Java8 bridge does not generate JFR/agent measurements; tick intervals are not MSPT"
+  ]
+}

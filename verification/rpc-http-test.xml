@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.ensisdev.enslab.RpcHttpTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-10-22T19:48:19.878Z" hostname="b03360a728e2" time="0.458">
+  <properties/>
+  <testcase name="unauthorized calls never dispatch and authorized calls preserve ids()" classname="dev.ensisdev.enslab.RpcHttpTest" time="0.458"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

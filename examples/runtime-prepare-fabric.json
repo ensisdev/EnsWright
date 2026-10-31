@@ -1,0 +1,12 @@
+{
+  "action": "runtime.prepare",
+  "arguments": {
+    "family": "fabric",
+    "version": "1.21.8",
+    "loader": "0.17.2",
+    "installer": "1.1.0",
+    "cache": ".enslab-downloads",
+    "output": ".enslab-fabric-1.21.8",
+    "accept_eula": true
+  }
+}

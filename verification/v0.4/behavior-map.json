@@ -1,0 +1,532 @@
+{
+  "schema": "enslab.behavior-map/v1",
+  "nodes": [
+    {
+      "id": "dev.ensisdev.enslab.fixture.FixturePlugin.<init>()V",
+      "kind": "method",
+      "source": "FixturePlugin.kt",
+      "lines": [
+        {
+          "offset": 0,
+          "line": 14
+        }
+      ],
+      "evidence": "static-bytecode"
+    },
+    {
+      "id": "dev.ensisdev.enslab.fixture.FixturePlugin.onEnable()V",
+      "kind": "method",
+      "source": "FixturePlugin.kt",
+      "lines": [
+        {
+          "offset": 0,
+          "line": 15
+        }
+      ],
+      "evidence": "static-bytecode"
+    },
+    {
+      "id": "dev.ensisdev.enslab.fixture.FixturePlugin.onCommand(Lorg/bukkit/command/CommandSender;Lorg/bukkit/command/Command;Ljava/lang/String;[Ljava/lang/String;)Z",
+      "kind": "method",
+      "source": "FixturePlugin.kt",
+      "lines": [
+        {
+          "offset": 25,
+          "line": 17
+        },
+        {
+          "offset": 34,
+          "line": 18
+        },
+        {
+          "offset": 46,
+          "line": 19
+        },
+        {
+          "offset": 47,
+          "line": 20
+        },
+        {
+          "offset": 63,
+          "line": 19
+        },
+        {
+          "offset": 71,
+          "line": 21
+        },
+        {
+          "offset": 85,
+          "line": 22
+        },
+        {
+          "offset": 94,
+          "line": 23
+        },
+        {
+          "offset": 102,
+          "line": 22
+        },
+        {
+          "offset": 110,
+          "line": 24
+        },
+        {
+          "offset": 133,
+          "line": 25
+        },
+        {
+          "offset": 161,
+          "line": 26
+        },
+        {
+          "offset": 163,
+          "line": 28
+        },
+        {
+          "offset": 179,
+          "line": 29
+        },
+        {
+          "offset": 191,
+          "line": 30
+        },
+        {
+          "offset": 209,
+          "line": 31
+        },
+        {
+          "offset": 218,
+          "line": 32
+        },
+        {
+          "offset": 248,
+          "line": 33
+        },
+        {
+          "offset": 251,
+          "line": 30
+        },
+        {
+          "offset": 253,
+          "line": 30
+        },
+        {
+          "offset": 257,
+          "line": 34
+        },
+        {
+          "offset": 268,
+          "line": 35
+        },
+        {
+          "offset": 280,
+          "line": 36
+        }
+      ],
+      "evidence": "static-bytecode"
+    },
+    {
+      "id": "dev.ensisdev.enslab.fixture.FixturePlugin.click(Lorg/bukkit/event/inventory/InventoryClickEvent;)V",
+      "kind": "method",
+      "source": "FixturePlugin.kt",
+      "lines": [
+        {
+          "offset": 6,
+          "line": 39
+        },
+        {
+          "offset": 24,
+          "line": 40
+        },
+        {
+          "offset": 29,
+          "line": 41
+        },
+        {
+          "offset": 38,
+          "line": 42
+        },
+        {
+          "offset": 49,
+          "line": 43
+        },
+        {
+          "offset": 83,
+          "line": 45
+        }
+      ],
+      "evidence": "static-bytecode"
+    },
+    {
+      "id": "dev.ensisdev.enslab.fixture.FixturePlugin.close(Lorg/bukkit/event/inventory/InventoryCloseEvent;)V",
+      "kind": "method",
+      "source": "FixturePlugin.kt",
+      "lines": [
+        {
+          "offset": 6,
+          "line": 47
+        },
+        {
+          "offset": 35,
+          "line": 48
+        }
+      ],
+      "evidence": "static-bytecode"
+    }
+  ],
+  "edges": [
+    {
+      "from": "dev.ensisdev.enslab.fixture.FixturePlugin.<init>()V",
+      "to": "org.bukkit.plugin.java.JavaPlugin.<init>()V",
+      "kind": "invoke-site",
+      "offset": 1
+    },
+    {
+      "from": "dev.ensisdev.enslab.fixture.FixturePlugin.onEnable()V",
+      "to": "dev.ensisdev.enslab.fixture.FixturePlugin.getServer()Lorg/bukkit/Server;",
+      "kind": "invoke-site",
+      "offset": 1
+    },
+    {
+      "from": "dev.ensisdev.enslab.fixture.FixturePlugin.onEnable()V",
+      "to": "org.bukkit.Server.getPluginManager()Lorg/bukkit/plugin/PluginManager;",
+      "kind": "invoke-site",
+      "offset": 4
+    },
+    {
+      "from": "dev.ensisdev.enslab.fixture.FixturePlugin.onEnable()V",
+      "to": "org.bukkit.plugin.PluginManager.registerEvents(Lorg/bukkit/event/Listener;Lorg/bukkit/plugin/Plugin;)V",
+      "kind": "invoke-site",
+      "offset": 17
+    },
+    {
+      "from": "dev.ensisdev.enslab.fixture.FixturePlugin.onCommand(Lorg/bukkit/command/CommandSender;Lorg/bukkit/command/Command;Ljava/lang/String;[Ljava/lang/String;)Z",
+      "to": "kotlin.jvm.internal.Intrinsics.checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V",
+      "kind": "invoke-site",
+      "offset": 3
+    },
+    {
+      "from": "dev.ensisdev.enslab.fixture.FixturePlugin.onCommand(Lorg/bukkit/command/CommandSender;Lorg/bukkit/command/Command;Ljava/lang/String;[Ljava/lang/String;)Z",
+      "to": "kotlin.jvm.internal.Intrinsics.checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V",
+      "kind": "invoke-site",
+      "offset": 9
+    },
+    {
+      "from": "dev.ensisdev.enslab.fixture.FixturePlugin.onCommand(Lorg/bukkit/command/CommandSender;Lorg/bukkit/command/Command;Ljava/lang/String;[Ljava/lang/String;)Z",
+      "to": "kotlin.jvm.internal.Intrinsics.checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V",
+      "kind": "invoke-site",
+      "offset": 15
+    },
+    {
+      "from": "dev.ensisdev.enslab.fixture.FixturePlugin.onCommand(Lorg/bukkit/command/CommandSender;Lorg/bukkit/command/Command;Ljava/lang/String;[Ljava/lang/String;)Z",
+      "to": "kotlin.jvm.internal.Intrinsics.checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V",
+      "kind": "invoke-site",
+      "offset": 22
+    },
+    {
+      "from": "dev.ensisdev.enslab.fixture.FixturePlugin.onCommand(Lorg/bukkit/command/CommandSender;Lorg/bukkit/command/Command;Ljava/lang/String;[Ljava/lang/String;)Z",
+      "to": "org.bukkit.command.Command.getName()Ljava/lang/String;",
+      "kind": "invoke-site",
+      "offset": 35
+    },
+    {
+      "from": "dev.ensisdev.enslab.fixture.FixturePlugin.onCommand(Lorg/bukkit/command/CommandSender;Lorg/bukkit/command/Command;Ljava/lang/String;[Ljava/lang/String;)Z",
+      "to": "kotlin.jvm.internal.Intrinsics.areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z",
+      "kind": "invoke-site",
+      "offset": 40
+    },
+    {
+      "from": "dev.ensisdev.enslab.fixture.FixturePlugin.onCommand(Lorg/bukkit/command/CommandSender;Lorg/bukkit/command/Command;Ljava/lang/String;[Ljava/lang/String;)Z",
+      "to": "net.kyori.adventure.text.Component.text(Ljava/lang/String;)Lnet/kyori/adventure/text/TextComponent;",
+      "kind": "invoke-site",
+      "offset": 49
+    },
+    {
+      "from": "dev.ensisdev.enslab.fixture.FixturePlugin.onCommand(Lorg/bukkit/command/CommandSender;Lorg/bukkit/command/Command;Ljava/lang/String;[Ljava/lang/String;)Z",
+      "to": "net.kyori.adventure.text.Component.text(Ljava/lang/String;)Lnet/kyori/adventure/text/TextComponent;",
+      "kind": "invoke-site",
+      "offset": 57
+    },
+    {
+      "from": "dev.ensisdev.enslab.fixture.FixturePlugin.onCommand(Lorg/bukkit/command/CommandSender;Lorg/bukkit/command/Command;Ljava/lang/String;[Ljava/lang/String;)Z",
+      "to": "net.kyori.adventure.title.Title.title(Lnet/kyori/adventure/text/Component;Lnet/kyori/adventure/text/Component;)Lnet/kyori/adventure/title/Title;",
+      "kind": "invoke-site",
+      "offset": 63
+    },
+    {
+      "from": "dev.ensisdev.enslab.fixture.FixturePlugin.onCommand(Lorg/bukkit/command/CommandSender;Lorg/bukkit/command/Command;Ljava/lang/String;[Ljava/lang/String;)Z",
+      "to": "org.bukkit.command.CommandSender.showTitle(Lnet/kyori/adventure/title/Title;)V",
+      "kind": "invoke-site",
+      "offset": 66
+    },
+    {
+      "from": "dev.ensisdev.enslab.fixture.FixturePlugin.onCommand(Lorg/bukkit/command/CommandSender;Lorg/bukkit/command/Command;Ljava/lang/String;[Ljava/lang/String;)Z",
+      "to": "net.kyori.adventure.text.Component.text(Ljava/lang/String;)Lnet/kyori/adventure/text/TextComponent;",
+      "kind": "invoke-site",
+      "offset": 74
+    },
+    {
+      "from": "dev.ensisdev.enslab.fixture.FixturePlugin.onCommand(Lorg/bukkit/command/CommandSender;Lorg/bukkit/command/Command;Ljava/lang/String;[Ljava/lang/String;)Z",
+      "to": "org.bukkit.command.CommandSender.sendActionBar(Lnet/kyori/adventure/text/Component;)V",
+      "kind": "invoke-site",
+      "offset": 80
+    },
+    {
+      "from": "dev.ensisdev.enslab.fixture.FixturePlugin.onCommand(Lorg/bukkit/command/CommandSender;Lorg/bukkit/command/Command;Ljava/lang/String;[Ljava/lang/String;)Z",
+      "to": "net.kyori.adventure.text.Component.text(Ljava/lang/String;)Lnet/kyori/adventure/text/TextComponent;",
+      "kind": "invoke-site",
+      "offset": 88
+    },
+    {
+      "from": "dev.ensisdev.enslab.fixture.FixturePlugin.onCommand(Lorg/bukkit/command/CommandSender;Lorg/bukkit/command/Command;Ljava/lang/String;[Ljava/lang/String;)Z",
+      "to": "net.kyori.adventure.bossbar.BossBar.bossBar(Lnet/kyori/adventure/text/Component;FLnet/kyori/adventure/bossbar/BossBar$Color;Lnet/kyori/adventure/bossbar/BossBar$Overlay;)Lnet/kyori/adventure/bossbar/BossBar;",
+      "kind": "invoke-site",
+      "offset": 102
+    },
+    {
+      "from": "dev.ensisdev.enslab.fixture.FixturePlugin.onCommand(Lorg/bukkit/command/CommandSender;Lorg/bukkit/command/Command;Ljava/lang/String;[Ljava/lang/String;)Z",
+      "to": "org.bukkit.command.CommandSender.showBossBar(Lnet/kyori/adventure/bossbar/BossBar;)V",
+      "kind": "invoke-site",
+      "offset": 105
+    },
+    {
+      "from": "dev.ensisdev.enslab.fixture.FixturePlugin.onCommand(Lorg/bukkit/command/CommandSender;Lorg/bukkit/command/Command;Ljava/lang/String;[Ljava/lang/String;)Z",
+      "to": "org.bukkit.entity.Player.getLocation()Lorg/bukkit/Location;",
+      "kind": "invoke-site",
+      "offset": 118
+    },
+    {
+      "from": "dev.ensisdev.enslab.fixture.FixturePlugin.onCommand(Lorg/bukkit/command/CommandSender;Lorg/bukkit/command/Command;Ljava/lang/String;[Ljava/lang/String;)Z",
+      "to": "org.bukkit.entity.Player.playSound(Lorg/bukkit/Location;Lorg/bukkit/Sound;FF)V",
+      "kind": "invoke-site",
+      "offset": 128
+    },
+    {
+      "from": "dev.ensisdev.enslab.fixture.FixturePlugin.onCommand(Lorg/bukkit/command/CommandSender;Lorg/bukkit/command/Command;Ljava/lang/String;[Ljava/lang/String;)Z",
+      "to": "org.bukkit.entity.Player.getLocation()Lorg/bukkit/Location;",
+      "kind": "invoke-site",
+      "offset": 144
+    },
+    {
+      "from": "dev.ensisdev.enslab.fixture.FixturePlugin.onCommand(Lorg/bukkit/command/CommandSender;Lorg/bukkit/command/Command;Ljava/lang/String;[Ljava/lang/String;)Z",
+      "to": "org.bukkit.Location.add(DDD)Lorg/bukkit/Location;",
+      "kind": "invoke-site",
+      "offset": 152
+    },
+    {
+      "from": "dev.ensisdev.enslab.fixture.FixturePlugin.onCommand(Lorg/bukkit/command/CommandSender;Lorg/bukkit/command/Command;Ljava/lang/String;[Ljava/lang/String;)Z",
+      "to": "org.bukkit.entity.Player.spawnParticle(Lorg/bukkit/Particle;Lorg/bukkit/Location;I)V",
+      "kind": "invoke-site",
+      "offset": 156
+    },
+    {
+      "from": "dev.ensisdev.enslab.fixture.FixturePlugin.onCommand(Lorg/bukkit/command/CommandSender;Lorg/bukkit/command/Command;Ljava/lang/String;[Ljava/lang/String;)Z",
+      "to": "org.bukkit.Bukkit.createInventory(Lorg/bukkit/inventory/InventoryHolder;ILjava/lang/String;)Lorg/bukkit/inventory/Inventory;",
+      "kind": "invoke-site",
+      "offset": 168
+    },
+    {
+      "from": "dev.ensisdev.enslab.fixture.FixturePlugin.onCommand(Lorg/bukkit/command/CommandSender;Lorg/bukkit/command/Command;Ljava/lang/String;[Ljava/lang/String;)Z",
+      "to": "kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V",
+      "kind": "invoke-site",
+      "offset": 174
+    },
+    {
+      "from": "dev.ensisdev.enslab.fixture.FixturePlugin.onCommand(Lorg/bukkit/command/CommandSender;Lorg/bukkit/command/Command;Ljava/lang/String;[Ljava/lang/String;)Z",
+      "to": "org.bukkit.inventory.ItemStack.<init>(Lorg/bukkit/Material;)V",
+      "kind": "invoke-site",
+      "offset": 186
+    },
+    {
+      "from": "dev.ensisdev.enslab.fixture.FixturePlugin.onCommand(Lorg/bukkit/command/CommandSender;Lorg/bukkit/command/Command;Ljava/lang/String;[Ljava/lang/String;)Z",
+      "to": "org.bukkit.inventory.ItemStack.getItemMeta()Lorg/bukkit/inventory/meta/ItemMeta;",
+      "kind": "invoke-site",
+      "offset": 195
+    },
+    {
+      "from": "dev.ensisdev.enslab.fixture.FixturePlugin.onCommand(Lorg/bukkit/command/CommandSender;Lorg/bukkit/command/Command;Ljava/lang/String;[Ljava/lang/String;)Z",
+      "to": "org.bukkit.inventory.meta.ItemMeta.setDisplayName(Ljava/lang/String;)V",
+      "kind": "invoke-site",
+      "offset": 213
+    },
+    {
+      "from": "dev.ensisdev.enslab.fixture.FixturePlugin.onCommand(Lorg/bukkit/command/CommandSender;Lorg/bukkit/command/Command;Ljava/lang/String;[Ljava/lang/String;)Z",
+      "to": "kotlin.collections.CollectionsKt.listOf([Ljava/lang/Object;)Ljava/util/List;",
+      "kind": "invoke-site",
+      "offset": 240
+    },
+    {
+      "from": "dev.ensisdev.enslab.fixture.FixturePlugin.onCommand(Lorg/bukkit/command/CommandSender;Lorg/bukkit/command/Command;Ljava/lang/String;[Ljava/lang/String;)Z",
+      "to": "org.bukkit.inventory.meta.ItemMeta.setLore(Ljava/util/List;)V",
+      "kind": "invoke-site",
+      "offset": 243
+    },
+    {
+      "from": "dev.ensisdev.enslab.fixture.FixturePlugin.onCommand(Lorg/bukkit/command/CommandSender;Lorg/bukkit/command/Command;Ljava/lang/String;[Ljava/lang/String;)Z",
+      "to": "org.bukkit.inventory.ItemStack.setItemMeta(Lorg/bukkit/inventory/meta/ItemMeta;)Z",
+      "kind": "invoke-site",
+      "offset": 253
+    },
+    {
+      "from": "dev.ensisdev.enslab.fixture.FixturePlugin.onCommand(Lorg/bukkit/command/CommandSender;Lorg/bukkit/command/Command;Ljava/lang/String;[Ljava/lang/String;)Z",
+      "to": "org.bukkit.inventory.Inventory.setItem(ILorg/bukkit/inventory/ItemStack;)V",
+      "kind": "invoke-site",
+      "offset": 263
+    },
+    {
+      "from": "dev.ensisdev.enslab.fixture.FixturePlugin.onCommand(Lorg/bukkit/command/CommandSender;Lorg/bukkit/command/Command;Ljava/lang/String;[Ljava/lang/String;)Z",
+      "to": "org.bukkit.entity.Player.openInventory(Lorg/bukkit/inventory/Inventory;)Lorg/bukkit/inventory/InventoryView;",
+      "kind": "invoke-site",
+      "offset": 274
+    },
+    {
+      "from": "dev.ensisdev.enslab.fixture.FixturePlugin.click(Lorg/bukkit/event/inventory/InventoryClickEvent;)V",
+      "to": "kotlin.jvm.internal.Intrinsics.checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V",
+      "kind": "invoke-site",
+      "offset": 3
+    },
+    {
+      "from": "dev.ensisdev.enslab.fixture.FixturePlugin.click(Lorg/bukkit/event/inventory/InventoryClickEvent;)V",
+      "to": "org.bukkit.event.inventory.InventoryClickEvent.getView()Lorg/bukkit/inventory/InventoryView;",
+      "kind": "invoke-site",
+      "offset": 7
+    },
+    {
+      "from": "dev.ensisdev.enslab.fixture.FixturePlugin.click(Lorg/bukkit/event/inventory/InventoryClickEvent;)V",
+      "to": "org.bukkit.inventory.InventoryView.getTitle()Ljava/lang/String;",
+      "kind": "invoke-site",
+      "offset": 10
+    },
+    {
+      "from": "dev.ensisdev.enslab.fixture.FixturePlugin.click(Lorg/bukkit/event/inventory/InventoryClickEvent;)V",
+      "to": "kotlin.jvm.internal.Intrinsics.areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z",
+      "kind": "invoke-site",
+      "offset": 17
+    },
+    {
+      "from": "dev.ensisdev.enslab.fixture.FixturePlugin.click(Lorg/bukkit/event/inventory/InventoryClickEvent;)V",
+      "to": "org.bukkit.event.inventory.InventoryClickEvent.setCancelled(Z)V",
+      "kind": "invoke-site",
+      "offset": 26
+    },
+    {
+      "from": "dev.ensisdev.enslab.fixture.FixturePlugin.click(Lorg/bukkit/event/inventory/InventoryClickEvent;)V",
+      "to": "org.bukkit.event.inventory.InventoryClickEvent.getRawSlot()I",
+      "kind": "invoke-site",
+      "offset": 30
+    },
+    {
+      "from": "dev.ensisdev.enslab.fixture.FixturePlugin.click(Lorg/bukkit/event/inventory/InventoryClickEvent;)V",
+      "to": "org.bukkit.event.inventory.InventoryClickEvent.getWhoClicked()Lorg/bukkit/entity/HumanEntity;",
+      "kind": "invoke-site",
+      "offset": 39
+    },
+    {
+      "from": "dev.ensisdev.enslab.fixture.FixturePlugin.click(Lorg/bukkit/event/inventory/InventoryClickEvent;)V",
+      "to": "org.bukkit.entity.HumanEntity.sendMessage(Ljava/lang/String;)V",
+      "kind": "invoke-site",
+      "offset": 44
+    },
+    {
+      "from": "dev.ensisdev.enslab.fixture.FixturePlugin.click(Lorg/bukkit/event/inventory/InventoryClickEvent;)V",
+      "to": "org.bukkit.event.inventory.InventoryClickEvent.getWhoClicked()Lorg/bukkit/entity/HumanEntity;",
+      "kind": "invoke-site",
+      "offset": 50
+    },
+    {
+      "from": "dev.ensisdev.enslab.fixture.FixturePlugin.click(Lorg/bukkit/event/inventory/InventoryClickEvent;)V",
+      "to": "org.bukkit.entity.HumanEntity.getInventory()Lorg/bukkit/inventory/PlayerInventory;",
+      "kind": "invoke-site",
+      "offset": 53
+    },
+    {
+      "from": "dev.ensisdev.enslab.fixture.FixturePlugin.click(Lorg/bukkit/event/inventory/InventoryClickEvent;)V",
+      "to": "org.bukkit.inventory.ItemStack.<init>(Lorg/bukkit/Material;)V",
+      "kind": "invoke-site",
+      "offset": 72
+    },
+    {
+      "from": "dev.ensisdev.enslab.fixture.FixturePlugin.click(Lorg/bukkit/event/inventory/InventoryClickEvent;)V",
+      "to": "org.bukkit.inventory.PlayerInventory.addItem([Lorg/bukkit/inventory/ItemStack;)Ljava/util/HashMap;",
+      "kind": "invoke-site",
+      "offset": 77
+    },
+    {
+      "from": "dev.ensisdev.enslab.fixture.FixturePlugin.close(Lorg/bukkit/event/inventory/InventoryCloseEvent;)V",
+      "to": "kotlin.jvm.internal.Intrinsics.checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V",
+      "kind": "invoke-site",
+      "offset": 3
+    },
+    {
+      "from": "dev.ensisdev.enslab.fixture.FixturePlugin.close(Lorg/bukkit/event/inventory/InventoryCloseEvent;)V",
+      "to": "org.bukkit.event.inventory.InventoryCloseEvent.getView()Lorg/bukkit/inventory/InventoryView;",
+      "kind": "invoke-site",
+      "offset": 7
+    },
+    {
+      "from": "dev.ensisdev.enslab.fixture.FixturePlugin.close(Lorg/bukkit/event/inventory/InventoryCloseEvent;)V",
+      "to": "org.bukkit.inventory.InventoryView.getTitle()Ljava/lang/String;",
+      "kind": "invoke-site",
+      "offset": 10
+    },
+    {
+      "from": "dev.ensisdev.enslab.fixture.FixturePlugin.close(Lorg/bukkit/event/inventory/InventoryCloseEvent;)V",
+      "to": "kotlin.jvm.internal.Intrinsics.areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z",
+      "kind": "invoke-site",
+      "offset": 17
+    },
+    {
+      "from": "dev.ensisdev.enslab.fixture.FixturePlugin.close(Lorg/bukkit/event/inventory/InventoryCloseEvent;)V",
+      "to": "org.bukkit.event.inventory.InventoryCloseEvent.getPlayer()Lorg/bukkit/entity/HumanEntity;",
+      "kind": "invoke-site",
+      "offset": 24
+    },
+    {
+      "from": "dev.ensisdev.enslab.fixture.FixturePlugin.close(Lorg/bukkit/event/inventory/InventoryCloseEvent;)V",
+      "to": "org.bukkit.entity.HumanEntity.sendMessage(Ljava/lang/String;)V",
+      "kind": "invoke-site",
+      "offset": 30
+    }
+  ],
+  "hints": [
+    {
+      "path": "main/kotlin/dev/ensisdev/enslab/fixture/FixturePlugin.kt",
+      "line": 35,
+      "kind": "player-output",
+      "text": "sender.openInventory(inventory)",
+      "evidence": "lexical-hint"
+    },
+    {
+      "path": "main/kotlin/dev/ensisdev/enslab/fixture/FixturePlugin.kt",
+      "line": 38,
+      "kind": "listener",
+      "text": "@EventHandler fun click(event: InventoryClickEvent) {",
+      "evidence": "lexical-hint"
+    },
+    {
+      "path": "main/kotlin/dev/ensisdev/enslab/fixture/FixturePlugin.kt",
+      "line": 42,
+      "kind": "player-output",
+      "text": "event.whoClicked.sendMessage(\"Purchase accepted\")",
+      "evidence": "lexical-hint"
+    },
+    {
+      "path": "main/kotlin/dev/ensisdev/enslab/fixture/FixturePlugin.kt",
+      "line": 46,
+      "kind": "listener",
+      "text": "@EventHandler fun close(event: InventoryCloseEvent) {",
+      "evidence": "lexical-hint"
+    },
+    {
+      "path": "main/kotlin/dev/ensisdev/enslab/fixture/FixturePlugin.kt",
+      "line": 47,
+      "kind": "player-output",
+      "text": "if (event.view.title == \"EnsLab Market\") event.player.sendMessage(\"Market closed\")",
+      "evidence": "lexical-hint"
+    }
+  ],
+  "limits": [
+    "Static invoke sites do not prove runtime dispatch",
+    "Source patterns are lexical hints; comments and strings may match"
+  ]
+}

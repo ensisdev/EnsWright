@@ -1,0 +1,616 @@
+{
+  "schema": "enslab.report/v1",
+  "session": "20261022-122823-ce0c9eb7",
+  "backend": "bot",
+  "remote": {
+    "backend": "bot",
+    "players": [
+      "EnsLabBot"
+    ],
+    "journal": [
+      {
+        "seq": 1,
+        "scenario": "interactive",
+        "source": "protocol-bot",
+        "type": "message",
+        "data": {
+          "player": "EnsLabBot",
+          "text": "EnsLabBot joined the game"
+        }
+      },
+      {
+        "seq": 2,
+        "scenario": "interactive",
+        "source": "protocol-bot",
+        "type": "inventory.open",
+        "data": {
+          "player": "EnsLabBot",
+          "inventory": {
+            "title": "{\"type\":\"string\",\"value\":\"EnsLab Market\"}",
+            "size": 63,
+            "source": "protocol-bot",
+            "windowId": 1,
+            "items": [
+              {
+                "slot": 13,
+                "material": "diamond_sword",
+                "amount": 1,
+                "name": {
+                  "type": "compound",
+                  "value": {
+                    "extra": {
+                      "type": "list",
+                      "value": {
+                        "type": "string",
+                        "value": [
+                          "Special Sword"
+                        ]
+                      }
+                    },
+                    "text": {
+                      "type": "string",
+                      "value": ""
+                    }
+                  }
+                },
+                "components": [
+                  {
+                    "type": "custom_name",
+                    "data": {
+                      "type": "compound",
+                      "value": {
+                        "extra": {
+                          "type": "list",
+                          "value": {
+                            "type": "string",
+                            "value": [
+                              "Special Sword"
+                            ]
+                          }
+                        },
+                        "text": {
+                          "type": "string",
+                          "value": ""
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "type": "lore",
+                    "data": [
+                      {
+                        "type": "compound",
+                        "value": {
+                          "extra": {
+                            "type": "list",
+                            "value": {
+                              "type": "string",
+                              "value": [
+                                "Price: 1000"
+                              ]
+                            }
+                          },
+                          "text": {
+                            "type": "string",
+                            "value": ""
+                          }
+                        }
+                      },
+                      {
+                        "type": "compound",
+                        "value": {
+                          "extra": {
+                            "type": "list",
+                            "value": {
+                              "type": "string",
+                              "value": [
+                                "Click to purchase"
+                              ]
+                            }
+                          },
+                          "text": {
+                            "type": "string",
+                            "value": ""
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "slotScope": "full protocol window including player inventory"
+          }
+        }
+      },
+      {
+        "seq": 3,
+        "scenario": "interactive",
+        "source": "protocol-bot",
+        "type": "inventory.close",
+        "data": {
+          "player": "EnsLabBot"
+        }
+      },
+      {
+        "seq": 4,
+        "scenario": "interactive",
+        "source": "protocol-bot",
+        "type": "message",
+        "data": {
+          "player": "EnsLabBot",
+          "text": "Purchase accepted"
+        }
+      },
+      {
+        "seq": 5,
+        "scenario": "interactive",
+        "source": "protocol-bot",
+        "type": "message",
+        "data": {
+          "player": "EnsLabBot",
+          "text": "Market closed"
+        }
+      }
+    ]
+  },
+  "calls": [
+    {
+      "seq": 1,
+      "scenario": "interactive",
+      "backend": "bot",
+      "method": "capabilities",
+      "params": {},
+      "ok": true,
+      "result": {
+        "backend": "bot",
+        "operations": [
+          "capabilities",
+          "scenario.begin",
+          "bot.create",
+          "bot.disconnect",
+          "player.list",
+          "player.command",
+          "player.messages",
+          "player.state",
+          "inventory.snapshot",
+          "inventory.click",
+          "inventory.close",
+          "player.look",
+          "player.move",
+          "events",
+          "report"
+        ],
+        "limits": [
+          "No visual rendering or resource-pack fidelity",
+          "Local lab connections only"
+        ]
+      },
+      "controller_elapsed_ns": 409163479
+    },
+    {
+      "seq": 2,
+      "scenario": "interactive",
+      "backend": "bot",
+      "method": "bot.create",
+      "params": {
+        "name": "EnsLabBot",
+        "port": 25587
+      },
+      "ok": true,
+      "result": {
+        "name": "EnsLabBot",
+        "connected": true
+      },
+      "controller_elapsed_ns": 682766790
+    },
+    {
+      "seq": 3,
+      "scenario": "interactive",
+      "backend": "bot",
+      "method": "player.command",
+      "params": {
+        "player": "EnsLabBot",
+        "command": "labmenu"
+      },
+      "ok": true,
+      "result": {
+        "sent": true
+      },
+      "controller_elapsed_ns": 3110930
+    },
+    {
+      "seq": 4,
+      "scenario": "interactive",
+      "backend": "bot",
+      "method": "inventory.snapshot",
+      "params": {
+        "player": "EnsLabBot"
+      },
+      "ok": true,
+      "result": {
+        "title": "\"\"",
+        "size": 46,
+        "source": "protocol-bot",
+        "windowId": 0,
+        "items": [],
+        "slotScope": "full protocol window including player inventory"
+      },
+      "controller_elapsed_ns": 2382822
+    },
+    {
+      "seq": 5,
+      "scenario": "interactive",
+      "backend": "bot",
+      "method": "inventory.snapshot",
+      "params": {
+        "player": "EnsLabBot"
+      },
+      "ok": true,
+      "result": {
+        "title": "\"\"",
+        "size": 46,
+        "source": "protocol-bot",
+        "windowId": 0,
+        "items": [],
+        "slotScope": "full protocol window including player inventory"
+      },
+      "controller_elapsed_ns": 987922
+    },
+    {
+      "seq": 6,
+      "scenario": "interactive",
+      "backend": "bot",
+      "method": "inventory.snapshot",
+      "params": {
+        "player": "EnsLabBot"
+      },
+      "ok": true,
+      "result": {
+        "title": "\"\"",
+        "size": 46,
+        "source": "protocol-bot",
+        "windowId": 0,
+        "items": [],
+        "slotScope": "full protocol window including player inventory"
+      },
+      "controller_elapsed_ns": 711306
+    },
+    {
+      "seq": 7,
+      "scenario": "interactive",
+      "backend": "bot",
+      "method": "inventory.snapshot",
+      "params": {
+        "player": "EnsLabBot"
+      },
+      "ok": true,
+      "result": {
+        "title": "{\"type\":\"string\",\"value\":\"EnsLab Market\"}",
+        "size": 63,
+        "source": "protocol-bot",
+        "windowId": 1,
+        "items": [
+          {
+            "slot": 13,
+            "material": "diamond_sword",
+            "amount": 1,
+            "name": {
+              "type": "compound",
+              "value": {
+                "extra": {
+                  "type": "list",
+                  "value": {
+                    "type": "string",
+                    "value": [
+                      "Special Sword"
+                    ]
+                  }
+                },
+                "text": {
+                  "type": "string",
+                  "value": ""
+                }
+              }
+            },
+            "components": [
+              {
+                "type": "custom_name",
+                "data": {
+                  "type": "compound",
+                  "value": {
+                    "extra": {
+                      "type": "list",
+                      "value": {
+                        "type": "string",
+                        "value": [
+                          "Special Sword"
+                        ]
+                      }
+                    },
+                    "text": {
+                      "type": "string",
+                      "value": ""
+                    }
+                  }
+                }
+              },
+              {
+                "type": "lore",
+                "data": [
+                  {
+                    "type": "compound",
+                    "value": {
+                      "extra": {
+                        "type": "list",
+                        "value": {
+                          "type": "string",
+                          "value": [
+                            "Price: 1000"
+                          ]
+                        }
+                      },
+                      "text": {
+                        "type": "string",
+                        "value": ""
+                      }
+                    }
+                  },
+                  {
+                    "type": "compound",
+                    "value": {
+                      "extra": {
+                        "type": "list",
+                        "value": {
+                          "type": "string",
+                          "value": [
+                            "Click to purchase"
+                          ]
+                        }
+                      },
+                      "text": {
+                        "type": "string",
+                        "value": ""
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "slotScope": "full protocol window including player inventory"
+      },
+      "controller_elapsed_ns": 1838247
+    },
+    {
+      "seq": 8,
+      "scenario": "interactive",
+      "backend": "bot",
+      "method": "inventory.click",
+      "params": {
+        "player": "EnsLabBot",
+        "slot": 13
+      },
+      "ok": true,
+      "result": {
+        "sent": true
+      },
+      "controller_elapsed_ns": 14281015
+    },
+    {
+      "seq": 9,
+      "scenario": "interactive",
+      "backend": "bot",
+      "method": "inventory.close",
+      "params": {
+        "player": "EnsLabBot"
+      },
+      "ok": true,
+      "result": true,
+      "controller_elapsed_ns": 1545611
+    },
+    {
+      "seq": 10,
+      "scenario": "interactive",
+      "backend": "bot",
+      "method": "player.messages",
+      "params": {
+        "player": "EnsLabBot"
+      },
+      "ok": true,
+      "result": [
+        "EnsLabBot joined the game"
+      ],
+      "controller_elapsed_ns": 245438
+    },
+    {
+      "seq": 11,
+      "scenario": "interactive",
+      "backend": "bot",
+      "method": "player.messages",
+      "params": {
+        "player": "EnsLabBot"
+      },
+      "ok": true,
+      "result": [
+        "Purchase accepted",
+        "Market closed"
+      ],
+      "controller_elapsed_ns": 348560
+    },
+    {
+      "seq": 12,
+      "scenario": "interactive",
+      "backend": "bot",
+      "method": "report",
+      "params": {},
+      "ok": true,
+      "result": {
+        "backend": "bot",
+        "players": [
+          "EnsLabBot"
+        ],
+        "journal": [
+          {
+            "seq": 1,
+            "scenario": "interactive",
+            "source": "protocol-bot",
+            "type": "message",
+            "data": {
+              "player": "EnsLabBot",
+              "text": "EnsLabBot joined the game"
+            }
+          },
+          {
+            "seq": 2,
+            "scenario": "interactive",
+            "source": "protocol-bot",
+            "type": "inventory.open",
+            "data": {
+              "player": "EnsLabBot",
+              "inventory": {
+                "title": "{\"type\":\"string\",\"value\":\"EnsLab Market\"}",
+                "size": 63,
+                "source": "protocol-bot",
+                "windowId": 1,
+                "items": [
+                  {
+                    "slot": 13,
+                    "material": "diamond_sword",
+                    "amount": 1,
+                    "name": {
+                      "type": "compound",
+                      "value": {
+                        "extra": {
+                          "type": "list",
+                          "value": {
+                            "type": "string",
+                            "value": [
+                              "Special Sword"
+                            ]
+                          }
+                        },
+                        "text": {
+                          "type": "string",
+                          "value": ""
+                        }
+                      }
+                    },
+                    "components": [
+                      {
+                        "type": "custom_name",
+                        "data": {
+                          "type": "compound",
+                          "value": {
+                            "extra": {
+                              "type": "list",
+                              "value": {
+                                "type": "string",
+                                "value": [
+                                  "Special Sword"
+                                ]
+                              }
+                            },
+                            "text": {
+                              "type": "string",
+                              "value": ""
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "type": "lore",
+                        "data": [
+                          {
+                            "type": "compound",
+                            "value": {
+                              "extra": {
+                                "type": "list",
+                                "value": {
+                                  "type": "string",
+                                  "value": [
+                                    "Price: 1000"
+                                  ]
+                                }
+                              },
+                              "text": {
+                                "type": "string",
+                                "value": ""
+                              }
+                            }
+                          },
+                          {
+                            "type": "compound",
+                            "value": {
+                              "extra": {
+                                "type": "list",
+                                "value": {
+                                  "type": "string",
+                                  "value": [
+                                    "Click to purchase"
+                                  ]
+                                }
+                              },
+                              "text": {
+                                "type": "string",
+                                "value": ""
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "slotScope": "full protocol window including player inventory"
+              }
+            }
+          },
+          {
+            "seq": 3,
+            "scenario": "interactive",
+            "source": "protocol-bot",
+            "type": "inventory.close",
+            "data": {
+              "player": "EnsLabBot"
+            }
+          },
+          {
+            "seq": 4,
+            "scenario": "interactive",
+            "source": "protocol-bot",
+            "type": "message",
+            "data": {
+              "player": "EnsLabBot",
+              "text": "Purchase accepted"
+            }
+          },
+          {
+            "seq": 5,
+            "scenario": "interactive",
+            "source": "protocol-bot",
+            "type": "message",
+            "data": {
+              "player": "EnsLabBot",
+              "text": "Market closed"
+            }
+          }
+        ]
+      },
+      "controller_elapsed_ns": 869381
+    }
+  ],
+  "logs": [],
+  "notes": [
+    "Controller elapsed time includes transport; it is not a method benchmark.",
+    "Unsupported operations are failures, never successful simulations."
+  ],
+  "clients": [],
+  "artifacts": [
+    {
+      "path": "controller.jsonl",
+      "bytes": 5780
+    }
+  ]
+}

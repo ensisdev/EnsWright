@@ -1,0 +1,96 @@
+{
+  "passed": true,
+  "runs": [
+    {
+      "cycle": 0,
+      "faulty": false,
+      "checks": [
+        "menu",
+        "purchase-correct",
+        "close",
+        "permission",
+        "persistence",
+        "scheduler",
+        "tab-command",
+        "workload"
+      ],
+      "passed": true
+    },
+    {
+      "cycle": 0,
+      "faulty": true,
+      "checks": [
+        "menu",
+        "fault-detected",
+        "close",
+        "permission",
+        "persistence",
+        "scheduler",
+        "tab-command",
+        "workload"
+      ],
+      "passed": true
+    },
+    {
+      "cycle": 1,
+      "faulty": false,
+      "checks": [
+        "menu",
+        "purchase-correct",
+        "close",
+        "permission",
+        "persistence",
+        "scheduler",
+        "tab-command",
+        "workload"
+      ],
+      "passed": true
+    },
+    {
+      "cycle": 1,
+      "faulty": true,
+      "checks": [
+        "menu",
+        "fault-detected",
+        "close",
+        "permission",
+        "persistence",
+        "scheduler",
+        "tab-command",
+        "workload"
+      ],
+      "passed": true
+    },
+    {
+      "cycle": 2,
+      "faulty": false,
+      "checks": [
+        "menu",
+        "purchase-correct",
+        "close",
+        "permission",
+        "persistence",
+        "scheduler",
+        "tab-command",
+        "workload"
+      ],
+      "passed": true
+    },
+    {
+      "cycle": 2,
+      "faulty": true,
+      "checks": [
+        "menu",
+        "fault-detected",
+        "close",
+        "permission",
+        "persistence",
+        "scheduler",
+        "tab-command",
+        "workload"
+      ],
+      "passed": true
+    }
+  ],
+  "scope": "MockBukkit 1.21.4; real-server/client/Folia not certified by this run"
+}

@@ -1,0 +1,17 @@
+{
+  "schema": "enslab.workbench-acceptance/v1",
+  "passed": true,
+  "mcp_tools": 23,
+  "workbench_actions": 60,
+  "heap_objects": 79518,
+  "checks": [
+    "real Kotlin JAR invoke-site analysis",
+    "real JVM HPROF root chain",
+    "experiment provenance",
+    "MCP catalog and bytecode execution"
+  ],
+  "limits": [
+    "Heap fixture runs Java 17 source launcher; it is not Paper",
+    "No new Paper/Fabric/Folia or OCI-container acceptance in this host"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "version": "0.5.0",
+  "selected_python_tests": 124,
+  "passed": true,
+  "profiler_actions": 28,
+  "mcp_tools": 24,
+  "acceptance": "acceptance/result.json",
+  "game_runtime_tests_rerun": false,
+  "browser_render_tested": false,
+  "limits": [
+    "JDK21 runtime integration tests were not rerun on this JDK17 host",
+    "Historical Paper evidence was reanalyzed, not a new Paper/Fabric/Folia run",
+    "Custom event fixtures do not validate automatic production Minecraft hooks"
+  ]
+}

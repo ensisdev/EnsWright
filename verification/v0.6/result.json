@@ -1,0 +1,47 @@
+{
+  "version": "0.6.0",
+  "passed": true,
+  "python_tests": 138,
+  "skipped": 0,
+  "profiler_actions": 37,
+  "mcp_tools": 24,
+  "agent_sha256": "6f726eb3f8b4d980660bd9715c8f918135c9a61ae75d4ddd10b60e40eb658906",
+  "acceptance": {
+    "paper": [
+      "1.21.4-232 fixture menu + listener/task/packet/world",
+      "1.21.11-132 fixture menu + listener/task/packet/world"
+    ],
+    "folia": "1.21.11 agent-only process/bot/region/packet",
+    "libraries": [
+      "H2 2.3.232",
+      "Caffeine 3.2.3"
+    ],
+    "browser": {
+      "passed": true,
+      "views": 13,
+      "modes": [
+        "authenticated-loopback",
+        "offline-file"
+      ],
+      "desktop": true,
+      "mobile": true,
+      "annotation": true,
+      "console_errors": []
+    },
+    "hooks": [
+      "normal loader",
+      "isolated loader",
+      "bounded events",
+      "checkpoint fallback",
+      "status replacement gap",
+      "legacy tracing"
+    ]
+  },
+  "limits": [
+    "No ownership-aware Folia Bukkit/reflection bridge",
+    "No bundled MockBukkit 1.21.11 runtime",
+    "No exact Canvas build acceptance",
+    "No new graphical Fabric game client run; Xvfb unavailable and package setup blocked by setgroups restrictions",
+    "JFR rolling window and pre-shutdown checkpoint scope are explicit in profiles"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schema": "enslab.hook-plan/v1",
+  "jvm_options": [
+    "-javaagent:/workspace/scratch/d89925f3354d/enslab/dist/EnsLab-Agent.jar=enslab.disabled.",
+    "-Denslab.trace.enabled=false",
+    "-Denslab.hooks=jdbc,cache,listener,task,packet,world",
+    "-Denslab.hooks.maxEvents=200000",
+    "-Denslab.hooks.jfr=/workspace/scratch/d89925f3354d/enslab/.enslab/automatic-hooks/hooks.jfr",
+    "-Denslab.hooks.status=/workspace/scratch/d89925f3354d/enslab/.enslab/automatic-hooks/hooks-status.json",
+    "-Denslab.trace.file=/workspace/scratch/d89925f3354d/enslab/.enslab/automatic-hooks/method-trace.jsonl"
+  ],
+  "output": "/workspace/scratch/d89925f3354d/enslab/.enslab/automatic-hooks",
+  "categories": {
+    "jdbc": "Outermost Statement.execute* wall duration; SQL/bind values are not collected",
+    "cache": "getIfPresent null/non-null hits; loading get/bulk/async hit ratios are not inferred",
+    "listener": "RegisteredListener.callEvent dispatch including cancelled/filtered dispatch overhead",
+    "task": "CraftTask.run and ScheduledTask implementation run bodies; unsupported internal entry points remain unmatched",
+    "packet": "Mojang-named PacketEncoder/Decoder codec bytes; excludes unseen framing/encryption and player identity",
+    "world": "Mojang-named ServerLevel.tick body; not all entity/chunk costs"
+  },
+  "retention": "Rolling JFR at most 64MiB / 5min; shutdown status records lifetime counters",
+  "limits": [
+    "Install at JVM startup; does not attach or retransform already loaded classes",
+    "The hooks do not require the Paper bridge or execute Bukkit world calls",
+    "Transformation receipts and runtime observations are separate; no server-version compatibility is implied"
+  ]
+}

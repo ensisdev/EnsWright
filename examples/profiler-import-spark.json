@@ -1,0 +1,7 @@
+{
+  "action": "import",
+  "arguments": {
+    "kind": "spark",
+    "path": "verification/game/profile.sparkprofile"
+  }
+}

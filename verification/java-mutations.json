@@ -1,0 +1,42 @@
+{
+  "schema": "enslab.mutations/v1",
+  "results": [
+    {
+      "name": "baseline",
+      "test": {
+        "argv": [
+          "/tmp/enslab-tools/jdk-21.0.13+9/bin/java",
+          "-cp",
+          "build/libs/experiment.jar",
+          "dev.ensisdev.enslab.example.BehaviorCheck"
+        ],
+        "exit_code": 0,
+        "timeout": false,
+        "elapsed_seconds": 0.06491913500030932,
+        "log": "/tmp/enslab-validation/java-mutations/mutation-0/test.log"
+      },
+      "status": "passed"
+    },
+    {
+      "name": "wrong-total",
+      "test": {
+        "argv": [
+          "/tmp/enslab-tools/jdk-21.0.13+9/bin/java",
+          "-cp",
+          "build/libs/experiment.jar",
+          "dev.ensisdev.enslab.example.BehaviorCheck"
+        ],
+        "exit_code": 1,
+        "timeout": false,
+        "elapsed_seconds": 0.11491025700070168,
+        "log": "/tmp/enslab-validation/java-mutations/mutation-1/test.log"
+      },
+      "status": "killed"
+    }
+  ],
+  "score": 1.0,
+  "limits": [
+    "Explicit source mutations, not full PIT/Kotlin compiler-aware mutation coverage",
+    "Invalid and timed-out mutants do not count as killed"
+  ]
+}

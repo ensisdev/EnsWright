@@ -1,0 +1,4 @@
+pluginManagement { repositories { gradlePluginPortal(); mavenCentral(); maven("https://maven.fabricmc.net/") } }
+rootProject.name = "EnsLab"
+include("bridge-core", "mock-runtime", "paper-bridge", "fixture-plugin", "jvm-agent", "benchmark", "method-runtime")
+if (providers.gradleProperty("withClient").orNull == "true") include("client-bridge")

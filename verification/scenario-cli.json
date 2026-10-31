@@ -1,0 +1,99 @@
+{
+  "name": "market-purchase-and-close",
+  "passed": true,
+  "steps": [
+    {
+      "step": 0,
+      "ok": true,
+      "result": {
+        "name": "EnsisDev",
+        "uuid": "4f7e4c68-7cfd-4738-b44d-ee7cce180bf4"
+      }
+    },
+    {
+      "step": 1,
+      "ok": true,
+      "result": true
+    },
+    {
+      "step": 2,
+      "ok": true,
+      "result": {
+        "title": "EnsLab Market",
+        "type": "CHEST",
+        "size": 27,
+        "items": [
+          {
+            "slot": 13,
+            "material": "DIAMOND_SWORD",
+            "amount": 1,
+            "name": "Special Sword",
+            "nameComponent": "\"Special Sword\"",
+            "lore": [
+              "Price: 1000",
+              "Click to purchase"
+            ],
+            "loreComponents": [
+              "\"Price: 1000\"",
+              "\"Click to purchase\""
+            ],
+            "enchantments": {},
+            "pdcKeys": []
+          }
+        ],
+        "playerItems": [],
+        "source": "mock"
+      }
+    },
+    {
+      "step": 3,
+      "ok": true,
+      "result": {
+        "passed": true
+      }
+    },
+    {
+      "step": 4,
+      "ok": true,
+      "result": {
+        "passed": true
+      }
+    },
+    {
+      "step": 5,
+      "ok": true,
+      "result": {
+        "cancelled": true,
+        "fidelity": "event-dispatch-only"
+      }
+    },
+    {
+      "step": 6,
+      "ok": true,
+      "result": true
+    },
+    {
+      "step": 7,
+      "ok": true,
+      "result": [
+        "Purchase accepted",
+        "Market closed"
+      ]
+    },
+    {
+      "step": 8,
+      "ok": true,
+      "result": {
+        "passed": true
+      }
+    },
+    {
+      "step": 9,
+      "ok": true,
+      "result": {
+        "passed": true
+      }
+    }
+  ],
+  "evidence": "/workspace/scratch/d89925f3354d/enslab/.enslab/20261022-121142-beccf9c4"
+}

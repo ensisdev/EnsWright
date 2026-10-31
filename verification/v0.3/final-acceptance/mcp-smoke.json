@@ -1,0 +1,484 @@
+[
+  {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": {
+      "protocolVersion": "2024-11-05",
+      "capabilities": {
+        "tools": {}
+      },
+      "serverInfo": {
+        "name": "EnsLab",
+        "version": "0.3.0"
+      }
+    }
+  },
+  {
+    "jsonrpc": "2.0",
+    "id": 2,
+    "result": {
+      "tools": [
+        {
+          "name": "enslab_inspect",
+          "description": "Inspect a local JAR without running it",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "path"
+            ]
+          }
+        },
+        {
+          "name": "enslab_start",
+          "description": "Start an owned mock or Paper session",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "backend": {
+                "enum": [
+                  "mock",
+                  "paper",
+                  "method",
+                  "bots"
+                ]
+              },
+              "options": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "backend",
+              "options"
+            ]
+          }
+        },
+        {
+          "name": "enslab_call",
+          "description": "Execute an operation; first query capabilities. Unsupported means unsupported.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "session": {
+                "type": "string"
+              },
+              "method": {
+                "type": "string"
+              },
+              "params": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "session",
+              "method"
+            ]
+          }
+        },
+        {
+          "name": "enslab_client",
+          "description": "Launch a preconfigured Fabric client with EnsLab client mod; returns child session id",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "session": {
+                "type": "string"
+              },
+              "argv": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "cwd": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "session",
+              "argv"
+            ]
+          }
+        },
+        {
+          "name": "enslab_report",
+          "description": "Collect server/client evidence and persist JSON/HTML",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "session": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "session"
+            ]
+          }
+        },
+        {
+          "name": "enslab_stop",
+          "description": "Save evidence and stop owned processes",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "session": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "session"
+            ]
+          }
+        },
+        {
+          "name": "enslab_profiles",
+          "description": "List verified, unverified and unsupported runtime profiles",
+          "inputSchema": {
+            "type": "object",
+            "properties": {},
+            "required": []
+          }
+        },
+        {
+          "name": "enslab_model",
+          "description": "Stateful ledger oracle with exact expected deltas; explicit observations required",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "session": {
+                "type": "string"
+              },
+              "plan": {
+                "type": "object"
+              },
+              "targets": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "session",
+              "plan"
+            ]
+          }
+        },
+        {
+          "name": "enslab_matrix",
+          "description": "Run plugin combinations in separate mock/Paper JVMs",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "plan": {
+                "type": "object"
+              },
+              "output": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "plan",
+              "output"
+            ]
+          }
+        },
+        {
+          "name": "enslab_bisect",
+          "description": "Find a first-parent regression in exported Git snapshots; no checkout",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "plan": {
+                "type": "object"
+              },
+              "output": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "plan",
+              "output"
+            ]
+          }
+        },
+        {
+          "name": "enslab_soak",
+          "description": "Run bounded repeated workloads, record trends and explicit budgets",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "session": {
+                "type": "string"
+              },
+              "plan": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "session",
+              "plan"
+            ]
+          }
+        },
+        {
+          "name": "enslab_visual_matrix",
+          "description": "Isolated Fabric GUI/language/resource-pack variants and baseline comparison",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "session": {
+                "type": "string"
+              },
+              "plan": {
+                "type": "object"
+              },
+              "output": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "session",
+              "plan",
+              "output"
+            ]
+          }
+        },
+        {
+          "name": "enslab_gate",
+          "description": "Statistical JMH regression gate; inconclusive evidence stays ungraded",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "before": {
+                "type": "string"
+              },
+              "after": {
+                "type": "string"
+              },
+              "max_regression": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "before",
+              "after"
+            ]
+          }
+        },
+        {
+          "name": "enslab_scenario",
+          "description": "Run assertions, waits, repeats and multi-session interactions",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "session": {
+                "type": "string"
+              },
+              "scenario": {
+                "type": "object"
+              },
+              "targets": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "session",
+              "scenario"
+            ]
+          }
+        },
+        {
+          "name": "enslab_fuzz",
+          "description": "Generate seeded method inputs and shrink a counterexample; requires an explicit oracle and a declared state-independent target",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "session": {
+                "type": "string"
+              },
+              "spec": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "session",
+              "spec"
+            ]
+          }
+        },
+        {
+          "name": "enslab_experiment",
+          "description": "Build and test candidate edits in isolated source copies, compare JMH evidence, never merge",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "plan": {
+                "type": "object"
+              },
+              "output": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "plan",
+              "output"
+            ]
+          }
+        },
+        {
+          "name": "enslab_mutations",
+          "description": "Evaluate explicit mutation patches against behavior tests",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "plan": {
+                "type": "object"
+              },
+              "output": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "plan",
+              "output"
+            ]
+          }
+        },
+        {
+          "name": "enslab_spark",
+          "description": "Read a local canonical spark JSON or binary/gzip sparkprofile and rank sampled hotspots",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string"
+              },
+              "package_prefix": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "path"
+            ]
+          }
+        },
+        {
+          "name": "enslab_provision",
+          "description": "Download checksum-verified Paper or prepare an offline development Fabric client",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "enum": [
+                  "paper",
+                  "client"
+                ]
+              },
+              "options": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "kind",
+              "options"
+            ]
+          }
+        },
+        {
+          "name": "enslab_explore",
+          "description": "Explore occupied menu slots in fresh mock sessions with explicit limits",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "runtime_jar": {
+                "type": "string"
+              },
+              "plugins": {
+                "type": "array"
+              },
+              "commands": {
+                "type": "array"
+              },
+              "max_states": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "runtime_jar",
+              "plugins",
+              "commands"
+            ]
+          }
+        },
+        {
+          "name": "enslab_visual",
+          "description": "Compare PNG screenshots with explicit masks and thresholds (Pillow optional extra)",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "expected": {
+                "type": "string"
+              },
+              "actual": {
+                "type": "string"
+              },
+              "options": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "expected",
+              "actual"
+            ]
+          }
+        },
+        {
+          "name": "enslab_http_fixture",
+          "description": "Start a local HTTP dependency fixture with delays, status failures and disconnects; owned until MCP exits",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "responses": {
+                "type": "array",
+                "items": {
+                  "type": "object"
+                }
+              }
+            },
+            "required": [
+              "responses"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "jsonrpc": "2.0",
+    "id": 3,
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"schema\": \"enslab.profiles/v1\", \"profiles\": [{\"id\": \"paper-1.21.4\", \"java\": 21, \"mock\": \"verified-0.2\", \"paper\": \"verified-0.2\", \"protocol_bots\": \"verified-0.2\", \"fabric\": \"verified-0.2\", \"client_bridge\": \"1.21.4\"}, {\"id\": \"paper-1.21.11\", \"java\": 21, \"mock\": \"unsupported\", \"paper\": \"unverified\", \"protocol_bots\": \"unverified\", \"fabric\": \"unsupported\", \"requires\": \"Separate server/API acceptance and a version-specific client bridge\"}, {\"id\": \"folia\", \"mock\": \"unsupported\", \"paper_bridge\": \"unsupported\", \"requires\": \"Region/entity/global scheduling and ownership-aware reflection; no folia-supported marker is added\"}], \"sources\": [\"https://docs.papermc.io/paper/getting-started/\", \"https://docs.papermc.io/paper/dev/folia-support/\"], \"limits\": [\"Verified entries refer to bundled 0.2 game evidence, not a newly executed game test on this host\", \"Catalog is explicit, not an automatic compatibility scanner\"]}"
+        }
+      ],
+      "isError": false
+    }
+  },
+  {
+    "jsonrpc": "2.0",
+    "id": 4,
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"schema\": \"enslab.performance-gate/v1\", \"passed\": true, \"status\": \"pass\", \"results\": [{\"benchmark\": \"dev.ensisdev.enslab.example.CalculationBenchmark.calculate\", \"params\": {\"size\": \"100\"}, \"unit\": \"ns/op\", \"before\": 33.98705252859825, \"after\": 1.4850562650429622, \"relativeChange\": -0.9563052352423509, \"status\": \"improved\"}, {\"benchmark\": \"dev.ensisdev.enslab.example.CalculationBenchmark.calculate\", \"params\": {\"size\": \"10000\"}, \"unit\": \"ns/op\", \"before\": 3724.01494406538, \"after\": 1.2927538319071152, \"relativeChange\": -0.9996528601922053, \"status\": \"improved\"}], \"note\": \"Compare on the same hardware/JDK/settings. Confidence overlap uses a conservative heuristic, not a paired significance test.\"}"
+        }
+      ],
+      "isError": false
+    }
+  }
+]

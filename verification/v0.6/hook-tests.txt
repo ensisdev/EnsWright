@@ -1,0 +1,15 @@
+test_codec_bytes_are_not_counted_when_not_measured (test_hooks.HookTests.test_codec_bytes_are_not_counted_when_not_measured) ... ok
+test_coverage_never_turns_absent_events_into_zero_cost (test_hooks.HookTests.test_coverage_never_turns_absent_events_into_zero_cost) ... ok
+test_coverage_rejects_invalid_observation_counters (test_hooks.HookTests.test_coverage_rejects_invalid_observation_counters) ... ok
+test_explicit_plan_preserves_argument_boundaries (test_hooks.HookTests.test_explicit_plan_preserves_argument_boundaries) ... ok
+test_legacy_trace_uses_bootstrap_queue (test_hooks.HookTests.test_legacy_trace_uses_bootstrap_queue) ... ok
+test_limited_jfr_summary_marks_profile_partial (test_hooks.HookTests.test_limited_jfr_summary_marks_profile_partial) ... ok
+test_owned_process_real_agent_console_shutdown_and_collect (test_hooks.HookTests.test_owned_process_real_agent_console_shutdown_and_collect) ... ok
+test_duplicate_api_classes_remain_inconclusive (test_hooks.LinkageTests.test_duplicate_api_classes_remain_inconclusive) ... ok
+test_inherited_method_is_resolved (test_hooks.LinkageTests.test_inherited_method_is_resolved) ... ok
+test_missing_method_is_found_before_runtime (test_hooks.LinkageTests.test_missing_method_is_found_before_runtime) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 5.946s
+
+OK

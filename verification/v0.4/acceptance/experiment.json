@@ -1,0 +1,34 @@
+{
+  "schema": "enslab.experiment-manifest/v1",
+  "experiment": "4731f79cd0204a00b46795f46a20da46",
+  "enslab": "0.4.0",
+  "seed": 42,
+  "environment": {
+    "os": "Linux",
+    "release": "6.18.55",
+    "architecture": "x86_64",
+    "python": "3.12.14",
+    "logical_cpus": 9
+  },
+  "artifacts": [
+    {
+      "name": "EnsLab-Fixture.jar",
+      "sha256": "76ba6395e2d59c91e6d1d74ca9432998cf3a23915a252f4c15ff06c0c7f06beb",
+      "bytes": 1745122
+    }
+  ],
+  "metadata": {},
+  "clock": {
+    "wall": "unix nanoseconds",
+    "duration": "controller monotonic nanoseconds",
+    "runtime_clocks": "require explicit synchronization; not assumed identical"
+  },
+  "measurement_contract": {
+    "controller_elapsed_ns": "includes transport and instrumentation; not pure method time",
+    "metric_samples": "explicit unit, scope and collector cost"
+  },
+  "limits": [
+    "No full environment-variable dump or implicit credentials capture",
+    "Profiler UI and advanced performance analysis are deferred"
+  ]
+}

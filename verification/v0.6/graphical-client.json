@@ -1,0 +1,7 @@
+{
+  "status": "blocked",
+  "passed": null,
+  "reason": "Xvfb not installed; apt failed setgroups/setegid in this host",
+  "historical_acceptance": "verification/game (0.2.0 / Fabric 1.21.4)",
+  "new_client_hook_runtime_acceptance": false
+}

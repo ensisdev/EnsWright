@@ -1,0 +1,519 @@
+{
+  "schema": "enslab.spark-analysis/v1",
+  "metadata": {
+    "startTime": 1792698571996,
+    "interval": 4000,
+    "endTime": 1792698593852,
+    "numberOfTicks": 436
+  },
+  "threads": [
+    {
+      "name": "Common-Cleaner",
+      "weight": 21540.0,
+      "frames": 10
+    },
+    {
+      "name": "Craft Async Scheduler Management Thread",
+      "weight": 21540.0,
+      "frames": 17
+    },
+    {
+      "name": "Craft Scheduler Thread (x4)",
+      "weight": 86160.0,
+      "frames": 11
+    },
+    {
+      "name": "DestroyJavaVM",
+      "weight": 0.0,
+      "frames": 0
+    },
+    {
+      "name": "Finalizer",
+      "weight": 21540.0,
+      "frames": 7
+    },
+    {
+      "name": "ForkJoinPool.commonPool-worker (x1)",
+      "weight": 21540.0,
+      "frames": 5
+    },
+    {
+      "name": "HTTP-Dispatcher",
+      "weight": 21540.0,
+      "frames": 17
+    },
+    {
+      "name": "JFR Periodic Tasks",
+      "weight": 21540.0,
+      "frames": 16
+    },
+    {
+      "name": "JFR Recorder Thread",
+      "weight": 0.0,
+      "frames": 0
+    },
+    {
+      "name": "JFR Recording Scheduler",
+      "weight": 21540.0,
+      "frames": 4
+    },
+    {
+      "name": "JLine terminal non blocking reader thread",
+      "weight": 21540.0,
+      "frames": 6
+    },
+    {
+      "name": "JNA Cleaner",
+      "weight": 21540.0,
+      "frames": 7
+    },
+    {
+      "name": "Log4j2-AsyncAppenderEventDispatcher-1-Async",
+      "weight": 21540.0,
+      "frames": 92
+    },
+    {
+      "name": "Netty Epoll Server IO (x4)",
+      "weight": 64672.0,
+      "frames": 1752
+    },
+    {
+      "name": "Notification Thread",
+      "weight": 0.0,
+      "frames": 0
+    },
+    {
+      "name": "Paper Async Command Builder Thread Pool (x2)",
+      "weight": 39700.0,
+      "frames": 50
+    },
+    {
+      "name": "Paper Async Task Handler Thread (x2)",
+      "weight": 43080.0,
+      "frames": 96
+    },
+    {
+      "name": "Paper Common Worker (x2)",
+      "weight": 43080.0,
+      "frames": 1707
+    },
+    {
+      "name": "Paper I/O Worker (x1)",
+      "weight": 21540.0,
+      "frames": 105
+    },
+    {
+      "name": "Paper Watchdog Thread",
+      "weight": 21540.0,
+      "frames": 5
+    },
+    {
+      "name": "Reference Handler",
+      "weight": 21540.0,
+      "frames": 8
+    },
+    {
+      "name": "Server console handler",
+      "weight": 21540.0,
+      "frames": 17
+    },
+    {
+      "name": "Server thread",
+      "weight": 21540.0,
+      "frames": 5087
+    },
+    {
+      "name": "Signal Dispatcher",
+      "weight": 0.0,
+      "frames": 0
+    },
+    {
+      "name": "Timer hack thread",
+      "weight": 21540.0,
+      "frames": 3
+    },
+    {
+      "name": "User Authenticator (x1)",
+      "weight": 20868.0,
+      "frames": 49
+    },
+    {
+      "name": "Worker-Main (x2)",
+      "weight": 43080.0,
+      "frames": 7
+    },
+    {
+      "name": "Yggdrasil Key Fetcher",
+      "weight": 21540.0,
+      "frames": 10
+    },
+    {
+      "name": "idle-timeout-task",
+      "weight": 21540.0,
+      "frames": 14
+    },
+    {
+      "name": "pool-11-thread (x1)",
+      "weight": 21540.0,
+      "frames": 10
+    },
+    {
+      "name": "pool-13-thread (x2)",
+      "weight": 43080.0,
+      "frames": 51
+    },
+    {
+      "name": "process reaper",
+      "weight": 21540.0,
+      "frames": 12
+    },
+    {
+      "name": "spark-java-sampler-0 (x6)",
+      "weight": 129200.0,
+      "frames": 104
+    },
+    {
+      "name": "spark-monitoring-thread",
+      "weight": 21540.0,
+      "frames": 199
+    }
+  ],
+  "hotspots": [
+    {
+      "thread": "spark-java-sampler-0 (x6)",
+      "class": "jdk.internal.misc.Unsafe",
+      "method": "park",
+      "descriptor": "(ZJ)V",
+      "line": null,
+      "inclusiveWeight": 106480.0,
+      "selfWeight": 106480.0,
+      "threadPercent": 82.41486068111456,
+      "source": null
+    },
+    {
+      "thread": "Craft Scheduler Thread (x4)",
+      "class": "jdk.internal.misc.Unsafe",
+      "method": "park",
+      "descriptor": "(ZJ)V",
+      "line": null,
+      "inclusiveWeight": 86160.0,
+      "selfWeight": 86160.0,
+      "threadPercent": 100.0,
+      "source": null
+    },
+    {
+      "thread": "Netty Epoll Server IO (x4)",
+      "class": "io.netty.channel.epoll.Native",
+      "method": "epollWait",
+      "descriptor": null,
+      "line": null,
+      "inclusiveWeight": 59700.0,
+      "selfWeight": 59700.0,
+      "threadPercent": 92.31197427016329,
+      "source": null
+    },
+    {
+      "thread": "Paper Async Task Handler Thread (x2)",
+      "class": "jdk.internal.misc.Unsafe",
+      "method": "park",
+      "descriptor": "(ZJ)V",
+      "line": null,
+      "inclusiveWeight": 43056.0,
+      "selfWeight": 43056.0,
+      "threadPercent": 99.94428969359332,
+      "source": null
+    },
+    {
+      "thread": "pool-13-thread (x2)",
+      "class": "jdk.internal.misc.Unsafe",
+      "method": "park",
+      "descriptor": "(ZJ)V",
+      "line": null,
+      "inclusiveWeight": 42932.0,
+      "selfWeight": 42932.0,
+      "threadPercent": 99.65645311049211,
+      "source": null
+    },
+    {
+      "thread": "Paper Common Worker (x2)",
+      "class": "jdk.internal.misc.Unsafe",
+      "method": "park",
+      "descriptor": "(ZJ)V",
+      "line": null,
+      "inclusiveWeight": 39700.0,
+      "selfWeight": 39700.0,
+      "threadPercent": 92.15413184772517,
+      "source": null
+    },
+    {
+      "thread": "Paper Async Command Builder Thread Pool (x2)",
+      "class": "jdk.internal.misc.Unsafe",
+      "method": "park",
+      "descriptor": "(ZJ)V",
+      "line": null,
+      "inclusiveWeight": 39684.0,
+      "selfWeight": 39684.0,
+      "threadPercent": 99.95969773299748,
+      "source": null
+    },
+    {
+      "thread": "Common-Cleaner",
+      "class": "jdk.internal.misc.Unsafe",
+      "method": "park",
+      "descriptor": "(ZJ)V",
+      "line": null,
+      "inclusiveWeight": 21540.0,
+      "selfWeight": 21540.0,
+      "threadPercent": 100.0,
+      "source": null
+    },
+    {
+      "thread": "Finalizer",
+      "class": "java.lang.Object",
+      "method": "wait0",
+      "descriptor": "(J)V",
+      "line": null,
+      "inclusiveWeight": 21540.0,
+      "selfWeight": 21540.0,
+      "threadPercent": 100.0,
+      "source": null
+    },
+    {
+      "thread": "ForkJoinPool.commonPool-worker (x1)",
+      "class": "jdk.internal.misc.Unsafe",
+      "method": "park",
+      "descriptor": "(ZJ)V",
+      "line": null,
+      "inclusiveWeight": 21540.0,
+      "selfWeight": 21540.0,
+      "threadPercent": 100.0,
+      "source": null
+    },
+    {
+      "thread": "JFR Recording Scheduler",
+      "class": "java.lang.Object",
+      "method": "wait0",
+      "descriptor": "(J)V",
+      "line": null,
+      "inclusiveWeight": 21540.0,
+      "selfWeight": 21540.0,
+      "threadPercent": 100.0,
+      "source": null
+    },
+    {
+      "thread": "JLine terminal non blocking reader thread",
+      "class": "java.io.FileInputStream",
+      "method": "read0",
+      "descriptor": "()I",
+      "line": null,
+      "inclusiveWeight": 21540.0,
+      "selfWeight": 21540.0,
+      "threadPercent": 100.0,
+      "source": null
+    },
+    {
+      "thread": "JNA Cleaner",
+      "class": "jdk.internal.misc.Unsafe",
+      "method": "park",
+      "descriptor": "(ZJ)V",
+      "line": null,
+      "inclusiveWeight": 21540.0,
+      "selfWeight": 21540.0,
+      "threadPercent": 100.0,
+      "source": null
+    },
+    {
+      "thread": "Timer hack thread",
+      "class": "java.lang.Thread",
+      "method": "sleep0",
+      "descriptor": "(J)V",
+      "line": null,
+      "inclusiveWeight": 21540.0,
+      "selfWeight": 21540.0,
+      "threadPercent": 100.0,
+      "source": null
+    },
+    {
+      "thread": "Worker-Main (x2)",
+      "class": "jdk.internal.misc.Unsafe",
+      "method": "park",
+      "descriptor": "(ZJ)V",
+      "line": null,
+      "inclusiveWeight": 21540.0,
+      "selfWeight": 21540.0,
+      "threadPercent": 50.0,
+      "source": null
+    },
+    {
+      "thread": "Worker-Main (x2)",
+      "class": "jdk.internal.misc.Unsafe",
+      "method": "park",
+      "descriptor": "(ZJ)V",
+      "line": null,
+      "inclusiveWeight": 21540.0,
+      "selfWeight": 21540.0,
+      "threadPercent": 50.0,
+      "source": null
+    },
+    {
+      "thread": "Yggdrasil Key Fetcher",
+      "class": "jdk.internal.misc.Unsafe",
+      "method": "park",
+      "descriptor": "(ZJ)V",
+      "line": null,
+      "inclusiveWeight": 21540.0,
+      "selfWeight": 21540.0,
+      "threadPercent": 100.0,
+      "source": null
+    },
+    {
+      "thread": "pool-11-thread (x1)",
+      "class": "jdk.internal.misc.Unsafe",
+      "method": "park",
+      "descriptor": "(ZJ)V",
+      "line": null,
+      "inclusiveWeight": 21540.0,
+      "selfWeight": 21540.0,
+      "threadPercent": 100.0,
+      "source": null
+    },
+    {
+      "thread": "process reaper",
+      "class": "jdk.internal.misc.Unsafe",
+      "method": "park",
+      "descriptor": "(ZJ)V",
+      "line": null,
+      "inclusiveWeight": 21540.0,
+      "selfWeight": 21540.0,
+      "threadPercent": 100.0,
+      "source": null
+    },
+    {
+      "thread": "spark-java-sampler-0 (x6)",
+      "class": "sun.management.ThreadImpl",
+      "method": "dumpThreads0",
+      "descriptor": "([JZZI)[Ljava/lang/management/ThreadInfo;",
+      "line": null,
+      "inclusiveWeight": 21540.0,
+      "selfWeight": 21540.0,
+      "threadPercent": 16.671826625386995,
+      "source": null
+    },
+    {
+      "thread": "Paper Watchdog Thread",
+      "class": "java.lang.Thread",
+      "method": "sleep0",
+      "descriptor": "(J)V",
+      "line": null,
+      "inclusiveWeight": 21536.0,
+      "selfWeight": 21536.0,
+      "threadPercent": 99.98142989786444,
+      "source": null
+    },
+    {
+      "thread": "Reference Handler",
+      "class": "java.lang.ref.Reference",
+      "method": "waitForReferencePendingList",
+      "descriptor": null,
+      "line": null,
+      "inclusiveWeight": 21536.0,
+      "selfWeight": 21536.0,
+      "threadPercent": 99.98142989786444,
+      "source": null
+    },
+    {
+      "thread": "idle-timeout-task",
+      "class": "java.lang.Object",
+      "method": "wait0",
+      "descriptor": "(J)V",
+      "line": null,
+      "inclusiveWeight": 21532.0,
+      "selfWeight": 21532.0,
+      "threadPercent": 99.96285979572887,
+      "source": null
+    },
+    {
+      "thread": "HTTP-Dispatcher",
+      "class": "sun.nio.ch.EPoll",
+      "method": "wait",
+      "descriptor": "(IJII)I",
+      "line": null,
+      "inclusiveWeight": 21528.0,
+      "selfWeight": 21528.0,
+      "threadPercent": 99.94428969359332,
+      "source": null
+    },
+    {
+      "thread": "Server console handler",
+      "class": "java.lang.Object",
+      "method": "wait0",
+      "descriptor": "(J)V",
+      "line": null,
+      "inclusiveWeight": 21528.0,
+      "selfWeight": 21528.0,
+      "threadPercent": 99.94428969359332,
+      "source": null
+    },
+    {
+      "thread": "Craft Async Scheduler Management Thread",
+      "class": "jdk.internal.misc.Unsafe",
+      "method": "park",
+      "descriptor": "(ZJ)V",
+      "line": null,
+      "inclusiveWeight": 21504.0,
+      "selfWeight": 21504.0,
+      "threadPercent": 99.83286908077994,
+      "source": null
+    },
+    {
+      "thread": "spark-monitoring-thread",
+      "class": "jdk.internal.misc.Unsafe",
+      "method": "park",
+      "descriptor": "(ZJ)V",
+      "line": null,
+      "inclusiveWeight": 21480.0,
+      "selfWeight": 21480.0,
+      "threadPercent": 99.72144846796658,
+      "source": null
+    },
+    {
+      "thread": "JFR Periodic Tasks",
+      "class": "java.lang.Object",
+      "method": "wait0",
+      "descriptor": "(J)V",
+      "line": null,
+      "inclusiveWeight": 21476.0,
+      "selfWeight": 21476.0,
+      "threadPercent": 99.70287836583101,
+      "source": null
+    },
+    {
+      "thread": "Log4j2-AsyncAppenderEventDispatcher-1-Async",
+      "class": "jdk.internal.misc.Unsafe",
+      "method": "park",
+      "descriptor": "(ZJ)V",
+      "line": null,
+      "inclusiveWeight": 21468.0,
+      "selfWeight": 21468.0,
+      "threadPercent": 99.66573816155989,
+      "source": null
+    },
+    {
+      "thread": "Paper I/O Worker (x1)",
+      "class": "jdk.internal.misc.Unsafe",
+      "method": "park",
+      "descriptor": "(ZJ)V",
+      "line": null,
+      "inclusiveWeight": 21312.0,
+      "selfWeight": 21312.0,
+      "threadPercent": 98.94150417827298,
+      "source": null
+    }
+  ],
+  "matched_frames": 9478,
+  "limits": [
+    "Weights retain spark sampler units; allocation profiles are not CPU milliseconds",
+    "Inclusive frames overlap; do not add their percentages",
+    "Hotspots are evidence, not proof of a defect"
+  ]
+}

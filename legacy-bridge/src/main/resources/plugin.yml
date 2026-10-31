@@ -1,0 +1,7 @@
+name: EnsLabLegacyBridge
+version: '0.8.0'
+main: dev.ensisdev.enslab.legacy.LegacyBridge
+author: EnsStudios
+load: POSTWORLD
+description: Java 8 legacy Bukkit control bridge; no Folia support
+api-version: '1.13'

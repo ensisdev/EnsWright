@@ -1,0 +1,84 @@
+{
+  "passed": true,
+  "libraries": [
+    "h2",
+    "caffeine"
+  ],
+  "coverage": {
+    "schema": "enslab.hook-coverage/v1",
+    "process_state": "closed",
+    "categories": [
+      {
+        "category": "jdbc",
+        "state": "measured",
+        "observed": 4,
+        "transformed_classes": [
+          "org.h2.jdbc.JdbcStatement",
+          "org.h2.jdbc.JdbcPreparedStatement"
+        ],
+        "scope": "Outermost Statement.execute* wall duration; SQL/bind values are not collected"
+      },
+      {
+        "category": "cache",
+        "state": "measured",
+        "observed": 4,
+        "transformed_classes": [
+          "com.github.benmanes.caffeine.cache.LocalAsyncCache",
+          "com.github.benmanes.caffeine.cache.LocalManualCache"
+        ],
+        "scope": "getIfPresent null/non-null hits; loading get/bulk/async hit ratios are not inferred"
+      },
+      {
+        "category": "listener",
+        "state": "disabled",
+        "observed": 0,
+        "transformed_classes": [],
+        "scope": "RegisteredListener.callEvent dispatch including cancelled/filtered dispatch overhead"
+      },
+      {
+        "category": "task",
+        "state": "disabled",
+        "observed": 0,
+        "transformed_classes": [],
+        "scope": "CraftTask.run and ScheduledTask implementation run bodies; unsupported internal entry points remain unmatched"
+      },
+      {
+        "category": "packet",
+        "state": "disabled",
+        "observed": 0,
+        "transformed_classes": [],
+        "scope": "Mojang-named PacketEncoder/Decoder codec bytes; excludes unseen framing/encryption and player identity"
+      },
+      {
+        "category": "world",
+        "state": "disabled",
+        "observed": 0,
+        "transformed_classes": [],
+        "scope": "Mojang-named ServerLevel.tick body; not all entity/chunk costs"
+      },
+      {
+        "category": "region",
+        "state": "disabled",
+        "observed": 0,
+        "transformed_classes": [],
+        "scope": "ConcreteRegionTickHandle.tickRegion body; JVM-local identity, no fabricated coordinates"
+      },
+      {
+        "category": "client",
+        "state": "disabled",
+        "observed": 0,
+        "transformed_classes": [],
+        "scope": "Mojang/Yarn/intermediary 1.21.4 GameRenderer render body; graphical runtime acceptance is separate; not GPU time"
+      }
+    ],
+    "limited": 0,
+    "failures": 0,
+    "partial": false,
+    "errors": [],
+    "retention": "JFR rolling window: at most 64MiB / 5min; not a full-lifetime log",
+    "limits": [
+      "Coverage describes this run only; fixture coverage does not certify a server implementation",
+      "Measured duration includes instrumentation disturbance; compare independent control runs"
+    ]
+  }
+}
