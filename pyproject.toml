@@ -1,19 +1,39 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "enswright"
 version = "1.0.0"
 description = "Playwright for Minecraft — observable execution, testing, 3D preview and profiling framework for AI agents and studios"
+readme = "README.md"
 requires-python = ">=3.11"
-dependencies = []
 license = "MIT"
+authors = [{ name = "EnsStudios" }]
+keywords = ["minecraft", "playwright", "testing", "mcp", "block-display", "profiling", "ai-agents"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Testing",
+]
+dependencies = []
 
 [project.optional-dependencies]
 visual = ["Pillow>=10"]
 test = ["pytest>=8", "PyYAML>=6"]
 content = ["PyYAML>=6"]
+
+[project.urls]
+Homepage = "https://github.com/ensisdev/EnsWright"
+Repository = "https://github.com/ensisdev/EnsWright"
+Issues = "https://github.com/ensisdev/EnsWright/issues"
+Changelog = "https://github.com/ensisdev/EnsWright/blob/main/CHANGELOG.md"
+License = "https://github.com/ensisdev/EnsWright/blob/main/LICENSE"
 
 [project.scripts]
 enswright = "enswright.cli:main"

@@ -77,3 +77,5 @@ Desktop.ini
 *.bak
 *.tmp
 *.orig
+
+dist-pkg/

@@ -1,0 +1,43 @@
+name: Publish to PyPI
+
+# Tetikleme: v* etiketi push'landığında (örn. v1.0.1) veya elle.
+# Ön koşul (bir kez): pypi.org'da hesaba giriş yapıp
+# "Pending publisher" ekleyin:
+#   Proje: enswright · Sahip: ensisdev · Depo: EnsWright
+#   Workflow: publish-pypi.yml · Ortam: pypi
+# Sonra bu workflow token'suz (Trusted Publishing) yayınlar.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install build twine
+      - run: python -m build
+      - run: python -m twine check dist/*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pypi-dist
+          path: dist/
+
+  publish:
+    needs: build
+    runs-on: ubuntu-24.04
+    environment:
+      name: pypi
+      url: https://pypi.org/p/enswright/
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: pypi-dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1

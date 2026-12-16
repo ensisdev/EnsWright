@@ -1,3 +1,4 @@
+#!/usr/bin/env node
 import {clickWithConfirmation} from './click.mjs';
 import {componentText as text} from './components.mjs';
 import {simplifyNbt, signLines, positionKey} from './sign.mjs';

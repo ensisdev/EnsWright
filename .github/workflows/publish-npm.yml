@@ -1,0 +1,33 @@
+name: Publish to npm
+
+# Tetikleme: v* etiketi push'landığında (örn. v1.0.1) veya elle.
+# Ön koşul (bir kez): npmjs.com hesabı + repo secrets'a
+# NODE_AUTH_TOKEN (Automation token) ekleyin:
+#   https://www.npmjs.com/settings/<kullanıcı>/tokens
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          registry-url: "https://registry.npmjs.org"
+      - name: Bot runtime testleri
+        working-directory: bot-runtime
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm test
+      - name: npm publish (enswright-bot-runtime)
+        working-directory: bot-runtime
+        run: npm publish --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NODE_AUTH_TOKEN }}
