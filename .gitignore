@@ -1,5 +1,8 @@
 # --- EnsWright çalışma çıktıları ---
 .enswright/
+verification/orchestration-*/
+verification/portability-ci.json
+verification/hook-libraries-ci/
 .enslab/
 .enslab-downloads/
 .enslab-game-runs/

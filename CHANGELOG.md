@@ -21,7 +21,7 @@ sürümleme [SemVer](https://semver.org/) kullanır.
   `folia-supported` kontrolü, mock otomatik yetki sızıntısı probu, opsiyonel çok sürümlü smoke.
 - **EnsWright Studio:** Yerel web paneli (`enswright ui`) — SSE canlı ajan akışı,
   test/matris sonuçları, 9×6 GUI önizleyici, 360° 3D Canvas, konsol ve audit raporu.
-- **Protokol botları & MCP:** Mineflayer botları ve 31 araçlı MCP sunucusu (`enswright mcp`).
+- **Protokol botları & MCP:** Mineflayer botları ve 37 araçlı MCP sunucusu (`enswright mcp`).
 
 ### Notlar
 

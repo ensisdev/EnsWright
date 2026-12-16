@@ -53,10 +53,10 @@ requests=[{'jsonrpc':'2.0','id':1,'method':'initialize'}, {'jsonrpc':'2.0','id':
 with tempfile.TemporaryDirectory() as tmp:
     proc=subprocess.run([sys.executable,'-m','enswright','--root',tmp,'mcp'],input='\n'.join(json.dumps(r) for r in requests)+'\n',capture_output=True,text=True,check=True)
 responses=[json.loads(line) for line in proc.stdout.splitlines()]
-assert len(responses)==4 and len(responses[1]['result']['tools'])==24
+assert len(responses)==4 and len(responses[1]['result']['tools'])==37
 assert not responses[2]['result']['isError'] and not responses[3]['result']['isError']
 (out/'mcp-smoke.json').write_text(json.dumps(responses,indent=2))
-summary={'schema':'enswright.orchestration-acceptance/v1','passed':True,'mcp_tools':24,
+summary={'schema':'enswright.orchestration-acceptance/v1','passed':True,'mcp_tools':37,
     'checks':['correct-ledger','injected-duplicate-detected','real-git-first-bad','repository-preserved','historical-jmh-gate','mcp-profiles-and-gate'],
     'limits':['No new JVM/Paper/Fabric run on this host','Ledger is a Python fixture, not Vault acceptance','JMH gate reuses historical 0.2 measurements']}
 (out/'result.json').write_text(json.dumps(summary,indent=2));print(json.dumps(summary,indent=2))

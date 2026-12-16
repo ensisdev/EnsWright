@@ -37,7 +37,7 @@ ve yayına çıkmadan önce güvenlik denetimi raporlar.
 | Protokol botları | `enswright bot` | Gerçek Minecraft protokolünden bağlanan botlar (Mineflayer) |
 | Profil ve izleme | `enswright profile` / `trace` / `spark` | spark + JFR analizi, tick-spike, leak dedektörü, Playwright tarzı trace ZIP |
 | Yerel web paneli | `enswright ui` | SSE canlı ajan akışı, test/matris sonuçları, 9×6 GUI önizleyici, 360° 3D Canvas, konsol (`127.0.0.1`) |
-| MCP sunucusu | `enswright mcp` | 31 araç ile AI ajanlarına tam kontrol (stdio) |
+| MCP sunucusu | `enswright mcp` | 37 araç ile AI ajanlarına tam kontrol (stdio) |
 | Derin test / fuzz / deney | `enswright deep` / `fuzz` / `experiment` | Paralel DeepTest, minimize edici, mutasyon, bisect |
 
 Desteklenen sunucu aileleri: Paper, Folia, Purpur, Spigot, CraftBukkit, Leaf, Pufferfish,
