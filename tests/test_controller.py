@@ -7,12 +7,12 @@ import sys
 import tempfile
 import unittest
 import zipfile
-from enslab.discovery import inspect_jar
-from enslab.errors import LabError, CapabilityError
-from enslab.artifacts import render_inventory
-from enslab.scenario import execute
-from enslab.transport import decode_response, StdioTransport
-from enslab.performance import budget_score, compare_jmh
+from enswright.discovery import inspect_jar
+from enswright.errors import LabError, CapabilityError
+from enswright.artifacts import render_inventory
+from enswright.scenario import execute
+from enswright.transport import decode_response, StdioTransport
+from enswright.performance import budget_score, compare_jmh
 
 
 class ControllerTests(unittest.TestCase):
@@ -48,7 +48,7 @@ class ControllerTests(unittest.TestCase):
     def test_scenario_failure_keeps_evidence(self):
         class Fake:
             def call(self, *_args, **_kwargs): return {"title": "Wrong"}
-        result = execute(Fake(), {"schema": "enslab.scenario/v1", "steps": [
+        result = execute(Fake(), {"schema": "enswright.scenario/v1", "steps": [
             {"method": "inventory.snapshot", "save": "menu"},
             {"assert": {"actual": "$menu.title", "equals": "Expected"}}]})
         self.assertFalse(result["passed"])
@@ -69,7 +69,7 @@ class ControllerTests(unittest.TestCase):
             self.assertEqual(compare_jmh(a, b)["results"][0]["status"], "inconclusive")
 
     def test_stdio_ignores_unframed_plugin_logs(self):
-        script = "import sys,json\nfor s in sys.stdin:\n r=json.loads(s); print('plugin log',flush=True); print('@enslab '+json.dumps({'id':r['id'],'ok':True,'result':42}),flush=True)"
+        script = "import sys,json\nfor s in sys.stdin:\n r=json.loads(s); print('plugin log',flush=True); print('@enswright '+json.dumps({'id':r['id'],'ok':True,'result':42}),flush=True)"
         p = subprocess.Popen([sys.executable, "-c", script], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
         try:
             logs = []
@@ -96,9 +96,9 @@ class ControllerTests(unittest.TestCase):
             {"jsonrpc": "2.0", "id": 1, "method": "initialize"},
             {"jsonrpc": "2.0", "id": 2, "method": "tools/call", "params": {"name": "missing"}}]) + '\n'
         with tempfile.TemporaryDirectory() as tmp:
-            proc = subprocess.run([sys.executable, "-m", "enslab", "--root", tmp, "mcp"], input=data, text=True, capture_output=True, timeout=10)
+            proc = subprocess.run([sys.executable, "-m", "enswright", "--root", tmp, "mcp"], input=data, text=True, capture_output=True, timeout=10)
         results = [json.loads(line) for line in proc.stdout.splitlines()]
-        self.assertEqual(results[0]["result"]["serverInfo"]["name"], "EnsLab")
+        self.assertEqual(results[0]["result"]["serverInfo"]["name"], "EnsWright")
         self.assertTrue(results[1]["result"]["isError"])
 
 

@@ -7,13 +7,13 @@ import tempfile
 import unittest
 import urllib.request
 import urllib.error
-from enslab.errors import LabError, CapabilityError
-from enslab.fuzz import run_properties, check_rule
-from enslab.experiments import run_experiment, run_mutations, child_path
-from enslab.performance import compare_jmh
-from enslab.spark import read_profile, analyze
-from enslab.scenario import execute
-from enslab.faults import HttpFixture
+from enswright.errors import LabError, CapabilityError
+from enswright.fuzz import run_properties, check_rule
+from enswright.experiments import run_experiment, run_mutations, child_path
+from enswright.performance import compare_jmh
+from enswright.spark import read_profile, analyze
+from enswright.scenario import execute
+from enswright.faults import HttpFixture
 
 
 def integer(value):
@@ -84,7 +84,7 @@ class ExperimentTests(unittest.TestCase):
     def test_bad_candidate_rejected_original_unchanged(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp); project = self.project(root)
-            result = run_experiment({"schema": "enslab.experiment/v1", "project": str(project),
+            result = run_experiment({"schema": "enswright.experiment/v1", "project": str(project),
                 "test": [[sys.executable, "check.py"]], "candidates": [
                     {"name": "broken", "edits": [{"path": "calc.py", "before": "x * 2", "after": "x * 3"}]},
                     {"name": "equivalent", "edits": [{"path": "calc.py", "before": "x * 2", "after": "x + x"}]}]}, root / "experiment")
@@ -114,24 +114,25 @@ class ScenarioTests(unittest.TestCase):
             def call(self, method, **params):
                 if method == "unsupported": raise CapabilityError("UNSUPPORTED", "Expected")
                 return True
-        result = execute(Fake(), {"schema": "enslab.scenario/v1", "steps": [
+        result = execute(Fake(), {"schema": "enswright.scenario/v1", "steps": [
             {"repeat": {"count": 2, "steps": [{"method": "unsupported", "expect_error": "UNSUPPORTED"}]}}]})
         self.assertTrue(result["passed"], result)
 
     def test_empty_scenario_does_not_pass(self):
-        with self.assertRaises(LabError): execute(None, {"schema": "enslab.scenario/v1", "steps": []})
+        with self.assertRaises(LabError): execute(None, {"schema": "enswright.scenario/v1", "steps": []})
 
     def test_local_http_failure_then_recovery(self):
+        opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
         with HttpFixture([{"status": 503, "body": {"retry": True}}, {"body": {"ok": True}}]) as fixture:
-            with self.assertRaises(urllib.error.HTTPError) as error: urllib.request.urlopen(fixture.url)
+            with self.assertRaises(urllib.error.HTTPError) as error: opener.open(fixture.url)
             self.assertEqual(error.exception.code, 503)
-            with urllib.request.urlopen(fixture.url) as response: self.assertTrue(json.load(response)["ok"])
+            with opener.open(fixture.url) as response: self.assertTrue(json.load(response)["ok"])
             self.assertEqual(len(fixture.requests), 2)
 
     def test_visual_difference_and_mask(self):
         try: from PIL import Image
         except ImportError: self.skipTest("Install the visual extra")
-        from enslab.visual import compare_images
+        from enswright.visual import compare_images
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp); a, b = root / "a.png", root / "b.png"
             Image.new("RGB", (10, 10)).save(a)

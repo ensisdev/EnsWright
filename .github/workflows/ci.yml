@@ -1,4 +1,4 @@
-name: EnsLab verification
+name: EnsWright verification
 on:
   push:
   pull_request:
@@ -61,11 +61,11 @@ jobs:
       - run: xvfb-run -a python scripts/ci_game.py
         if: inputs.game_tests && inputs.accept_eula
         env:
-          ENSLAB_ACCEPT_EULA: 'true'
+          ENSWRIGHT_ACCEPT_EULA: 'true'
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: enslab-verification
+          name: enswright-verification
           path: |
             verification/
             bridge-core/build/test-results/
@@ -94,7 +94,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: enslab-portability-${{ matrix.os }}
+          name: enswright-portability-${{ matrix.os }}
           path: verification/portability-ci.json
 
   runtime-matrix:
@@ -121,7 +121,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: enslab-runtime-matrix
+          name: enswright-runtime-matrix
           path: verification/runtime-matrix-ci/
 
   deep-acceptance:
@@ -139,7 +139,7 @@ jobs:
         with:
           distribution: temurin
           java-version: '8'
-      - run: echo "ENSLAB_JAVA8=$JAVA_HOME/bin/java" >> "$GITHUB_ENV"
+      - run: echo "ENSWRIGHT_JAVA8=$JAVA_HOME/bin/java" >> "$GITHUB_ENV"
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -148,9 +148,9 @@ jobs:
       - run: npm ci --ignore-scripts --no-audit --no-fund
         working-directory: bot-runtime
       - run: python scripts/build.py
-      - run: python scripts/validate_deep.py --java8 "$ENSLAB_JAVA8" --cache .enslab-downloads --runs .enslab-game-runs/deep-ci --output verification/deep-ci --accept-eula
+      - run: python scripts/validate_deep.py --java8 "$ENSWRIGHT_JAVA8" --cache .enslab-downloads --runs .enslab-game-runs/deep-ci --output verification/deep-ci --accept-eula
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: enslab-deep-acceptance
+          name: enswright-deep-acceptance
           path: verification/deep-ci/

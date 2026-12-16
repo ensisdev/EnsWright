@@ -1,4 +1,4 @@
-# EnsLab 0.3.0
+# EnsWright 0.3.0
 
 Bu sürüm ajan deney orkestrasyonunu genişletir. Python SDK/CLI/MCP sürümü
 0.3.0'dır; Java/Fabric runtime kaynakları ve yedi dağıtım JAR'ı değişmeyen
@@ -8,7 +8,7 @@ Bu sürüm ajan deney orkestrasyonunu genişletir. Python SDK/CLI/MCP sürümü
 
 ### Durum modeli: ekonomi ve eşya kuralları
 
-`enslab.model.run_model(snapshot, perform, actions, ...)`, her eylem sonrasında
+`enswright.model.run_model(snapshot, perform, actions, ...)`, her eylem sonrasında
 gerçek gözlemleri beklenen durumla karşılaştırır. Her miktar için açık delta
 verilir; alıcı, satıcı, stok, oyuncu envanteri ve sink hesaplarını ayrı ayrı
 izleyebilirsin. Para integer minor unit veya tam ondalık metindir; float kabul
@@ -16,7 +16,7 @@ edilmez. Negatif bakiye/stok için min/max sınırı eklenebilir.
 
 ```sh
 python examples/economy-model.py
-enslab model examples/model-market.json --runtime-jar dist/EnsLab-MockRuntime.jar --plugin dist/EnsLab-Fixture.jar
+enswright model examples/model-market.json --runtime-jar dist/EnsWright-MockRuntime.jar --plugin dist/EnsWright-Fixture.jar
 ```
 
 İlk örnek, doğru işlemi ve kasıtlı çoğaltma hatasını gösteren **Python fixture**'ıdır;
@@ -42,7 +42,7 @@ bulgusu gibi raporlanmaz.
 ### Plugin etkileşim matrisi
 
 ```sh
-enslab matrix examples/plugin-matrix.json --output /tmp/enslab-plugin-matrix
+enswright matrix examples/plugin-matrix.json --output /tmp/enswright-plugin-matrix
 ```
 
 `plugins` ad → `{path, requires}` kayıtları, `base` zorunlu plugin listesi,
@@ -61,8 +61,8 @@ Gerçek performans kıyası JMH veya aynı yük altında spark/JFR ile yapılır
 ### Regresyonu getiren commit
 
 ```sh
-enslab bisect examples/bisect.json --output /tmp/enslab-bisect
-enslab gate baseline-jmh.json current-jmh.json --max-regression 0.05
+enswright bisect examples/bisect.json --output /tmp/enswright-bisect
+enswright gate baseline-jmh.json current-jmh.json --max-regression 0.05
 ```
 
 Planı gerçek repository ve good/bad commit'leriyle düzenle. Git checkout/reset
@@ -83,7 +83,7 @@ korunmalıdır; confidence kontrolü eşleştirilmiş istatistik testi değildir
 
 ### Uzun süreli deney
 
-`enslab.soak.run_soak(session, plan)` veya `enslab_soak` MCP aracı workload'u
+`enswright.soak.run_soak(session, plan)` veya `enswright_soak` MCP aracı workload'u
 tekrarlar ve her iterasyonda heap/thread/task ölçümlerini JSONL'ye yazar.
 Custom probe ile plugin handle sayısı veya başka sayısal metrik eklenebilir.
 `warmup_samples` ilk örnekleri trend hesabından çıkarır; delta, max ve saniyelik
@@ -92,7 +92,7 @@ lineer eğim için bütçe tanımlanır. Bütçesiz sonuç `passed: null` olur.
 `examples/soak-menu.json` setup aşamasında oyuncu oluşturur. CLI kullanımı:
 
 ```sh
-enslab soak examples/soak-menu.json --runtime-jar dist/EnsLab-MockRuntime.jar --plugin dist/EnsLab-Fixture.jar
+enswright soak examples/soak-menu.json --runtime-jar dist/EnsWright-MockRuntime.jar --plugin dist/EnsWright-Fixture.jar
 ```
 
 Mevcut soak workload tek session kullanır; multi-client deneyleri için aynı
@@ -103,30 +103,30 @@ ve kalıcı referans sahipliği çözümlemez. Rapor incomplete olduğunda geçe
 
 ### Görsel profil matrisi
 
-`enslab.visual_matrix.run_visual_matrix(server, plan, output)` / MCP
-`enslab_visual_matrix`, her varyant için temiz gameDir ve yeni Fabric client açar.
+`enswright.visual_matrix.run_visual_matrix(server, plan, output)` / MCP
+`enswright_visual_matrix`, her varyant için temiz gameDir ve yeni Fabric client açar.
 `width`, `height`, `gui_scale`, `language` ve ZIP `resourcepacks` seçenekleri vardır.
 Mevcut oyun klasörünün options dosyası değiştirilmez. `mods` listesinde client
 bridge ve eşleşen Fabric API JAR'ı bulunmalıdır.
 
 ```python
 plan = {
-  "schema": "enslab.visual-matrix/v1",
+  "schema": "enswright.visual-matrix/v1",
   "launch": json.load(open("/cache/client-launch.json")),
-  "mods": ["dist/EnsLab-ClientBridge-1.21.4.jar", "/path/fabric-api.jar"],
+  "mods": ["dist/EnsWright-ClientBridge-1.21.4.jar", "/path/fabric-api.jar"],
   "variants": [
     {"name": "tr-scale-2", "language": "tr_tr", "gui_scale": 2,
      "baseline": "/baselines/tr-scale-2.png"},
     {"name": "en-scale-3", "language": "en_us", "gui_scale": 3}
   ],
-  "scenario": {"schema": "enslab.scenario/v1", "steps": [
+  "scenario": {"schema": "enswright.scenario/v1", "steps": [
     {"target": "client", "method": "client.connect",
      "params": {"host": "127.0.0.1", "port": 25565}},
     {"target": "client", "wait": {"method": "client.state",
      "until": {"path": "connected", "op": "equals", "value": True}}},
     {"target": "client", "method": "player.command", "params": {"command": "labmenu"}},
     {"target": "client", "wait": {"method": "inventory.snapshot",
-     "until": {"path": "title", "op": "equals", "value": "EnsLab Market"}}}
+     "until": {"path": "title", "op": "equals", "value": "EnsWright Market"}}}
   ]}
 }
 result = run_visual_matrix(server, plan, "/tmp/visual-matrix")
@@ -141,7 +141,7 @@ resource-pack matrisi koşulmadı.
 
 ### Açık sürüm profilleri
 
-`enslab profiles` / `enslab_profiles` doğrulanmış, doğrulanmamış ve desteklenmeyen
+`enswright profiles` / `enswright_profiles` doğrulanmış, doğrulanmamış ve desteklenmeyen
 katmanları ayrı gösterir. Paper 1.21.11 için indirme olanağı uyumluluk kanıtı
 değildir. Mock/Fabric köprüsü 1.21.4'e sabitlidir. **Folia runtime desteği henüz
 yoktur.** Entity/region/global scheduler, ownership-aware reflection ve bölgeler

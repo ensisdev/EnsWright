@@ -1,0 +1,184 @@
+{
+  "schema": "enswright.runtime-acceptance-index/v1",
+  "release": "0.7.0",
+  "cases": [
+    {
+      "family": "fabric",
+      "version": "1.21.8",
+      "build": "0.17.2+installer.1.1.0",
+      "sha256": "80f66e6db645ebfab1fa70f178282e2a41b202c9f348a0bceb4967c0dd2c7522",
+      "mode": "agent",
+      "passed": true,
+      "bot_connected": true,
+      "menu_verified": false,
+      "measured_hook_categories": [],
+      "evidence": "verification/v0.7/servers/fabric-1.21.8.json"
+    },
+    {
+      "family": "folia",
+      "version": "1.21.8",
+      "build": "6",
+      "sha256": "233843cfd5001b6f658fcab549178d694cc37f0277d004ea295de0a94c57278f",
+      "mode": "agent",
+      "passed": true,
+      "bot_connected": true,
+      "menu_verified": false,
+      "measured_hook_categories": [
+        "packet",
+        "region"
+      ],
+      "evidence": "verification/v0.7/servers/folia-1.21.8.json"
+    },
+    {
+      "family": "paper",
+      "version": "1.20.4",
+      "build": "499",
+      "sha256": "cabed3ae77cf55deba7c7d8722bc9cfd5e991201c211665f9265616d9fe5c77b",
+      "mode": "agent",
+      "passed": true,
+      "bot_connected": true,
+      "menu_verified": false,
+      "measured_hook_categories": [
+        "packet"
+      ],
+      "evidence": "verification/v0.7/servers/paper-1.20.4.json"
+    },
+    {
+      "family": "paper",
+      "version": "1.21.1",
+      "build": "133",
+      "sha256": "39bd8c00b9e18de91dcabd3cc3dcfa5328685a53b7187a2f63280c22e2d287b9",
+      "mode": "bridge",
+      "passed": true,
+      "bot_connected": true,
+      "menu_verified": true,
+      "measured_hook_categories": [
+        "listener",
+        "task",
+        "packet",
+        "world"
+      ],
+      "evidence": "verification/v0.7/servers/paper-1.21.1.json"
+    },
+    {
+      "family": "paper",
+      "version": "1.21.8",
+      "build": "60",
+      "sha256": "8de7c52c3b02403503d16fac58003f1efef7dd7a0256786843927fa92ee57f1e",
+      "mode": "bridge",
+      "passed": true,
+      "bot_connected": true,
+      "menu_verified": true,
+      "measured_hook_categories": [
+        "listener",
+        "task",
+        "packet",
+        "world"
+      ],
+      "evidence": "verification/v0.7/servers/paper-1.21.8.json"
+    },
+    {
+      "family": "purpur",
+      "version": "1.20.6",
+      "build": "2233",
+      "sha256": "7d5410a978360a46faa76a288b1eab353135d8db16e40329a154402ec1b12d91",
+      "mode": "agent",
+      "passed": true,
+      "bot_connected": true,
+      "menu_verified": false,
+      "measured_hook_categories": [
+        "task",
+        "packet",
+        "world"
+      ],
+      "evidence": "verification/v0.7/servers/purpur-1.20.6.json"
+    },
+    {
+      "family": "purpur",
+      "version": "1.21.11",
+      "build": "2568",
+      "sha256": "ee199511bf0a970ee8459fe3a351703fec37293f00bc2de1c5cb746c7e4acc34",
+      "mode": "bridge",
+      "passed": true,
+      "bot_connected": true,
+      "menu_verified": true,
+      "measured_hook_categories": [
+        "listener",
+        "task",
+        "packet",
+        "world"
+      ],
+      "evidence": "verification/v0.7/servers/purpur-1.21.11.json"
+    },
+    {
+      "family": "purpur",
+      "version": "1.21.4",
+      "build": "2416",
+      "sha256": "5d5e7fbac52581f468768260a6ca3fa5879dcb7839ecf2bfbba342a1c639793d",
+      "mode": "bridge",
+      "passed": true,
+      "bot_connected": true,
+      "menu_verified": true,
+      "measured_hook_categories": [
+        "listener",
+        "task",
+        "packet",
+        "world"
+      ],
+      "evidence": "verification/v0.7/servers/purpur-1.21.4.json"
+    },
+    {
+      "family": "purpur",
+      "version": "1.21.8",
+      "build": "2497",
+      "sha256": "dd7b227f2555601c39cec091df678275f0a81fa7ed68ce954ec4924bb4575c46",
+      "mode": "bridge",
+      "passed": true,
+      "bot_connected": true,
+      "menu_verified": true,
+      "measured_hook_categories": [
+        "listener",
+        "task",
+        "packet",
+        "world"
+      ],
+      "evidence": "verification/v0.7/servers/purpur-1.21.8.json"
+    },
+    {
+      "family": "vanilla",
+      "version": "1.20.4",
+      "build": "1.20.4",
+      "sha256": "c03fa6f39daa69ddf413c965a3a83084db746a7a138ce535a693293b5472d363",
+      "mode": "native",
+      "passed": true,
+      "bot_connected": true,
+      "menu_verified": false,
+      "measured_hook_categories": [],
+      "evidence": "verification/v0.7/servers/vanilla-1.20.4.json"
+    },
+    {
+      "family": "vanilla",
+      "version": "1.21.8",
+      "build": "1.21.8",
+      "sha256": "2349d9a8f0d4be2c40e7692890ef46a4b07015e7955b075460d02793be7fbbe7",
+      "mode": "agent",
+      "passed": true,
+      "bot_connected": true,
+      "menu_verified": false,
+      "measured_hook_categories": [],
+      "evidence": "verification/v0.7/servers/vanilla-1.21.8.json"
+    },
+    {
+      "family": "velocity",
+      "version": "3.4.0-SNAPSHOT",
+      "build": "563",
+      "sha256": "fe53021f3168322cb6cb68f78699866fd098df3c306e4359847a10b0d02689ef",
+      "mode": "agent",
+      "passed": true,
+      "bot_connected": false,
+      "menu_verified": false,
+      "measured_hook_categories": [],
+      "evidence": "verification/v0.7/servers/velocity-3.4.0-SNAPSHOT.json"
+    }
+  ]
+}

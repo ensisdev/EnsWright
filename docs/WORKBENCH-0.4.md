@@ -1,4 +1,4 @@
-# EnsLab 0.4 — ajan çalışma ortamı
+# EnsWright 0.4 — ajan çalışma ortamı
 
 Python SDK/CLI/MCP 0.4.0; yedi Java/Fabric runtime JAR'ı değişmeyen 0.2.0'dır.
 Bu sürüm önceki 36 fikri ortak bir işlem yüzeyine bağlayan çalışma motorlarını
@@ -14,9 +14,9 @@ Daha önceki 1.21.4 gerçek oyun kanıtları `verification/game/` altındadır.
 
 ```sh
 python -m pip install -e '.[visual]'
-enslab workbench examples/workbench-catalog.json
-enslab workbench examples/workbench-analyze.json --output behavior.json
-enslab workbench examples/workbench-menu.json --output learned-menu.json
+enswright workbench examples/workbench-catalog.json
+enswright workbench examples/workbench-analyze.json --output behavior.json
+enswright workbench examples/workbench-menu.json --output learned-menu.json
 ```
 
 Son komut JDK 21 ve dağıtım JAR'larını gerektirir. İlk iki komut JAR'ı çalıştırmadan
@@ -28,7 +28,7 @@ kapanırken sahip olunan oturumlar kapatılır.
 MCP:
 
 ```json
-{"name":"enslab_workbench","arguments":{"action":"catalog"}}
+{"name":"enswright_workbench","arguments":{"action":"catalog"}}
 ```
 
 60 Workbench işlemi, 23 MCP aracının altında erişilebilirdir. Eski SDK/CLI/MCP
@@ -93,19 +93,19 @@ noktası sunması, bu platformların tamamlandığı şeklinde raporlanmaz.
 
 ```json
 {
-  "schema":"enslab.goal/v1",
+  "schema":"enswright.goal/v1",
   "goal":"purchase-stock-consistency",
   "seed":42,
   "max_runs":20,
-  "setup":{"schema":"enslab.scenario/v1","steps":[
-    {"method":"player.create","params":{"name":"EnsLabLearner"}}
+  "setup":{"schema":"enswright.scenario/v1","steps":[
+    {"method":"player.create","params":{"name":"EnsWrightLearner"}}
   ]},
   "paths":[
-    [{"method":"player.command","params":{"player":"EnsLabLearner","command":"labmenu"}},
-     {"method":"inventory.click","params":{"player":"EnsLabLearner","slot":13}}]
+    [{"method":"player.command","params":{"player":"EnsWrightLearner","command":"labmenu"}},
+     {"method":"inventory.click","params":{"player":"EnsWrightLearner","slot":13}}]
   ],
-  "probe":{"method":"inventory.snapshot","params":{"player":"EnsLabLearner"}},
-  "rules":[{"path":"title","op":"equals","value":"EnsLab Market"}]
+  "probe":{"method":"inventory.snapshot","params":{"player":"EnsWrightLearner"}},
+  "rules":[{"path":"title","op":"equals","value":"EnsWright Market"}]
 }
 ```
 
@@ -134,10 +134,10 @@ uygun görüntü/ölçüm adapter'ı gerekir.
 ## Callback tabanlı SDK deneyleri
 
 ```python
-from enslab import Lab
-from enslab.workloads import capacity, causal_experiments
+from enswright import Lab
+from enswright.workloads import capacity, causal_experiments
 
-lab = Lab(".enslab")
+lab = Lab(".enswright")
 # factory() -> context manager Session; workload/measure -> kendi plugin adapter'ın.
 report = capacity(factory, [10, 25, 50], workload, measure,
                   budgets={"purchase_p95_ms": 50, "heap_bytes": 512_000_000})
@@ -159,7 +159,7 @@ ayrıca kullanılmalıdır. Patch otomatik asıl kaynağa uygulanmaz.
 ## Heap analizi
 
 ```sh
-java --source 17 scripts/fixtures/EnsLabHeapFixture.java /tmp/fixture.hprof
+java --source 17 scripts/fixtures/EnsWrightHeapFixture.java /tmp/fixture.hprof
 ```
 
 Fixture, HotSpot diagnostic API ile gerçek dump üretir. `heap.analyze` en fazla

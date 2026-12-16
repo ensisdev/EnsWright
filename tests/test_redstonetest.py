@@ -1,5 +1,5 @@
 import unittest
-from redstonetest import Scenario,Suite
+from enswright import Scenario,Suite
 class FrameworkTests(unittest.TestCase):
  def test_snapshot(self):
   s=Scenario('menu').call('capabilities');suite=Suite('plugin').add('menu',s);s.call('metrics')

@@ -13,13 +13,13 @@ parser=argparse.ArgumentParser()
 parser.add_argument('--output')
 args=parser.parse_args()
 version=tomllib.loads((ROOT/'pyproject.toml').read_text())['project']['version']
-target=Path(args.output).resolve() if args.output else ROOT.parent/f'EnsLab-{version}-source-and-binaries.zip'
+target=Path(args.output).resolve() if args.output else ROOT.parent/f'EnsWright-{version}-source-and-binaries.zip'
 if target.is_relative_to(ROOT):raise SystemExit('Archive output must be outside source tree')
 manifest=json.loads((ROOT/'dist/SHA256.json').read_text())
 for name,expected in manifest.items():
     with (ROOT/'dist'/name).open('rb') as stream:actual=hashlib.file_digest(stream,'sha256').hexdigest()
     if actual!=expected:raise SystemExit(f'JAR hash mismatch: {name}')
-exclude={'.gradle','.kotlin','build','__pycache__','.enslab','.client-build-cache','.git','.venv','node_modules','.enslab-game-runs','.enslab-downloads'}
+exclude={'.gradle','.kotlin','build','__pycache__','.enswright','.client-build-cache','.git','.venv','node_modules','.enslab-game-runs','.enslab-downloads'}
 entries=0
 with zipfile.ZipFile(target,'w',zipfile.ZIP_DEFLATED,compresslevel=6) as archive:
     for base,dirs,files in os.walk(ROOT):
@@ -28,7 +28,7 @@ with zipfile.ZipFile(target,'w',zipfile.ZIP_DEFLATED,compresslevel=6) as archive
             path=Path(base)/name
             if path.is_symlink() or name.endswith(('.pyc','.download')):continue
             if name.startswith('.') and name not in ('.gitignore','.gitattributes','.editorconfig'):continue
-            archive.write(path,Path('EnsLab')/path.relative_to(ROOT));entries+=1
+            archive.write(path,Path('EnsWright')/path.relative_to(ROOT));entries+=1
 with zipfile.ZipFile(target) as archive:
     bad=archive.testzip()
     if bad:raise SystemExit(f'Archive integrity failure: {bad}')

@@ -1,10 +1,10 @@
 {
   "action": "runtime.start",
   "arguments": {
-    "manifest": "fresh-server/enslab-runtime.json",
+    "manifest": "fresh-server/enswright-runtime.json",
     "java": "/jdk8/bin/java",
     "mode": "legacy",
-    "legacy_bridge": "dist/EnsLab-LegacyBridge.jar",
+    "legacy_bridge": "dist/EnsWright-LegacyBridge.jar",
     "ready_timeout": 180
   }
 }

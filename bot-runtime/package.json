@@ -1,9 +1,9 @@
 {
-  "name": "enslab-bot-runtime",
+  "name": "enswright-bot-runtime",
   "version": "0.2.0",
   "private": true,
   "type": "module",
-  "description": "Local protocol-player adapter for EnsLab",
+  "description": "Local protocol-player adapter for EnsWright",
   "dependencies": {"mineflayer": "4.39.0"},
   "engines": {"node": ">=22"}
 }

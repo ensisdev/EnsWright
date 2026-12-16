@@ -5,12 +5,12 @@ import subprocess
 import sys
 import tempfile
 import unittest
-from enslab.model import run_model, observe
-from enslab.matrix import plugin_sets, run_matrix
-from enslab.regression import run_bisect
-from enslab.soak import analyze_samples, run_soak
-from enslab.performance import performance_gate
-from enslab.errors import LabError
+from enswright.model import run_model, observe
+from enswright.matrix import plugin_sets, run_matrix
+from enswright.regression import run_bisect
+from enswright.soak import analyze_samples, run_soak
+from enswright.performance import performance_gate
+from enswright.errors import LabError
 
 
 class LedgerTests(unittest.TestCase):
@@ -97,7 +97,7 @@ class BisectTests(unittest.TestCase):
     def make_repo(self, root, values):
         repo=root/'repo';repo.mkdir()
         def git(*args):return subprocess.check_output(['git','-C',str(repo),*args],text=True).strip()
-        git('init','-q');git('config','user.email','fixture@localhost');git('config','user.name','EnsLab Fixture')
+        git('init','-q');git('config','user.email','fixture@localhost');git('config','user.name','EnsWright Fixture')
         commits=[]
         for i,value in enumerate(values):
             (repo/'value.txt').write_text(str(value))
@@ -109,7 +109,7 @@ class BisectTests(unittest.TestCase):
             root=Path(tmp);repo,commits,git=self.make_repo(root,[0,1,2,3,4,5])
             (repo/'untracked.txt').write_text('keep me')
             (repo/'value.txt').write_text('dirty')
-            result=run_bisect({'schema':'enslab.bisect/v1','repository':str(repo),'good':commits[0],'bad':commits[-1],
+            result=run_bisect({'schema':'enswright.bisect/v1','repository':str(repo),'good':commits[0],'bad':commits[-1],
                 'oracle':[sys.executable,'-c',"from pathlib import Path;raise SystemExit(0 if int(Path('value.txt').read_text())<3 else 1)"]},root/'out')
             self.assertEqual(result['first_bad_commit'],commits[3]);self.assertTrue(result['repository_head_and_status_unchanged'])
             self.assertEqual((repo/'value.txt').read_text(),'dirty')
@@ -118,7 +118,7 @@ class BisectTests(unittest.TestCase):
     def test_skipped_boundary_remains_inconclusive(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp);repo,commits,_=self.make_repo(root,[0,1,2])
-            result=run_bisect({'schema':'enslab.bisect/v1','repository':str(repo),'good':commits[0],'bad':commits[-1],
+            result=run_bisect({'schema':'enswright.bisect/v1','repository':str(repo),'good':commits[0],'bad':commits[-1],
                 'oracle':[sys.executable,'-c',"from pathlib import Path;x=int(Path('value.txt').read_text());raise SystemExit(125 if x==1 else 0 if x==0 else 1)"]},root/'out')
             self.assertEqual(result['status'],'inconclusive');self.assertIsNone(result['first_bad_commit']);self.assertEqual(len(result['candidates']),2)
 
@@ -148,9 +148,9 @@ class WorkflowTests(unittest.TestCase):
                 session=Session(self.root,plugins);self.sessions.append(session);return session
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp);lab=Lab(root)
-            jar=Path(__file__).parents[1]/'dist/EnsLab-Fixture.jar'
-            plan={'schema':'enslab.matrix/v1','options':{},'plugins':{'fixture':{'path':str(jar)}},
-                'scenario':{'schema':'enslab.scenario/v1','steps':[{'method':'plugin-present','save':'present'}, {'assert':{'actual':'$present','equals':True}}]}}
+            jar=Path(__file__).parents[1]/'dist/EnsWright-Fixture.jar'
+            plan={'schema':'enswright.matrix/v1','options':{},'plugins':{'fixture':{'path':str(jar)}},
+                'scenario':{'schema':'enswright.scenario/v1','steps':[{'method':'plugin-present','save':'present'}, {'assert':{'actual':'$present','equals':True}}]}}
             report=run_matrix(lab,plan,root/'out')
             self.assertFalse(report['passed']);self.assertEqual([r['passed'] for r in report['results']],[False,True])
             self.assertTrue(all(s.closed for s in lab.sessions));self.assertEqual(len(report['plugin_sha256']['fixture']),64)
@@ -163,13 +163,13 @@ class WorkflowTests(unittest.TestCase):
                 if method=='discover':return {'tasks':[1]*self.n}
                 return True
         with tempfile.TemporaryDirectory() as tmp:
-            report=run_soak(Session(Path(tmp)),{'schema':'enslab.soak/v1','samples':4,'interval_seconds':0,'budgets':{'tasks':{'delta':1}}})
+            report=run_soak(Session(Path(tmp)),{'schema':'enswright.soak/v1','samples':4,'interval_seconds':0,'budgets':{'tasks':{'delta':1}}})
             self.assertFalse(report['passed']);self.assertTrue(report['complete'])
             self.assertEqual(len(Path(report['samples_path']).read_text().splitlines()),4)
 
     def test_visual_profiles_copy_framebuffer_and_do_not_grade_without_baseline(self):
         from PIL import Image
-        from enslab.visual_matrix import run_visual_matrix
+        from enswright.visual_matrix import run_visual_matrix
         class Client:
             def __init__(self,game):self.game=game;self.closed=False;self.frames=0
             def call(self,method,**params):
@@ -186,8 +186,8 @@ class WorkflowTests(unittest.TestCase):
                 self.clients.append(Client(Path(cwd)));return self.clients[-1]
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp);baseline=root/'baseline.png';Image.new('RGB',(10,10)).save(baseline)
-            plan={'schema':'enslab.visual-matrix/v1','launch':{'argv':['java','--gameDir','old','--width','1280','--height','720']},'mods':[],
-                'scenario':{'schema':'enslab.scenario/v1','steps':[{'method':'client.screen','target':'client'}]},
+            plan={'schema':'enswright.visual-matrix/v1','launch':{'argv':['java','--gameDir','old','--width','1280','--height','720']},'mods':[],
+                'scenario':{'schema':'enswright.scenario/v1','steps':[{'method':'client.screen','target':'client'}]},
                 'variants':[{'name':'tr','language':'tr_tr','gui_scale':3,'baseline':str(baseline)}, {'name':'en'}]}
             server=Server();report=run_visual_matrix(server,plan,root/'out')
             self.assertIsNone(report['passed']);self.assertTrue(report['results'][0]['passed'])
@@ -205,7 +205,7 @@ class IncompleteSoakTest(unittest.TestCase):
                 time.sleep(.01)
                 return {'heapUsedBytes':100,'threadCount':2} if method=='metrics' else {'tasks':[]}
         with tempfile.TemporaryDirectory() as tmp:
-            report=run_soak(Session(Path(tmp)),{'schema':'enslab.soak/v1','samples':20,'interval_seconds':0,'max_seconds':.005})
+            report=run_soak(Session(Path(tmp)),{'schema':'enswright.soak/v1','samples':20,'interval_seconds':0,'max_seconds':.005})
             self.assertFalse(report['passed']);self.assertFalse(report['complete'])
             self.assertEqual(report['reason'],'insufficient-post-warmup-samples')
 

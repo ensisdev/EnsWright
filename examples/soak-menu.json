@@ -1,11 +1,11 @@
 {
-  "schema": "enslab.soak/v1",
+  "schema": "enswright.soak/v1",
   "samples": 100,
   "interval_seconds": 0.1,
   "max_seconds": 120,
   "warmup_samples": 10,
   "workload": {
-    "schema": "enslab.scenario/v1",
+    "schema": "enswright.scenario/v1",
     "steps": [
       {
         "method": "player.command",
@@ -37,7 +37,7 @@
     }
   },
   "setup": {
-    "schema": "enslab.scenario/v1",
+    "schema": "enswright.scenario/v1",
     "steps": [
       {
         "method": "player.create",

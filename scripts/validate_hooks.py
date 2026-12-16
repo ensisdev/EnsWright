@@ -5,8 +5,8 @@ These fixtures are not Paper/Folia/Caffeine/Netty production acceptance.
 import argparse,json,subprocess,sys,tempfile,uuid
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'python'))
-from enslab.profile import from_jfr
-from enslab.profiler_analysis import cache_analysis,traffic_analysis,region_analysis
+from enswright.profile import from_jfr
+from enswright.profiler_analysis import cache_analysis,traffic_analysis,region_analysis
 p=argparse.ArgumentParser();p.add_argument('--java',default='java');p.add_argument('--output',default=str(ROOT/'verification'/('hooks-'+uuid.uuid4().hex[:8])));args=p.parse_args()
 out=Path(args.output).resolve();out.mkdir(parents=True,exist_ok=True)
 with tempfile.TemporaryDirectory() as tmp:
@@ -22,8 +22,8 @@ with tempfile.TemporaryDirectory() as tmp:
     records=[]
     for name,maximum in [('normal',200000),('isolated',200000),('bounded',2)]:
         jfr=out/(name+'.jfr');status=out/(name+'-status.json')
-        cmd=[args.java,f'-javaagent:{ROOT}/dist/EnsLab-Agent.jar=demo.','-Denslab.trace.enabled=false',
-             '-Denslab.hooks=jdbc,cache,listener,task,packet,world,region,client',f'-Denslab.hooks.maxEvents={maximum}',f'-Denslab.hooks.jfr={jfr}',f'-Denslab.hooks.status={status}',
+        cmd=[args.java,f'-javaagent:{ROOT}/dist/EnsWright-Agent.jar=demo.','-Denswright.trace.enabled=false',
+             '-Denswright.hooks=jdbc,cache,listener,task,packet,world,region,client',f'-Denswright.hooks.maxEvents={maximum}',f'-Denswright.hooks.jfr={jfr}',f'-Denswright.hooks.status={status}',
              '-cp',classes,('demo.IsolatedMain' if name=='isolated' else 'demo.HooksFixture'),*([str(classes)] if name=='isolated' else [])]
         result=run(cmd);(out/(name+'-process.txt')).write_text(result.stdout+result.stderr)
         assert 'behavior-preserved' in result.stdout

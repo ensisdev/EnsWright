@@ -1,8 +1,8 @@
 import json, tempfile, unittest, zipfile
 from pathlib import Path
 from unittest.mock import patch
-from enslab import content_runtime
-from enslab.content_runtime import skript_jar, _plugin_name, _mod_id
+from enswright import content_runtime
+from enswright.content_runtime import skript_jar, _plugin_name, _mod_id
 
 
 class ContentRuntimeTests(unittest.TestCase):
@@ -27,7 +27,7 @@ class ContentRuntimeTests(unittest.TestCase):
         def fake_json(url):
             seen.append(url.rsplit("/", 1)[1])
             return release
-        with patch("enslab.provision.get_json", side_effect=fake_json), patch("enslab.provision.fetch", return_value=self.dir / "Skript-x.jar"):
+        with patch("enswright.provision.get_json", side_effect=fake_json), patch("enswright.provision.fetch", return_value=self.dir / "Skript-x.jar"):
             for game, expected in (("1.19.4", "2.11.2"), ("1.20.4", "2.13.2"), ("1.21.4", "2.14.3"), ("1.21.5", "2.17.1"), ("26.3", "2.17.1")):
                 self.assertEqual(skript_jar(game, self.dir)[1], expected, game)
             self.assertEqual(skript_jar("1.16.5", self.dir, version="2.6.4")[1], "2.6.4")

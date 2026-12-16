@@ -1,0 +1,803 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EnsWright Studio — Playwright for Minecraft</title>
+<style>
+:root{
+  --bg:#090b10;--surface:#10141e;--elev:#151b28;--hover:#1a2233;
+  --border:rgba(255,255,255,0.08);--border-strong:rgba(255,255,255,0.14);
+  --text:#eef2ff;--muted:#8b97b1;--dim:#5d6882;
+  --accent:#6366f1;--accent-soft:rgba(99,102,241,0.14);
+  --cyan:#38bdf8;--green:#10b981;--amber:#f59e0b;--red:#ef4444;
+  --radius:12px;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font:13.5px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif;
+  display:flex;flex-direction:column;overflow:hidden;
+}
+button,input,select,textarea{font:inherit;color:inherit}
+
+/* Top Navigation Bar */
+header{
+  height:56px;flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:0 20px;background:rgba(16,20,30,0.85);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);z-index:20;
+}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:-0.01em}
+.logo{
+  width:28px;height:28px;border-radius:8px;display:grid;place-items:center;
+  background:linear-gradient(135deg,#6366f1,#38bdf8);color:#fff;font-size:13px;font-weight:700;
+  box-shadow:0 4px 14px rgba(99,102,241,0.35);
+}
+.badge{
+  font-size:11px;font-weight:500;padding:3px 9px;border-radius:999px;
+  background:rgba(255,255,255,0.05);border:1px solid var(--border);color:var(--muted);
+}
+.badge-live{color:#6ee7b7;background:rgba(16,185,129,0.1);border-color:rgba(16,185,129,0.25)}
+.search-wrap{flex:1;max-width:440px;position:relative}
+.search-input{
+  width:100%;height:34px;background:var(--bg);border:1px solid var(--border);border-radius:9px;
+  padding:0 46px 0 34px;font-size:13px;outline:none;transition:border-color .15s,box-shadow .15s;
+}
+.search-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.search-ico{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--dim);pointer-events:none;font-size:13px}
+.search-kbd{
+  position:absolute;right:8px;top:50%;transform:translateY(-50%);font-family:var(--mono);
+  font-size:10px;color:var(--dim);border:1px solid var(--border);border-radius:5px;padding:1px 5px;
+}
+.top-actions{display:flex;align-items:center;gap:8px}
+.btn{
+  display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:8px;
+  background:var(--elev);border:1px solid var(--border);cursor:pointer;font-size:12.5px;font-weight:500;
+  transition:background .15s,border-color .15s,transform .08s;
+}
+.btn:hover{background:var(--hover);border-color:var(--border-strong)}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--accent);border-color:transparent;color:#fff}
+.btn-primary:hover{background:#5558e6}
+.btn-sm{height:28px;padding:0 10px;font-size:12px;border-radius:7px}
+.btn.on{background:var(--accent-soft);border-color:rgba(99,102,241,0.5);color:#c7d2fe}
+
+/* Workspace Layout */
+.workspace{flex:1;display:grid;grid-template-columns:288px 1fr;min-height:0}
+aside{
+  background:var(--surface);border-right:1px solid var(--border);
+  overflow-y:auto;padding:16px 12px;display:flex;flex-direction:column;gap:20px;
+}
+.sec-head{
+  display:flex;align-items:center;justify-content:space-between;padding:0 8px 6px;
+  font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);
+}
+.list{display:flex;flex-direction:column;gap:3px}
+.item{
+  width:100%;text-align:left;padding:9px 10px;border-radius:9px;border:1px solid transparent;
+  background:transparent;cursor:pointer;transition:background .12s,border-color .12s;
+  display:flex;flex-direction:column;gap:3px;
+}
+.item:hover{background:rgba(255,255,255,0.04)}
+.item.active{background:var(--accent-soft);border-color:rgba(99,102,241,0.4)}
+.item-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.item-title{font-weight:500;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item-sub{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.dot{width:7px;height:7px;border-radius:50%;flex:0 0 auto;background:var(--dim)}
+.dot.passed,.dot.PASS{background:var(--green)}
+.dot.warn,.dot.WARN{background:var(--amber)}
+.dot.failed,.dot.FAIL{background:var(--red)}
+.pill{
+  font-size:10.5px;font-weight:600;padding:1px 7px;border-radius:999px;flex:0 0 auto;
+  background:rgba(56,189,248,0.12);color:#7dd3fc;border:1px solid rgba(56,189,248,0.22);
+}
+.pill-green{background:rgba(16,185,129,0.12);color:#6ee7b7;border-color:rgba(16,185,129,0.25)}
+.pill-amber{background:rgba(245,158,11,0.12);color:#fcd34d;border-color:rgba(245,158,11,0.25)}
+.pill-red{background:rgba(239,68,68,0.12);color:#fca5a5;border-color:rgba(239,68,68,0.25)}
+
+main{display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden}
+.tabs-bar{
+  display:flex;align-items:center;justify-content:space-between;padding:10px 24px 0;
+  border-bottom:1px solid var(--border);background:var(--bg);gap:12px;
+}
+.tabs{display:flex;gap:4px;overflow-x:auto}
+.tab-btn{
+  padding:9px 14px;border:0;border-bottom:2px solid transparent;background:transparent;
+  color:var(--muted);font-weight:500;font-size:13px;cursor:pointer;white-space:nowrap;
+  transition:color .12s,border-color .12s;
+}
+.tab-btn:hover{color:var(--text)}
+.tab-btn.active{color:var(--text);border-bottom-color:var(--accent)}
+.metrics-strip{display:flex;gap:14px;align-items:center;padding-bottom:8px;font-size:12px;color:var(--muted)}
+.metrics-strip b{color:var(--text);font-family:var(--mono)}
+
+.pane{flex:1;overflow-y:auto;padding:20px 24px}
+
+/* 3D Hero Stage */
+.stage-grid{display:grid;grid-template-columns:1fr 310px;gap:16px;align-items:start}
+.viewport-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;
+}
+.viewport-head{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:12px 14px;border-bottom:1px solid var(--border);background:rgba(255,255,255,0.015);
+}
+.viewport-title{font-weight:600;font-size:14px;display:flex;align-items:center;gap:8px}
+.cam-bar{display:flex;gap:4px;flex-wrap:wrap}
+.canvas-box{position:relative;height:440px;background:radial-gradient(circle at 50% 42%,#131a2a 0%,#07090e 75%)}
+canvas{width:100%;height:100%;display:block;cursor:grab}
+canvas:active{cursor:grabbing}
+.canvas-hud{
+  position:absolute;left:12px;bottom:12px;pointer-events:none;font-family:var(--mono);font-size:11px;
+  color:var(--muted);background:rgba(9,11,16,0.72);backdrop-filter:blur(6px);
+  padding:4px 9px;border-radius:7px;border:1px solid var(--border);
+}
+.player-bar{
+  display:flex;align-items:center;gap:10px;padding:10px 14px;border-top:1px solid var(--border);
+  background:var(--elev);flex-wrap:wrap;
+}
+.scrubber{flex:1;min-width:160px;accent-color:var(--accent);cursor:pointer}
+.frame-label{font-family:var(--mono);font-size:12px;color:var(--text);min-width:140px}
+
+.inspector{display:flex;flex-direction:column;gap:12px}
+.card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px;
+}
+.card h3{margin:0 0 10px;font-size:12.5px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.kv{display:grid;grid-template-columns:1fr auto;gap:6px 12px;font-size:12.5px}
+.kv span:nth-child(odd){color:var(--muted)}
+.kv span:nth-child(even){font-family:var(--mono);text-align:right}
+.mat-chip{
+  display:inline-flex;align-items:center;gap:6px;padding:4px 8px;border-radius:7px;
+  background:var(--elev);border:1px solid var(--border);font-size:11.5px;margin:2px;
+}
+.swatch{width:10px;height:10px;border-radius:3px}
+.sheet-preview{width:100%;border-radius:8px;border:1px solid var(--border);margin-top:8px;display:block}
+textarea{
+  width:100%;min-height:92px;background:var(--bg);border:1px solid var(--border);border-radius:8px;
+  padding:9px;font-family:var(--mono);font-size:11.5px;resize:vertical;outline:none;margin-top:8px;
+}
+textarea:focus{border-color:var(--accent)}
+
+/* Tables, Checks, Audit, Spark, Trace, GUI */
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--border)}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--dim);font-weight:600}
+.check-list{display:flex;flex-direction:column;gap:8px}
+.check-row{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:12px;
+  padding:10px 12px;border-radius:9px;background:var(--elev);border:1px solid var(--border);
+}
+.bar-row{margin:8px 0}
+.bar-meta{display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;font-family:var(--mono)}
+.bar-track{height:8px;background:var(--bg);border-radius:999px;overflow:hidden;border:1px solid var(--border)}
+.bar-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--cyan));border-radius:999px}
+.inv-grid{display:grid;grid-template-columns:repeat(9,minmax(46px,56px));gap:6px;margin-top:12px}
+.slot{
+  aspect-ratio:1;background:var(--bg);border:1px solid var(--border);border-radius:8px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px;
+  font-size:10px;text-align:center;color:var(--muted);position:relative;overflow:hidden;
+}
+.slot.filled{background:var(--elev);border-color:var(--border-strong);color:var(--text)}
+.slot .cnt{position:absolute;right:4px;bottom:2px;font-family:var(--mono);font-size:10px;color:#7dd3fc;font-weight:600}
+.raw-pre{
+  margin-top:10px;background:var(--bg);border:1px solid var(--border);border-radius:9px;padding:12px;
+  font-family:var(--mono);font-size:11.5px;overflow:auto;max-height:360px;white-space:pre-wrap;
+}
+.empty{padding:36px 20px;text-align:center;color:var(--muted)}
+@media (max-width:980px){.workspace{grid-template-columns:1fr}.stage-grid{grid-template-columns:1fr}aside{max-height:220px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="logo">EW</div>
+    <span>EnsWright Studio</span>
+    <span class="badge badge-live" id="sseStatus">● Bağlanıyor</span>
+  </div>
+  <div class="search-wrap">
+    <span class="search-ico">⌕</span>
+    <input id="searchInput" class="search-input" placeholder="3D sahne, animasyon veya test koşusu ara..." autocomplete="off">
+    <span class="search-kbd">Ctrl K</span>
+  </div>
+  <div class="top-actions">
+    <button class="btn" id="refreshBtn">↻ Yenile</button>
+  </div>
+</header>
+
+<div class="workspace">
+  <aside>
+    <div>
+      <div class="sec-head"><span>3D &amp; BlockDisplay</span><span id="sceneCount">0</span></div>
+      <div class="list" id="scenesList"></div>
+    </div>
+    <div>
+      <div class="sec-head"><span>Test &amp; Denetim Koşuları</span><span id="runCount">0</span></div>
+      <div class="list" id="runsList"></div>
+    </div>
+  </aside>
+
+  <main>
+    <div class="tabs-bar">
+      <nav class="tabs" id="tabs"></nav>
+      <div class="metrics-strip" id="metricsStrip"></div>
+    </div>
+    <div class="pane" id="pane"></div>
+  </main>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const state = {
+  tab: '3D',
+  query: '',
+  overview: null,
+  selectedScene: null,
+  selectedRun: null,
+  selectedPart: null,
+  showRaw: false,
+  showSpawnBox: false,
+  events: [],
+  anim: { frame: 0, playing: true, speed: 1, loop: true, autoOrbit: false, timer: null },
+  view: { yaw: 0.72, pitch: 0.45, zoom: 1.0, grid: true, axes: true, wire: false, dragging: false, lx: 0, ly: 0, hitPolys: [] },
+};
+
+function el(tag, text, cls) {
+  const n = document.createElement(tag);
+  if (text != null) n.textContent = text;
+  if (cls) n.className = cls;
+  return n;
+}
+
+async function api(url, opts) {
+  const r = await fetch(url, opts);
+  if (!r.ok) throw new Error(await r.text());
+  return r.json();
+}
+
+function activeSceneParts() {
+  const sc = state.selectedScene;
+  if (!sc) return [];
+  if (Array.isArray(sc.frames) && sc.frames.length) {
+    const idx = Math.max(0, Math.min(sc.frames.length - 1, state.anim.frame));
+    return sc.frames[idx]?.parts || [];
+  }
+  return sc.parts || [];
+}
+
+function rotatePoint(pt, euler, quat) {
+  let [x, y, z] = pt;
+  if (quat && quat.length === 4 && (quat[0] || quat[1] || quat[2] || Math.abs(quat[3] - 1) > 1e-4)) {
+    const [qx, qy, qz, qw] = quat;
+    const ix = qw * x + qy * z - qz * y;
+    const iy = qw * y + qz * x - qx * z;
+    const iz = qw * z + qx * y - qy * x;
+    const iw = -qx * x - qy * y - qz * z;
+    return [
+      ix * qw + iw * -qx + iy * -qz - iz * -qy,
+      iy * qw + iw * -qy + iz * -qx - ix * -qz,
+      iz * qw + iw * -qz + ix * -qy - iy * -qx,
+    ];
+  }
+  const [rx, ry, rz] = euler || [0, 0, 0];
+  if (rx) { const c = Math.cos(rx), s = Math.sin(rx), ny = y * c - z * s, nz = y * s + z * c; y = ny; z = nz; }
+  if (ry) { const c = Math.cos(ry), s = Math.sin(ry), nx = x * c + z * s, nz = -x * s + z * c; x = nx; z = nz; }
+  if (rz) { const c = Math.cos(rz), s = Math.sin(rz), nx = x * c - y * s, ny = x * s + y * c; x = nx; y = ny; }
+  return [x, y, z];
+}
+
+function draw3D(canvas) {
+  if (!canvas) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const w = canvas.clientWidth || 720, h = canvas.clientHeight || 440;
+  canvas.width = Math.round(w * dpr);
+  canvas.height = Math.round(h * dpr);
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, w, h);
+
+  const parts = activeSceneParts();
+  if (!parts.length) {
+    ctx.fillStyle = '#8b97b1';
+    ctx.font = '13px system-ui';
+    ctx.fillText('Soldan bir BlockDisplay animasyonu veya 3D sahne seçin.', 24, 42);
+    state.view.hitPolys = [];
+    return;
+  }
+
+  let minX = 1e9, minY = 1e9, minZ = 1e9, maxX = -1e9, maxY = -1e9, maxZ = -1e9;
+  const allPts = [];
+  for (const p of parts) {
+    const [px, py, pz] = p.pos || [0, 0, 0];
+    const [sx, sy, sz] = p.scale || [1, 1, 1];
+    minX = Math.min(minX, px - Math.abs(sx)); maxX = Math.max(maxX, px + Math.abs(sx) + 0.5);
+    minY = Math.min(minY, py - Math.abs(sy)); maxY = Math.max(maxY, py + Math.abs(sy) + 0.5);
+    minZ = Math.min(minZ, pz - Math.abs(sz)); maxZ = Math.max(maxZ, pz + Math.abs(sz) + 0.5);
+  }
+  const cx = (minX + maxX) / 2, cy = (minY + maxY) / 2, cz = (minZ + maxZ) / 2;
+  const span = Math.max(2.6, maxX - minX, maxY - minY, maxZ - minZ);
+  const scale = (Math.min(w, h) * 0.52 / span) * state.view.zoom;
+  const { yaw, pitch } = state.view;
+  const cyy = Math.cos(yaw), syy = Math.sin(yaw), cpp = Math.cos(pitch), spp = Math.sin(pitch);
+
+  const proj = pt => {
+    const x = pt[0] - cx, y = pt[1] - cy, z = pt[2] - cz;
+    const x1 = x * cyy - z * syy, z1 = x * syy + z * cyy;
+    const y2 = y * cpp - z1 * spp, z2 = y * spp + z1 * cpp;
+    return [w / 2 + x1 * scale, h / 2 - y2 * scale, z2];
+  };
+
+  if (state.view.grid) {
+    const gy = minY;
+    ctx.strokeStyle = 'rgba(255,255,255,0.06)';
+    ctx.lineWidth = 1;
+    for (let g = -5; g <= 5; g++) {
+      const a = proj([cx + g, gy, cz - 5]), b = proj([cx + g, gy, cz + 5]);
+      ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+      const c = proj([cx - 5, gy, cz + g]), d = proj([cx + 5, gy, cz + g]);
+      ctx.beginPath(); ctx.moveTo(c[0], c[1]); ctx.lineTo(d[0], d[1]); ctx.stroke();
+    }
+  }
+
+  if (state.view.axes) {
+    const o = proj([cx, cy, cz]);
+    for (const [vec, col, lbl] of [[[1.4,0,0],'#ef4444','X'], [[0,1.4,0],'#10b981','Y'], [[0,0,1.4],'#38bdf8','Z']]) {
+      const tip = proj([cx + vec[0], cy + vec[1], cz + vec[2]]);
+      ctx.strokeStyle = col; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(o[0], o[1]); ctx.lineTo(tip[0], tip[1]); ctx.stroke();
+      ctx.fillStyle = col; ctx.font = '10px monospace'; ctx.fillText(lbl, tip[0] + 3, tip[1]);
+    }
+  }
+
+  const CUBE_FACES = [
+    [[0,0,1],[1,0,1],[1,1,1],[0,1,1], 1.00],
+    [[1,0,0],[0,0,0],[0,1,0],[1,1,0], 0.70],
+    [[0,1,0],[0,1,1],[1,1,1],[1,1,0], 1.15],
+    [[0,0,0],[1,0,0],[1,0,1],[0,0,1], 0.52],
+    [[1,0,1],[1,0,0],[1,1,0],[1,1,1], 0.88],
+    [[0,0,0],[0,0,1],[0,1,1],[0,1,0], 0.78],
+  ];
+
+  const faces = [];
+  for (let pi = 0; pi < parts.length; pi++) {
+    const p = parts[pi];
+    const [px, py, pz] = p.pos || [0, 0, 0];
+    const [sx, sy, sz] = p.scale || [1, 1, 1];
+    const rgb = p.color || [130, 175, 225];
+    const isSel = state.selectedPart && state.selectedPart.id === p.id;
+    for (const f of CUBE_FACES) {
+      const pts = [];
+      for (let i = 0; i < 4; i++) {
+        const local = [(f[i][0] - 0.5) * sx, f[i][1] * sy, (f[i][2] - 0.5) * sz];
+        const r = rotatePoint(local, p.euler, p.quat);
+        pts.push(proj([px + r[0], py + r[1], pz + r[2]]));
+      }
+      const depth = (pts[0][2] + pts[1][2] + pts[2][2] + pts[3][2]) / 4;
+      const lit = f[4];
+      faces.push({
+        part: p, pts, depth, isSel,
+        fill: `rgb(${Math.min(255, Math.round(rgb[0]*lit))},${Math.min(255, Math.round(rgb[1]*lit))},${Math.min(255, Math.round(rgb[2]*lit))})`
+      });
+    }
+  }
+  faces.sort((a, b) => a.depth - b.depth);
+  state.view.hitPolys = faces;
+
+  for (const f of faces) {
+    ctx.beginPath();
+    ctx.moveTo(f.pts[0][0], f.pts[0][1]);
+    for (let i = 1; i < 4; i++) ctx.lineTo(f.pts[i][0], f.pts[i][1]);
+    ctx.closePath();
+    if (!state.view.wire) {
+      ctx.fillStyle = f.fill;
+      ctx.fill();
+    }
+    ctx.strokeStyle = f.isSel ? '#38bdf8' : 'rgba(9,11,16,0.45)';
+    ctx.lineWidth = f.isSel ? 2 : 1;
+    ctx.stroke();
+  }
+}
+
+function pointInQuad(px, py, pts) {
+  let inside = false;
+  for (let i = 0, j = 3; i < 4; j = i++) {
+    const xi = pts[i][0], yi = pts[i][1], xj = pts[j][0], yj = pts[j][1];
+    if (((yi > py) !== (yj > py)) && (px < (xj - xi) * (py - yi) / (yj - yi + 1e-9) + xi)) inside = !inside;
+  }
+  return inside;
+}
+
+function syncAnimationTimer() {
+  if (state.anim.timer) { clearInterval(state.anim.timer); state.anim.timer = null; }
+  const sc = state.selectedScene;
+  const hasFrames = sc && Array.isArray(sc.frames) && sc.frames.length > 1;
+  if ((!hasFrames && !state.view.grid) || state.tab !== '3D') return;
+  if (state.anim.playing && (hasFrames || state.anim.autoOrbit)) {
+    const ms = Math.max(40, Math.round(95 / state.anim.speed));
+    state.anim.timer = setInterval(() => {
+      if (hasFrames) {
+        if (state.anim.frame + 1 < sc.frames.length) state.anim.frame++;
+        else if (state.anim.loop) state.anim.frame = 0;
+        else { state.anim.playing = false; syncAnimationTimer(); renderMain(); return; }
+      }
+      if (state.anim.autoOrbit) state.view.yaw += 0.03;
+      const canvas = $('viewportCanvas');
+      const scrub = $('animScrubber');
+      const lbl = $('animLabel');
+      const hud = $('viewportHud');
+      if (scrub) scrub.value = state.anim.frame;
+      if (lbl && hasFrames) {
+        const f = sc.frames[state.anim.frame];
+        lbl.textContent = `Kare ${state.anim.frame + 1} / ${sc.frames.length} · ${f.label || ''}`;
+      }
+      if (hud) hud.textContent = `${activeSceneParts().length} parça · Sürükle: Döndür · Scroll: Yakınlaş · Tıkla: İncele`;
+      draw3D(canvas);
+    }, ms);
+  }
+}
+
+function renderSidebar() {
+  const ov = state.overview;
+  if (!ov) return;
+  const q = state.query.trim().toLowerCase();
+  const scenes = (ov.scenes3d || []).filter(s => !q || (s.title || s.id).toLowerCase().includes(q));
+  const runs = (ov.runs || []).filter(r => !q || (r.title || r.id || '').toLowerCase().includes(q) || (r.kind || '').toLowerCase().includes(q));
+  $('sceneCount').textContent = scenes.length;
+  $('runCount').textContent = runs.length;
+
+  const sl = $('scenesList'); sl.replaceChildren();
+  if (!scenes.length) sl.append(el('div', 'Sahne bulunamadı', 'item-sub'));
+  for (const s of scenes) {
+    const b = el('button', null, 'item' + (state.selectedScene?.id === s.id ? ' active' : ''));
+    const top = el('div', null, 'item-top');
+    top.append(el('span', s.title || s.id, 'item-title'));
+    const fc = s.frame_count || 1;
+    top.append(el('span', fc > 1 ? `▶ ${fc} kare` : `${s.parts} parça`, 'pill'));
+    b.append(top);
+    b.onclick = async () => {
+      state.selectedScene = await api('/api/scenes3d/' + encodeURIComponent(s.id));
+      state.anim.frame = 0; state.anim.playing = (state.selectedScene.frames?.length || 0) > 1;
+      state.selectedPart = null; state.tab = '3D';
+      renderSidebar(); renderMain();
+    };
+    sl.append(b);
+  }
+
+  const rl = $('runsList'); rl.replaceChildren();
+  if (!runs.length) rl.append(el('div', 'Koşu bulunamadı', 'item-sub'));
+  for (const r of runs) {
+    const b = el('button', null, 'item' + (state.selectedRun?.id === r.id ? ' active' : ''));
+    const top = el('div', null, 'item-top');
+    const left = el('div', null, 'item-sub');
+    left.append(el('span', null, 'dot ' + (r.status || '')), el('span', r.title || r.id, 'item-title'));
+    top.append(left);
+    b.append(top, el('span', `${r.kind}${r.duration_ms != null ? ' · ' + r.duration_ms + ' ms' : ''}`, 'item-sub'));
+    b.onclick = async () => {
+      state.selectedRun = await api('/api/runs/' + encodeURIComponent(r.id));
+      const map = { audit: 'Audit', profile: 'Spark', trace: 'Spark' };
+      if (state.tab === '3D') state.tab = map[r.kind] || 'Runs';
+      renderSidebar(); renderMain();
+    };
+    rl.append(b);
+  }
+}
+
+function renderMain() {
+  if (state.overview) {
+    const c = state.overview.counts || {};
+    $('metricsStrip').innerHTML = `<span><b>${c.scenes3d || 0}</b> Sahne</span><span><b>${c.passed || 0}</b>/${c.runs || 0} Geçen</span><span><b>${(state.overview.families || []).length}</b> Yazılım</span>`;
+  }
+
+  const tabsEl = $('tabs'); tabsEl.replaceChildren();
+  const defs = [['3D', '◆ 3D & Animasyon'], ['Runs', '✓ Test & Matris'], ['GUI', '⊞ GUI / Envanter'], ['Spark', '⚡ Spark+ & Trace'], ['Audit', '🛡 Güvenlik / Audit']];
+  for (const [id, label] of defs) {
+    const b = el('button', label, 'tab-btn' + (state.tab === id ? ' active' : ''));
+    b.onclick = () => { state.tab = id; renderMain(); };
+    tabsEl.append(b);
+  }
+
+  const pane = $('pane'); pane.replaceChildren();
+  if (state.tab === '3D') render3DTab(pane);
+  else if (state.tab === 'Runs') renderRunsTab(pane);
+  else if (state.tab === 'GUI') renderGuiTab(pane);
+  else if (state.tab === 'Spark') renderSparkTraceTab(pane);
+  else if (state.tab === 'Audit') renderAuditTab(pane);
+  syncAnimationTimer();
+}
+
+function render3DTab(pane) {
+  const sc = state.selectedScene;
+  const frames = sc?.frames || [];
+  const parts = activeSceneParts();
+  const wrap = el('div', null, 'stage-grid');
+
+  // Left: Viewport + Player
+  const vc = el('div', null, 'viewport-card');
+  const vh = el('div', null, 'viewport-head');
+  const titleEl = el('div', null, 'viewport-title');
+  titleEl.append(el('span', sc ? sc.title : '3D BlockDisplay Sahnesi'));
+  if (frames.length > 1) titleEl.append(el('span', `${frames.length} karelik animasyon`, 'pill'));
+
+  const camBar = el('div', null, 'cam-bar');
+  for (const [lbl, y, p] of [['İzo', 0.72, 0.45], ['Ön', 0, 0.04], ['Yan', 1.57, 0.04], ['Üst', 0, 1.48]]) {
+    const b = el('button', lbl, 'btn btn-sm');
+    b.onclick = () => { state.view.yaw = y; state.view.pitch = p; draw3D($('viewportCanvas')); };
+    camBar.append(b);
+  }
+  const gridBtn = el('button', 'Izgara', 'btn btn-sm' + (state.view.grid ? ' on' : ''));
+  gridBtn.onclick = () => { state.view.grid = !state.view.grid; gridBtn.classList.toggle('on', state.view.grid); draw3D($('viewportCanvas')); };
+  const wireBtn = el('button', 'Tel', 'btn btn-sm' + (state.view.wire ? ' on' : ''));
+  wireBtn.onclick = () => { state.view.wire = !state.view.wire; wireBtn.classList.toggle('on', state.view.wire); draw3D($('viewportCanvas')); };
+  camBar.append(gridBtn, wireBtn);
+  vh.append(titleEl, camBar);
+
+  const cbox = el('div', null, 'canvas-box');
+  const canvas = el('canvas'); canvas.id = 'viewportCanvas';
+  const hud = el('div', `${parts.length} parça · Sürükle: Döndür · Scroll: Yakınlaş · Tıkla: İncele`, 'canvas-hud'); hud.id = 'viewportHud';
+  cbox.append(canvas, hud);
+
+  const pbar = el('div', null, 'player-bar');
+  const playBtn = el('button', state.anim.playing ? '❚❚ Duraklat' : '▶ Oynat', 'btn btn-sm btn-primary');
+  playBtn.onclick = () => { state.anim.playing = !state.anim.playing; playBtn.textContent = state.anim.playing ? '❚❚ Duraklat' : '▶ Oynat'; syncAnimationTimer(); };
+  pbar.append(playBtn);
+
+  if (frames.length > 1) {
+    const prevBtn = el('button', '‹', 'btn btn-sm');
+    prevBtn.onclick = () => { state.anim.playing = false; state.anim.frame = Math.max(0, state.anim.frame - 1); renderMain(); };
+    const nextBtn = el('button', '›', 'btn btn-sm');
+    nextBtn.onclick = () => { state.anim.playing = false; state.anim.frame = Math.min(frames.length - 1, state.anim.frame + 1); renderMain(); };
+    const scrub = el('input'); scrub.type = 'range'; scrub.min = 0; scrub.max = frames.length - 1; scrub.value = state.anim.frame; scrub.className = 'scrubber'; scrub.id = 'animScrubber';
+    scrub.oninput = e => { state.anim.playing = false; state.anim.frame = Number(e.target.value); $('animLabel').textContent = `Kare ${state.anim.frame + 1} / ${frames.length} · ${frames[state.anim.frame]?.label || ''}`; draw3D($('viewportCanvas')); };
+    const lbl = el('span', `Kare ${state.anim.frame + 1} / ${frames.length} · ${frames[state.anim.frame]?.label || ''}`, 'frame-label'); lbl.id = 'animLabel';
+    const spd = el('select', null, 'btn btn-sm');
+    for (const v of [0.25, 0.5, 1, 2]) { const o = el('option', v + 'x'); o.value = v; if (state.anim.speed === v) o.selected = true; spd.append(o); }
+    spd.onchange = e => { state.anim.speed = Number(e.target.value); syncAnimationTimer(); };
+    pbar.append(prevBtn, scrub, nextBtn, lbl, spd);
+  }
+  const orbBtn = el('button', 'Oto-Dönüş', 'btn btn-sm' + (state.anim.autoOrbit ? ' on' : ''));
+  orbBtn.onclick = () => { state.anim.autoOrbit = !state.anim.autoOrbit; if (state.anim.autoOrbit) state.anim.playing = true; orbBtn.classList.toggle('on', state.anim.autoOrbit); syncAnimationTimer(); };
+  pbar.append(orbBtn);
+
+  vc.append(vh, cbox, pbar);
+
+  // Right: Clean Inspector
+  const insp = el('div', null, 'inspector');
+  const sum = el('div', null, 'card');
+  sum.append(el('h3', 'Sahne Özeti'));
+  const kv = el('div', null, 'kv');
+  const a = sc?.analysis || {};
+  kv.append(
+    el('span', 'Aktif Karedeki Display'), el('span', String(parts.length)),
+    el('span', 'Anomali Sayısı'), el('span', String((a.anomalies || []).length)),
+    el('span', 'Boyutlar (X × Y × Z)'), el('span', a.bounds?.size ? a.bounds.size.map(n => n.toFixed(1)).join(' × ') : '-')
+  );
+  sum.append(kv);
+
+  const mats = {};
+  for (const pt of parts) mats[pt.material || pt.kind || 'block'] = pt.color || [130, 175, 225];
+  const matBox = el('div'); matBox.style.marginTop = '10px';
+  for (const [mname, rgb] of Object.entries(mats).slice(0, 8)) {
+    const ch = el('span', null, 'mat-chip');
+    const sw = el('span', null, 'swatch'); sw.style.background = `rgb(${rgb[0]},${rgb[1]},${rgb[2]})`;
+    ch.append(sw, el('span', mname.replace('minecraft:', '')));
+    matBox.append(ch);
+  }
+  sum.append(matBox);
+  insp.append(sum);
+
+  const selCard = el('div', null, 'card');
+  selCard.append(el('h3', 'Seçili Parça Müfettişi'));
+  if (state.selectedPart) {
+    const sp = state.selectedPart;
+    const skv = el('div', null, 'kv');
+    skv.append(
+      el('span', 'Materyal / Tür'), el('span', String(sp.material || sp.kind).replace('minecraft:', '')),
+      el('span', 'Konum'), el('span', (sp.pos || [0,0,0]).map(v => Number(v).toFixed(2)).join(', ')),
+      el('span', 'Ölçek'), el('span', (sp.scale || [1,1,1]).map(v => Number(v).toFixed(2)).join(' × ')),
+    );
+    selCard.append(skv);
+  } else {
+    selCard.append(el('div', 'Detayları görmek için 3D tuvaldeki herhangi bir parçaya tıklayın.', 'item-sub'));
+  }
+  insp.append(selCard);
+
+  const toolCard = el('div', null, 'card');
+  const toggleSpawn = el('button', state.showSpawnBox ? '− Hızlı Test Kutusunu Gizle' : '+ /summon veya JSON Test Et', 'btn');
+  toggleSpawn.style.width = '100%';
+  toggleSpawn.onclick = () => { state.showSpawnBox = !state.showSpawnBox; renderMain(); };
+  toolCard.append(toggleSpawn);
+  if (state.showSpawnBox) {
+    const ta = el('textarea'); ta.placeholder = '/summon minecraft:block_display ~ ~ ~ {block_state:{Name:"minecraft:diamond_block"}}';
+    const go = el('button', '3D Sahnede Önizle', 'btn btn-primary'); go.style.marginTop = '8px'; go.style.width = '100%';
+    go.onclick = async () => {
+      if (!ta.value.trim()) return;
+      const res = await api('/api/actions/preview3d', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ source: ta.value, title: 'Canlı Studio 3D' }) });
+      state.selectedScene = await api('/api/scenes3d/' + encodeURIComponent(res.scene_id));
+      state.anim.frame = 0; state.showSpawnBox = false;
+      await refreshOverview(); renderMain();
+    };
+    toolCard.append(ta, go);
+  }
+  if (sc?.sheet_rel) {
+    const img = el('img', null, 'sheet-preview');
+    img.src = '/api/artifacts/' + encodeURIComponent(sc.sheet_rel).replace(/%2F/g, '/');
+    toolCard.append(img);
+  }
+  insp.append(toolCard);
+
+  wrap.append(vc, insp);
+  pane.append(wrap);
+
+  canvas.onmousedown = e => { state.view.dragging = true; state.view.lx = e.clientX; state.view.ly = e.clientY; state.view.moved = 0; };
+  window.onmouseup = () => { state.view.dragging = false; };
+  window.onmousemove = e => {
+    if (!state.view.dragging) return;
+    const dx = e.clientX - state.view.lx, dy = e.clientY - state.view.ly;
+    state.view.moved += Math.hypot(dx, dy);
+    state.view.yaw += dx * 0.01;
+    state.view.pitch = Math.max(-1.5, Math.min(1.5, state.view.pitch + dy * 0.01));
+    state.view.lx = e.clientX; state.view.ly = e.clientY;
+    draw3D(canvas);
+  };
+  canvas.onclick = e => {
+    if (state.view.moved > 5) return;
+    const r = canvas.getBoundingClientRect();
+    const x = e.clientX - r.left, y = e.clientY - r.top;
+    for (let i = state.view.hitPolys.length - 1; i >= 0; i--) {
+      if (pointInQuad(x, y, state.view.hitPolys[i].pts)) {
+        state.selectedPart = state.view.hitPolys[i].part;
+        renderMain();
+        return;
+      }
+    }
+  };
+  canvas.onwheel = e => { e.preventDefault(); state.view.zoom = Math.max(0.3, Math.min(4.0, state.view.zoom * (e.deltaY > 0 ? 0.9 : 1.1))); draw3D(canvas); };
+  requestAnimationFrame(() => draw3D(canvas));
+}
+
+function renderRunsTab(pane) {
+  const r = state.selectedRun;
+  if (!r) { pane.append(el('div', 'Soldan bir test veya matris koşusu seçin.', 'empty')); return; }
+  const card = el('div', null, 'card');
+  const head = el('div', null, 'item-top');
+  head.append(el('h2', r.title || r.id), el('span', (r.status || 'DONE').toUpperCase(), 'pill ' + (r.status === 'passed' ? 'pill-green' : r.status === 'failed' ? 'pill-red' : 'pill-amber')));
+  card.append(head);
+
+  if (r.results) {
+    const tbl = el('table');
+    tbl.innerHTML = '<thead><tr><th>Hedef</th><th>Durum</th><th>Build</th><th>Açılış</th></tr></thead>';
+    const tb = el('tbody');
+    for (const row of r.results) {
+      const tr = el('tr');
+      tr.append(el('td', row.target), el('td', row.passed ? 'GEÇTİ' : 'KALDI'), el('td', String(row.build || '-')), el('td', row.startup_seconds != null ? row.startup_seconds + ' sn' : '-'));
+      tb.append(tr);
+    }
+    tbl.append(tb); card.append(tbl);
+  } else if (r.checks) {
+    const cl = el('div', null, 'check-list');
+    for (const ch of r.checks) {
+      const row = el('div', null, 'check-row');
+      row.append(el('span', ch.name), el('span', ch.passed ? 'GEÇTİ' : 'KALDI', 'pill ' + (ch.passed ? 'pill-green' : 'pill-red')));
+      cl.append(row);
+    }
+    card.append(cl);
+  }
+
+  const rawBtn = el('button', state.showRaw ? 'Ham JSON Gizle' : 'Ham JSON Göster', 'btn btn-sm'); rawBtn.style.marginTop = '14px';
+  rawBtn.onclick = () => { state.showRaw = !state.showRaw; renderMain(); };
+  card.append(rawBtn);
+  if (state.showRaw) card.append(el('pre', JSON.stringify(r, null, 2), 'raw-pre'));
+  pane.append(card);
+}
+
+function renderGuiTab(pane) {
+  const r = state.selectedRun;
+  const inv = r?.inventory || (r?.inventories || [])[0];
+  const card = el('div', null, 'card');
+  if (!inv) { card.append(el('div', 'Seçili koşuda yakalanmış bir GUI menüsü yok.', 'empty')); pane.append(card); return; }
+  card.append(el('h3', `${inv.title || 'Envanter'} (${inv.size || 27} slot)`));
+  const g = el('div', null, 'inv-grid');
+  const bySlot = new Map((inv.items || []).map(i => [i.slot, i]));
+  const size = Math.min(54, Math.max(27, inv.size || 27));
+  for (let i = 0; i < size; i++) {
+    const it = bySlot.get(i);
+    const mat = (it?.material || '').replace('minecraft:', '').replace('AIR', '');
+    const s = el('div', mat || String(i), 'slot' + (mat ? ' filled' : ''));
+    if (it && mat) {
+      s.title = `${it.name || mat} (x${it.amount || 1})`;
+      if (it.amount > 1) s.append(el('span', String(it.amount), 'cnt'));
+    }
+    g.append(s);
+  }
+  card.append(g); pane.append(card);
+}
+
+function renderSparkTraceTab(pane) {
+  const r = state.selectedRun;
+  const card = el('div', null, 'card');
+  if (r?.kind === 'profile') {
+    card.append(el('h3', 'Spark+ Paket Yükü & Blocking Guard'));
+    const maxW = Math.max(1, ...(r.plugin_attribution || []).map(x => x.weight || 0));
+    for (const p of (r.plugin_attribution || [])) {
+      const br = el('div', null, 'bar-row');
+      const m = el('div', null, 'bar-meta'); m.append(el('span', p.package), el('span', String(p.weight)));
+      const tr = el('div', null, 'bar-track');
+      const fl = el('div', null, 'bar-fill'); fl.style.width = Math.max(4, Math.round((p.weight / maxW) * 100)) + '%';
+      tr.append(fl); br.append(m, tr); card.append(br);
+    }
+    for (const a of (r.blocking_alerts || [])) {
+      const row = el('div', null, 'check-row'); row.style.marginTop = '8px';
+      row.append(el('span', `${a.code} (${a.thread}): ${a.symbol}`), el('span', a.severity.toUpperCase(), 'pill pill-red'));
+      card.append(row);
+    }
+  } else if (r?.kind === 'trace') {
+    card.append(el('h3', `Trace Zaman Çizelgesi (${(r.frames || []).length} kare)`));
+    const cl = el('div', null, 'check-list');
+    for (const fr of (r.frames || [])) {
+      const row = el('div', null, 'check-row');
+      row.append(el('span', `#${fr.index} +${fr.elapsed_ms}ms · ${fr.kind} ${JSON.stringify(fr.payload || {}).slice(0, 120)}`), el('span', fr.player || '-', 'pill'));
+      cl.append(row);
+    }
+    card.append(cl);
+  } else {
+    card.append(el('div', 'Spark+ profili veya Trace görmek için soldan ilgili koşuyu seçin.', 'empty'));
+  }
+  pane.append(card);
+}
+
+function renderAuditTab(pane) {
+  const r = state.selectedRun;
+  const card = el('div', null, 'card');
+  if (!r || r.kind !== 'audit') { card.append(el('div', 'Soldan bir Güvenlik / Audit raporu seçin.', 'empty')); pane.append(card); return; }
+  const head = el('div', null, 'item-top');
+  head.append(el('h2', r.title || 'Güvenlik Raporu'), el('span', String(r.summary?.verdict || r.status || '').toUpperCase(), 'pill ' + (r.status === 'passed' ? 'pill-green' : 'pill-red')));
+  card.append(head);
+  const cl = el('div', null, 'check-list'); cl.style.marginTop = '12px';
+  for (const f of (r.security_findings || [])) {
+    const row = el('div', null, 'check-row');
+    row.append(el('span', `${f.code}: ${f.message} (${f.class || f.file || ''})`), el('span', (f.severity || 'info').toUpperCase(), 'pill ' + (f.severity === 'high' ? 'pill-red' : 'pill-amber')));
+    cl.append(row);
+  }
+  if (!cl.children.length) cl.append(el('div', 'Güvenlik açığı saptanmadı.', 'item-sub'));
+  card.append(cl); pane.append(card);
+}
+
+async function refreshOverview() {
+  state.overview = await api('/api/overview');
+  if (!state.selectedScene && state.overview.scenes3d?.length) {
+    const preferred = state.overview.scenes3d.find(s => (s.frame_count || 1) > 1) || state.overview.scenes3d[0];
+    state.selectedScene = await api('/api/scenes3d/' + encodeURIComponent(preferred.id));
+    state.anim.playing = (state.selectedScene.frames?.length || 0) > 1;
+  }
+  if (!state.selectedRun && state.overview.runs?.length) {
+    state.selectedRun = await api('/api/runs/' + encodeURIComponent(state.overview.runs[0].id));
+  }
+  renderSidebar(); renderMain();
+}
+
+$('searchInput').addEventListener('input', e => { state.query = e.target.value; renderSidebar(); });
+$('refreshBtn').onclick = () => refreshOverview();
+window.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); $('searchInput').focus(); }
+  if (e.code === 'Space' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA' && state.tab === '3D') {
+    e.preventDefault(); state.anim.playing = !state.anim.playing; renderMain();
+  }
+});
+
+(async () => {
+  await refreshOverview();
+  try {
+    const es = new EventSource('/api/events/stream?after=0');
+    es.onopen = () => { $('sseStatus').textContent = '● Canlı'; };
+    es.onerror = () => { $('sseStatus').textContent = '○ Yeniden bağlanıyor'; };
+    es.onmessage = e => {
+      const ev = JSON.parse(e.data);
+      if (ev.kind === 'run.saved' || ev.kind === 'scene3d.saved') refreshOverview();
+    };
+  } catch (_) {}
+})();
+</script>
+</body>
+</html>

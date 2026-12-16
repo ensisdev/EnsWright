@@ -1,6 +1,6 @@
-# RedstoneTest 0.11 — her içerik türü, her sunucu ailesi
+# EnsWright 0.11 — her içerik türü, her sunucu ailesi
 
-0.11, RedstoneTest'i "plugin çalıştırma laboratuvarı"ndan Minecraft sunucusunun yüklediği **her şeyi**
+0.11, EnsWright'i "plugin çalıştırma laboratuvarı"ndan Minecraft sunucusunun yüklediği **her şeyi**
 test edebilen bir araca genişletir: plugin, mod, data pack, resource pack, Skript, `.mcfunction`,
 YAML/JSON/TOML ayarları. Statik denetim (`lint`) ile gerçek sunucu açılışı (`smoke`) birbirini tamamlar:
 lint hatayı önceden tahmin eder, smoke gerçekten yüklendiğini kanıtlar.
@@ -34,16 +34,16 @@ Installer'lı aileler (`forge`, `neoforge`, `quilt`) `prepare` sırasında resm�
 
 ## Java
 
-`enslab java 8 17 21 25 --cache <dizin>` (veya `jdks.runtimes(cache)`) Adoptium'dan Eclipse Temurin JDK'larını
+`enswright java 8 17 21 25 --cache <dizin>` (veya `jdks.runtimes(cache)`) Adoptium'dan Eclipse Temurin JDK'larını
 yayımlanan SHA-256 ile doğrulayıp güvenli şekilde açar. Sonuç doğrudan `runtimes.start(java_runtimes=...)`'a
 verilir; 1.8 sunucuları Java 8, 26.x sunucuları Java 25 ile açılır.
 
-## İçerik denetimi — `enslab lint`
+## İçerik denetimi — `enswright lint`
 
 ```sh
-enslab lint MyPlugin.jar --version 1.20.4 --family paper
-enslab lint pack.zip --version 1.21.4 --cache .enslab-downloads   # pack formatı Mojang JAR'ından
-enslab lint scripts/shop.sk
+enswright lint MyPlugin.jar --version 1.20.4 --family paper
+enswright lint pack.zip --version 1.21.4 --cache .enslab-downloads   # pack formatı Mojang JAR'ından
+enswright lint scripts/shop.sk
 ```
 
 | Tür | Denetlenenler |
@@ -71,8 +71,8 @@ Java 25 ile derlenmiş WorldEdit 7.4.6'nın Java 21 sunucuda çalışmayacağı)
 ## Gerçek açılış — `content_runtime.smoke`
 
 ```python
-from enslab.content_runtime import smoke
-from enslab.jdks import runtimes
+from enswright.content_runtime import smoke
+from enswright.jdks import runtimes
 report = smoke("paper", "1.21.4", ".enslab-downloads", "runs/demo", accept_eula=True,
                plugins=["MyPlugin.jar"], datapacks=["pack.zip"], scripts=["shop.sk"],
                files={"plugins/MyPlugin/config.yml": "debug: true\n"},
@@ -87,7 +87,7 @@ durdur. Skript `skript=True` veya script verildiğinde SkriptLang'in yayımladı
 (1.19.4–1.20.3 → 2.11.2, 1.20.4 → 2.13.2, 1.21.0–1.21.4 → 2.14.3, 1.21.5–26.3 → 2.17.1); 1.19.4 öncesi için
 `skript_version` açıkça verilmelidir.
 
-MCP: `enslab_lint`, `enslab_smoke`, `enslab_java`.
+MCP: `enswright_lint`, `enswright_smoke`, `enswright_java`.
 
 ## Protokol botları ve proxy ağları
 
@@ -115,7 +115,7 @@ kapatır. Sonuçlar: `verification/v0.11/content-acceptance.json` — **22/23 sa
 | NeoForge | 1.21.4, 26.3 | ferrite-core, data pack |
 | Arclight (NeoForge) | 1.21.1 | Bukkit plugin'i (Chunky) hibrit sunucuda |
 | SpongeVanilla | 1.21.4 | Önerilen build |
-| Mohist | 1.20.1 | **Sağlayıcı kesintisi:** bütün indirmeler HTTP 500 / boş gövde; EnsLab sha256 ile reddetti |
+| Mohist | 1.20.1 | **Sağlayıcı kesintisi:** bütün indirmeler HTTP 500 / boş gövde; EnsWright sha256 ile reddetti |
 
 Bot dünya etkileşimi (`scripts/acceptance_bots.py`): Paper 1.8.8'de 9/9, 1.21.4'te 10/10 — resource pack teklifi
 (1.8'de `resource-pack-hash`), blok okuma, koyma, kırma ve sunucu onayı, sohbet, varlık görme, hasar animasyonu,

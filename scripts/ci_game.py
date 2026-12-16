@@ -3,11 +3,11 @@ import os
 from pathlib import Path
 import subprocess
 import sys
-from enslab import Lab
-from enslab.provision import paper, fabric_client, fetch
+from enswright import Lab
+from enswright.provision import paper, fabric_client, fetch
 
-if os.environ.get("ENSLAB_ACCEPT_EULA") != "true":
-    raise SystemExit("Set ENSLAB_ACCEPT_EULA=true only if you accept the Minecraft EULA")
+if os.environ.get("ENSWRIGHT_ACCEPT_EULA") != "true":
+    raise SystemExit("Set ENSWRIGHT_ACCEPT_EULA=true only if you accept the Minecraft EULA")
 root = Path(__file__).resolve().parents[1]
 cache = root / ".enslab-downloads"
 server = paper(cache)

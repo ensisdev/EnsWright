@@ -1,7 +1,0 @@
-{
-  "required": true,
-  "package": "dev.ensisdev.enslab.client.mixin",
-  "compatibilityLevel": "JAVA_21",
-  "client": ["NetworkObserver"],
-  "injectors": {"defaultRequire": 1}
-}

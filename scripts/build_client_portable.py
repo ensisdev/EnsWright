@@ -3,7 +3,7 @@
 
 Downloads official Minecraft libraries to a local cache, compiles against Yarn,
 then remaps the small mod back to Fabric intermediary names. Minecraft binaries
-are dependencies only and are never included in EnsLab releases.
+are dependencies only and are never included in EnsWright releases.
 """
 from concurrent.futures import ThreadPoolExecutor
 import argparse
@@ -31,7 +31,7 @@ def build(cache, java_home):
             return path
         path.parent.mkdir(parents=True, exist_ok=True)
         temporary = path.with_suffix(path.suffix + ".download")
-        request = urllib.request.Request(url, headers={"User-Agent": "EnsLab/0.1.0 (local build)"})
+        request = urllib.request.Request(url, headers={"User-Agent": "EnsWright/0.1.0 (local build)"})
         with urllib.request.urlopen(request, timeout=90) as source, temporary.open("wb") as output:
             shutil.copyfileobj(source, output)
         if sha1 and hashlib.sha1(temporary.read_bytes()).hexdigest() != sha1:
@@ -62,7 +62,7 @@ def build(cache, java_home):
         return fetch(artifact["url"], cache / "libraries" / artifact["path"], artifact["sha1"])
     with ThreadPoolExecutor(max_workers=6) as pool:
         libraries = list(pool.map(download_library, artifacts))
-    request = urllib.request.Request("https://meta.fabricmc.net/v2/versions/loader/1.21.4/0.16.10/profile/json", headers={"User-Agent": "EnsLab/0.2"})
+    request = urllib.request.Request("https://meta.fabricmc.net/v2/versions/loader/1.21.4/0.16.10/profile/json", headers={"User-Agent": "EnsWright/0.2"})
     with urllib.request.urlopen(request, timeout=45) as response: profile = json.load(response)
     for library in profile["libraries"]:
         group, artifact, number = library["name"].split(":")
@@ -102,7 +102,7 @@ def build(cache, java_home):
         for file in classes.rglob("*.class"): output.write(file, file.relative_to(classes).as_posix())
         for file in (ROOT / "client-bridge/src/main/resources").rglob("*"):
             if file.is_file(): output.write(file, file.relative_to(ROOT / "client-bridge/src/main/resources").as_posix())
-    target = ROOT / "dist/EnsLab-ClientBridge-1.21.4.jar"
+    target = ROOT / "dist/EnsWright-ClientBridge-1.21.4.jar"
     target.parent.mkdir(exist_ok=True)
     target.unlink(missing_ok=True)
     remap(compiled, target, "intermediary-named.tiny", "named", "intermediary", classpath)

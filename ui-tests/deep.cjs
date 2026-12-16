@@ -14,7 +14,7 @@ const {pathToFileURL}=require('node:url');
   if(await page.locator('tbody tr:visible').count()!==1)throw new Error('Filter failed');
   await page.locator('#filter').fill('');
   if(!(await page.locator('details').first().innerText()).includes('independently-reproduced'))throw new Error('Reproduction evidence absent');
-  await page.screenshot({path:path.join(require('node:os').tmpdir(),'enslab09-deep-report.png'),fullPage:true});
+  await page.screenshot({path:path.join(require('node:os').tmpdir(),'enswright09-deep-report.png'),fullPage:true});
   if(errors.length)throw new Error(errors.join('\n'));
   fs.writeFileSync(path.join(root,'browser.json'),JSON.stringify({passed:true,jobs:11,filter:true,independentReproduction:true,pageErrors:errors},null,2));
   console.log('DeepTest Chromium acceptance passed');

@@ -6,7 +6,7 @@
     "loader": "0.17.2",
     "installer": "1.1.0",
     "cache": ".enslab-downloads",
-    "output": ".enslab-fabric-1.21.8",
+    "output": ".enswright-fabric-1.21.8",
     "accept_eula": true
   }
 }

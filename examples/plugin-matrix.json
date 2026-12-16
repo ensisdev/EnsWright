@@ -1,10 +1,10 @@
 {
-  "schema":"enslab.matrix/v1",
+  "schema":"enswright.matrix/v1",
   "backend":"mock",
-  "options":{"runtime_jar":"dist/EnsLab-MockRuntime.jar"},
-  "plugins":{"fixture":{"path":"dist/EnsLab-Fixture.jar"}},
+  "options":{"runtime_jar":"dist/EnsWright-MockRuntime.jar"},
+  "plugins":{"fixture":{"path":"dist/EnsWright-Fixture.jar"}},
   "base":[],
   "mode":"pairs",
   "repetitions":2,
-  "scenario":{"schema":"enslab.scenario/v1","steps":[{"method":"player.create","params":{"name":"MatrixUser"}},{"method":"discover"}]}
+  "scenario":{"schema":"enswright.scenario/v1","steps":[{"method":"player.create","params":{"name":"MatrixUser"}},{"method":"discover"}]}
 }

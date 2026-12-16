@@ -1,7 +1,7 @@
 plugins { kotlin("jvm") version "2.1.20" apply false }
 
 allprojects {
-    group = "dev.ensisdev.enslab"
+    group = "dev.ensisdev.enswright"
     version = "0.2.0"
     repositories { mavenCentral(); maven("https://repo.papermc.io/repository/maven-public/") }
 }

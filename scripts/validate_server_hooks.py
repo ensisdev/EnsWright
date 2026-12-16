@@ -5,21 +5,21 @@ Server JARs are supplied; EULA acceptance is explicit. Does not certify all plug
 import argparse,json,sys,time
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'python'))
-from enslab import Lab
-from enslab.lab import unused_port
-from enslab.discovery import inspect_jar
+from enswright import Lab
+from enswright.lab import unused_port
+from enswright.discovery import inspect_jar
 p=argparse.ArgumentParser();p.add_argument('--servers',required=True,help='JSON list with version/server_jar');p.add_argument('--java',default='java');p.add_argument('--runs',required=True);p.add_argument('--output',required=True);p.add_argument('--accept-eula',action='store_true');p.add_argument('--bots',action='store_true');p.add_argument('--bootstrap-cache');args=p.parse_args()
 if not args.accept_eula:raise SystemExit('Explicit --accept-eula required')
 out=Path(args.output);out.mkdir(parents=True,exist_ok=True);results=[]
 for spec in json.loads(Path(args.servers).read_text()):
     if spec.get('kind')=='folia' or 'server_jar' not in spec:continue
-    lab=Lab(Path(args.runs)/spec['version'],args.java);row={'version':spec['version'],'passed':False,'server_sha256':inspect_jar(spec['server_jar'])['sha256'],'agent_sha256':inspect_jar(ROOT/'dist/EnsLab-Agent.jar')['sha256']}
+    lab=Lab(Path(args.runs)/spec['version'],args.java);row={'version':spec['version'],'passed':False,'server_sha256':inspect_jar(spec['server_jar'])['sha256'],'agent_sha256':inspect_jar(ROOT/'dist/EnsWright-Agent.jar')['sha256']}
     try:
-        port=unused_port();server=lab.paper(spec['server_jar'],ROOT/'dist/EnsLab-PaperBridge.jar',[ROOT/'dist/EnsLab-Fixture.jar'],accept_eula=True,timeout=240,game_port=port,memory='1G',agent_jar=ROOT/'dist/EnsLab-Agent.jar',hooks=['listener','task','packet','world'],bootstrap_cache=args.bootstrap_cache)
+        port=unused_port();server=lab.paper(spec['server_jar'],ROOT/'dist/EnsWright-PaperBridge.jar',[ROOT/'dist/EnsWright-Fixture.jar'],accept_eula=True,timeout=240,game_port=port,memory='1G',agent_jar=ROOT/'dist/EnsWright-Agent.jar',hooks=['listener','task','packet','world'],bootstrap_cache=args.bootstrap_cache)
         row['bridge_capabilities']=server.capabilities();row['metrics']=server.call('metrics')
         if args.bots:
             bots=lab.bots(ROOT/'bot-runtime/index.mjs');bots.call('bot.create',name='EnsHookBot',port=port,version=spec['version'])
-            bots.call('player.command',player='EnsHookBot',command='labmenu');menu=bots.wait_for('inventory.snapshot',lambda value:value['title']=='EnsLab Market',player='EnsHookBot')
+            bots.call('player.command',player='EnsHookBot',command='labmenu');menu=bots.wait_for('inventory.snapshot',lambda value:value['title']=='EnsWright Market',player='EnsHookBot')
             bots.call('inventory.click',player='EnsHookBot',slot=13);bots.call('inventory.close',player='EnsHookBot')
             observed=[]
             def complete(value):observed.extend(value);return 'Purchase accepted' in observed and 'Market closed' in observed

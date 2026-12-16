@@ -1,12 +1,75 @@
-.gradle/
-**/build/
+# --- EnsWright çalışma çıktıları ---
+.enswright/
 .enslab/
-.client-build-cache/
-__pycache__/
-*.egg-info/
-.venv/
-dist/
-node_modules/
-.kotlin/
 .enslab-downloads/
 .enslab-game-runs/
+.client-build-cache/
+.pytest_cache/
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+*.whl
+.venv/
+venv/
+.env
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# --- Java / Gradle / Kotlin ---
+.gradle/
+**/build/
+.kotlin/
+out/
+*.class
+hs_err_pid*
+replay_pid*
+
+# --- Node (bot-runtime, ui-tests, studio-web) ---
+node_modules/
+.next/
+out/
+dist/
+.nuxt/
+.cache/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# --- Sunucu / oyun çalışma dosyaları ---
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+server.properties
+eula.txt
+world/
+world_nether/
+world_the_end/
+logs/
+crash-reports/
+
+# --- IDE / OS ---
+.vscode/
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*~
+
+# --- Çevre / gizli dosyalar ---
+.env.local
+.env.*.local
+*.local
+
+# Geçici / yedek
+*.bak
+*.tmp
+*.orig

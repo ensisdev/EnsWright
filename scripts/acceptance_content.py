@@ -10,10 +10,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "python"))
-from enslab import jdks  # noqa: E402
-from enslab.content_runtime import smoke  # noqa: E402
-from enslab.content import parse_version, version_facts  # noqa: E402
-from enslab.provision import get_json, fetch  # noqa: E402
+from enswright import jdks  # noqa: E402
+from enswright.content_runtime import smoke  # noqa: E402
+from enswright.content import parse_version, version_facts  # noqa: E402
+from enswright.provision import get_json, fetch  # noqa: E402
 
 SKRIPT = ('command /labping:\n\texecutable by: console\n\ttrigger:\n\t\tsend "lab-skript-pong" to console\n\n'
           'on load:\n\tsend "lab-skript-loaded" to console\n')
@@ -25,7 +25,7 @@ def datapack(directory, version, cache):
     singular = parse_version(version) >= (1, 21)
     path = directory / f"lab_datapack_{version.replace('.', '_')}.zip"
     with zipfile.ZipFile(path, "w") as z:
-        z.writestr("pack.mcmeta", json.dumps({"pack": {"pack_format": facts["data_pack"], "description": "EnsLab acceptance"}}))
+        z.writestr("pack.mcmeta", json.dumps({"pack": {"pack_format": facts["data_pack"], "description": "EnsWright acceptance"}}))
         z.writestr(f"data/lab/{'function' if singular else 'functions'}/hello.mcfunction", "say lab-datapack-ok\n")
     return path
 

@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "id": "enslab_client",
+  "id": "enswright_client",
   "version": "0.2.0",
-  "name": "EnsLab Client Bridge",
+  "name": "EnsWright Client Bridge",
   "description": "Loopback agent control and observations for an owned Minecraft client",
   "authors": ["EnsStudios"],
   "environment": "client",
-  "entrypoints": {"client": ["dev.ensisdev.enslab.client.EnsClient"]},
-  "mixins": ["enslab.client.mixins.json"],
+  "entrypoints": {"client": ["dev.ensisdev.enswright.client.EnsClient"]},
+  "mixins": ["enswright.client.mixins.json"],
   "depends": {"fabricloader": ">=0.16.10", "minecraft": "1.21.4", "java": ">=21", "fabric-api": "*"}
 }

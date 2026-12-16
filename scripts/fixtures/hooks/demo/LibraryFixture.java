@@ -3,7 +3,7 @@ package demo;
 public class LibraryFixture {
  public static void main(String[] args)throws Exception {
   Class.forName("org.h2.Driver");
-  try(var connection=java.sql.DriverManager.getConnection("jdbc:h2:mem:enslab");var statement=connection.createStatement()){
+  try(var connection=java.sql.DriverManager.getConnection("jdbc:h2:mem:enswright");var statement=connection.createStatement()){
    statement.execute("CREATE TABLE demo(id INT)");statement.executeUpdate("INSERT INTO demo VALUES (7)");
    try(var rs=statement.executeQuery("SELECT id FROM demo")){if(!rs.next()||rs.getInt(1)!=7)throw new AssertionError();}
    try{statement.execute("invalid-secret-sql");throw new AssertionError();}catch(java.sql.SQLException expected){}

@@ -1,12 +1,12 @@
 {
-  "schema":"enslab.model/v1",
-  "setup":{"schema":"enslab.scenario/v1","steps":[{"method":"player.create","params":{"name":"LedgerUser"}}]},
+  "schema":"enswright.model/v1",
+  "setup":{"schema":"enswright.scenario/v1","steps":[{"method":"player.create","params":{"name":"LedgerUser"}}]},
   "probes":{"swords":{"method":"inventory.snapshot","params":{"player":"LedgerUser"},"path":"playerItems","sum":{"path":"amount","where":{"material":"DIAMOND_SWORD"}}}},
   "initial":{"swords":0},
   "bounds":{"swords":{"min":0,"max":25}},
   "steps":25,
   "seed":42,
-  "actions":[{"name":"receive-one-fixture-sword","delta":{"swords":1},"scenario":{"schema":"enslab.scenario/v1","steps":[
+  "actions":[{"name":"receive-one-fixture-sword","delta":{"swords":1},"scenario":{"schema":"enswright.scenario/v1","steps":[
     {"method":"player.command","params":{"player":"LedgerUser","command":"labmenu"}},
     {"method":"inventory.click","params":{"player":"LedgerUser","slot":13}},
     {"method":"inventory.close","params":{"player":"LedgerUser"}}

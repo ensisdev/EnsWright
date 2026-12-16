@@ -1,6 +1,6 @@
-# EnsLab DeepTest 0.9
+# EnsWright DeepTest 0.9
 
-DeepTest, mevcut EnsLab araçlarını ayrı süreçlerde çalıştıran kalıcı deney
+DeepTest, mevcut EnsWright araçlarını ayrı süreçlerde çalıştıran kalıcı deney
 koordinatörüdür. CLI, Python ve MCP aynı iş kuyruğunu kullanır. Kaynak/JAR keşfi,
 sürüm/platform/senaryo matrisi, uzman işçiler, bağımsız tekrar, sınırlı hata
 küçültme, araştırma görevleri ve JSON/HTML kanıt raporu bir aradadır.
@@ -13,11 +13,11 @@ uygunsuz veya desteklenmeyen işler başarılı sayılmaz.
 ## Başlangıç
 
 ```python
-from enslab import DeepTest
+from enswright import DeepTest
 
-lab = DeepTest('.enslab-deep')
+lab = DeepTest('.enswright-deep')
 lab.submit({
-    'schema': 'enslab.deep-plan/v1',
+    'schema': 'enswright.deep-plan/v1',
     'jobs': [{
         'id': 'project-inspection', 'kind': 'inspect',
         'payload': {'jar': 'my-plugin.jar', 'source': 'my-plugin'},
@@ -33,14 +33,14 @@ lab.close()
 ```sh
 python -m pip install -e '.[visual]'
 npm ci --ignore-scripts --no-audit --no-fund --prefix bot-runtime
-enslab --root .enslab deep examples/deep-catalog.json
-enslab --root .enslab deep examples/deep-submit.json
-enslab --root .enslab deep examples/deep-run.json
-enslab --root .enslab deep examples/deep-report.json
+enswright --root .enswright deep examples/deep-catalog.json
+enswright --root .enswright deep examples/deep-submit.json
+enswright --root .enswright deep examples/deep-run.json
+enswright --root .enswright deep examples/deep-report.json
 ```
 
 CLI eylem dosyaları `{action, arguments}` biçimindedir. `Lab.deep.call(...)`
-ve MCP `enslab_deep` aynı 22 eylemi sunar. MCP toplam 25 araçtır. SDK doğrudan
+ve MCP `enswright_deep` aynı 22 eylemi sunar. MCP toplam 25 araçtır. SDK doğrudan
 `DeepTest` kullanılmasını da destekler. `server.start` uzun yaşayan SDK/MCP
 oturumunda kullanılmalıdır; CLI işlem kapanınca sahip olduğu sunucuyu kapatır.
 
@@ -108,14 +108,14 @@ target = {
     'version': '1.8.8', 'cache': '.enslab-downloads', 'java': '/jdk8/bin/java',
     'resources': {'cpu': 1, 'memory_mb': 1536, 'clients': 1},
     'options': {'accept_eula': True, 'plugins': ['my-plugin.jar']},
-    'start': {'mode': 'legacy', 'legacy_bridge': 'dist/EnsLab-LegacyBridge.jar',
+    'start': {'mode': 'legacy', 'legacy_bridge': 'dist/EnsWright-LegacyBridge.jar',
               'ready_timeout': 120},
     'bots': {'runtime': 'bot-runtime/index.mjs', 'players': [
         {'name': 'EnsDeepBot', 'port': '${port}', 'version': '1.8.8'}]}
 }
 ```
 
-`scenario` biçimi mevcut `enslab.scenario/v1`'dir. Bot adımları `target=bot`,
+`scenario` biçimi mevcut `enswright.scenario/v1`'dir. Bot adımları `target=bot`,
 sunucu adımları varsayılan `server` kullanır. `setup` her yeni ortamda tekrar
 çalışır. `probes` gözlem toplar; `rules` mevcut check_rule dilini kullanır.
 Setup hatası plugin davranış hatasıyla karıştırılmaz. Yerel yolların worker
@@ -132,7 +132,7 @@ Her node kendi JDK/Lab'ına sahiptir. Bridge sunucuları senaryoda node adıyla 
 
 ## Araştırma ve ajan döngüsü
 
-EnsLab içine gizli bir model/API anahtarı eklenmez. Claude Code, Codex veya başka
+EnsWright içine gizli bir model/API anahtarı eklenmez. Claude Code, Codex veya başka
 bir ajan MCP üzerinden `claim(kinds=['research'])`, `heartbeat`, `complete`
 çağrılarını kullanabilir. Yanıtta observations, hypotheses, citations,
 proposed_jobs ve remaining_unknowns alanları önerilir. Araçlar:
@@ -192,7 +192,7 @@ attempt bütçesi gerektirir. Event journal görev geçişlerini saklar.
 | Kanıtlı puan | ölçülen metrik/bütçe oranı; ölçülmemiş değer null |
 | Düzeltme döngüsü | repair işçisi, mevcut repair_trials adversarial gate, diff |
 | İzolasyon | owned processes ve isteğe bağlı Docker command işleri |
-| Tek ajan arayüzü | DeepTest SDK, CLI, enslab_deep MCP |
+| Tek ajan arayüzü | DeepTest SDK, CLI, enswright_deep MCP |
 | Kanıt merkezi | kalıcı kuyruk, feature coverage, hash'li export ve HTML/JSON |
 
 Bu eşleme her başlığın her plugin/sürümde tam otomatik kabul gördüğü anlamına
@@ -243,4 +243,4 @@ hedeflerinde koşar; release'in Spigot hedefi ayrıca resmî BuildTools çıktı
 `deep-report.json` sonucu false olması beklenir; harness kabulü bu hataların
 bulunmasını ve fixed sürümlerin geçmesini doğrular. Docker, yeni grafik Minecraft
 istemci koşusu ve bütün Folia/sürüm hücreleri bu sürümde kabul görmüş sayılmaz.
-Sunucu JAR'ları dağıtımda yoktur; 11 EnsLab JAR'ı ve Python wheel dahildir.
+Sunucu JAR'ları dağıtımda yoktur; 11 EnsWright JAR'ı ve Python wheel dahildir.

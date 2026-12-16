@@ -1,7 +1,8 @@
-name: EnsLabBridge
-version: '0.2.0'
-main: dev.ensisdev.enslab.PaperBridge
-api-version: '1.21'
+name: EnsWrightBridge
+version: '1.0.0'
+main: dev.ensisdev.enswright.PaperBridge
+api-version: '1.13'
+folia-supported: true
 description: Local agent observation and control bridge
 author: EnsStudios
 load: STARTUP

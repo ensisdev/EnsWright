@@ -1,3 +1,4 @@
+import contextlib
 import copy
 import json
 from pathlib import Path
@@ -9,22 +10,22 @@ import threading
 import unittest
 import zipfile
 from concurrent.futures import ThreadPoolExecutor
-from enslab import Lab
-from enslab.errors import LabError,CapabilityError
-from enslab.timeline import Timeline,CollectorRegistry
-from enslab.adapters import AdapterRegistry,Operation,choose_backend,escalate,dependency_plan
-from enslab.bytecode import analyze_jar,read_class,instructions
-from enslab.intelligence import behavior_map,plan_goal,search_goal,suggest_rules
-from enslab.recording import from_calls,from_events,persona,Recorder,replay
-from enslab.testing import minimize,minimize_scenario,run_differential,run_metamorphic,run_roles,json_diff
-from enslab.workloads import run_actors,lifecycle,capacity,causal_experiments
-from enslab.checkpoints import checkpoint,restore,sqlite_backup
-from enslab.network import FaultProxy
-from enslab.resources import audit_pack,audit_layout,contrast
-from enslab.knowledge import CaseBook,coverage,reproduction_pack,verify_reproduction
-from enslab.heap import read_hprof,root_paths
-from enslab.isolation import container_command,run_isolated
-from enslab.migrations import inspect_sqlite,migration
+from enswright import Lab
+from enswright.errors import LabError,CapabilityError
+from enswright.timeline import Timeline,CollectorRegistry
+from enswright.adapters import AdapterRegistry,Operation,choose_backend,escalate,dependency_plan
+from enswright.bytecode import analyze_jar,read_class,instructions
+from enswright.intelligence import behavior_map,plan_goal,search_goal,suggest_rules
+from enswright.recording import from_calls,from_events,persona,Recorder,replay
+from enswright.testing import minimize,minimize_scenario,run_differential,run_metamorphic,run_roles,json_diff
+from enswright.workloads import run_actors,lifecycle,capacity,causal_experiments
+from enswright.checkpoints import checkpoint,restore,sqlite_backup
+from enswright.network import FaultProxy
+from enswright.resources import audit_pack,audit_layout,contrast
+from enswright.knowledge import CaseBook,coverage,reproduction_pack,verify_reproduction
+from enswright.heap import read_hprof,root_paths
+from enswright.isolation import container_command,run_isolated
+from enswright.migrations import inspect_sqlite,migration
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -48,7 +49,7 @@ class Fixture:
         raise CapabilityError('UNSUPPORTED',method)
 
 
-def scenario(*steps):return {'schema':'enslab.scenario/v1','steps':list(steps)}
+def scenario(*steps):return {'schema':'enswright.scenario/v1','steps':list(steps)}
 
 class TimelineTests(unittest.TestCase):
     def test_spans_parent_units_and_redaction(self):
@@ -65,7 +66,8 @@ class TimelineTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             timeline=Timeline(Path(tmp)/'events.sqlite',max_events=1);timeline.emit('a',{'x':1})
             with self.assertRaises(ValueError):timeline.emit('b',{})
-            with sqlite3.connect(timeline.path) as db:db.execute("UPDATE events SET payload='{}'")
+            with contextlib.closing(sqlite3.connect(timeline.path)) as db:
+                with db:db.execute("UPDATE events SET payload='{}'")
             with self.assertRaises(ValueError):timeline.query()
     def test_concurrent_events_get_unique_sequence(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -104,18 +106,18 @@ class AdapterTests(unittest.TestCase):
 
 class AnalysisTests(unittest.TestCase):
     def test_real_kotlin_jar_bytecode(self):
-        report=analyze_jar(ROOT/'dist/EnsLab-Fixture.jar','dev.ensisdev.')
+        report=analyze_jar(ROOT/'dist/EnsWright-Fixture.jar','dev.ensisdev.')
         self.assertFalse(report['errors']);self.assertEqual(len(report['classes']),1)
         calls=[c for cls in report['classes'] for m in cls['methods'] for c in m['calls']]
         self.assertTrue(any(c.get('name')=='sendMessage' for c in calls))
-        mapping=behavior_map(jar=ROOT/'dist/EnsLab-Fixture.jar',package_prefix='dev.ensisdev.')
+        mapping=behavior_map(jar=ROOT/'dist/EnsWright-Fixture.jar',package_prefix='dev.ensisdev.')
         self.assertTrue(mapping['edges']);self.assertTrue(any(n['lines'] for n in mapping['nodes']))
     def test_invalid_class_and_truncated_instructions(self):
         with self.assertRaises(ValueError):read_class(b'bad')
         with self.assertRaises(ValueError):list(instructions(bytes([185,0])))
         self.assertEqual(list(instructions(bytes([16,1,177])))[-1][0],2)
     def test_goal_search_and_plan(self):
-        plan={'schema':'enslab.goal/v1','goal':'bounded counter','seed':2,'paths':[[{'method':'add','params':{'amount':i}}] for i in range(4)],
+        plan={'schema':'enswright.goal/v1','goal':'bounded counter','seed':2,'paths':[[{'method':'add','params':{'amount':i}}] for i in range(4)],
               'probe':{'method':'probe'},'rules':[{'path':'value','op':'lte','value':1}]}
         result=search_goal(Fixture,plan);self.assertFalse(result['passed'])
         self.assertEqual(plan_goal(Fixture().call('discover'),'dupe')['goal'],'dupe')
@@ -246,7 +248,7 @@ class EvidenceTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             argv=container_command('fixture:latest',['java','-version'],tmp)
             self.assertIn('--cap-drop=ALL',argv);self.assertEqual(argv[argv.index('--network')+1],'none')
-            with patch('enslab.isolation.shutil.which',return_value=None):
+            with patch('enswright.isolation.shutil.which',return_value=None):
                 with self.assertRaises(CapabilityError):run_isolated('fixture',['java'],tmp,Path(tmp)/'log')
 
 class WorkbenchTests(unittest.TestCase):
@@ -268,7 +270,7 @@ class WorkbenchTests(unittest.TestCase):
 class CompletionTests(unittest.TestCase):
     def test_repair_fixes_known_bug_and_rejects_overfit(self):
         import sys
-        from enslab.repair import repair_trials
+        from enswright.repair import repair_trials
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp);source=root/'source';source.mkdir()
             (source/'calc.py').write_text('def double(x):\n    return x * 3\n')
@@ -280,7 +282,7 @@ class CompletionTests(unittest.TestCase):
             self.assertTrue(report['baseline_reproduced']);self.assertEqual(report['accepted'],['correct']);self.assertTrue(report['source_unchanged'])
             self.assertTrue(Path(report['variants'][1]['patch']).read_text().startswith('--- a/calc.py'))
     def test_goal_generation_from_observed_menu(self):
-        from enslab.intelligence import learn,generate_paths
+        from enswright.intelligence import learn,generate_paths
         usage=learn(Fixture(),commands=['shop']);paths=generate_paths(usage)
         self.assertEqual(len(paths['paths']),4)
         self.assertEqual(len(paths['paths'][1]),4)
@@ -289,7 +291,7 @@ class CompletionTests(unittest.TestCase):
         result=minimize_scenario(Fixture,source,budget=30)
         self.assertLess(len(result['scenario']['steps']),len(source['steps']))
     def test_workflow_and_telemetry_integrate_with_session(self):
-        from enslab.lab import Session
+        from enswright.lab import Session
         class Transport:
             def request(self,operation,params):return {'value':3}
         with tempfile.TemporaryDirectory() as tmp:
@@ -329,7 +331,7 @@ class CompletionTests(unittest.TestCase):
 
 class PerceptionAndContractsTests(unittest.TestCase):
     def test_world_query_releases_handles_and_enforces_bounds(self):
-        from enslab.perception import observe_world
+        from enswright.perception import observe_world
         released=[]
         class Block:
             def __init__(self,x):self.x=x
@@ -360,7 +362,7 @@ class PerceptionAndContractsTests(unittest.TestCase):
                 self.assertEqual([s['params']['command'] for s in report['scenario']['steps']],['new'])
             finally:lab.close()
     def test_dependency_catalog_identity_is_verified(self):
-        from enslab.adapters import resolve_dependencies
+        from enswright.adapters import resolve_dependencies
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp)
             for name,descriptor in [('Shop','name: Shop\ndepend: [Vault]\n'),('Vault','name: Vault\n'),('Wrong','name: Other\n')]:
@@ -368,7 +370,7 @@ class PerceptionAndContractsTests(unittest.TestCase):
             self.assertTrue(resolve_dependencies([root/'Shop.jar'],{'Vault':root/'Vault.jar'})['ready'])
             with self.assertRaises(ValueError):resolve_dependencies([root/'Shop.jar'],{'Vault':root/'Wrong.jar'})
     def test_reproduction_restore_into_clean_directory(self):
-        from enslab.knowledge import materialize_reproduction
+        from enswright.knowledge import materialize_reproduction
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp);artifact=root/'data.json';artifact.write_text('{}')
             reproduction_pack(root/'repro.zip',scenario=scenario({'method':'add'}),files=[artifact])
@@ -377,8 +379,8 @@ class PerceptionAndContractsTests(unittest.TestCase):
             self.assertEqual(report['scenario']['steps'][0]['method'],'add')
     def test_crash_owned_stops_a_real_process_group(self):
         import sys
-        from enslab.lab import OwnedProcess
-        from enslab.checkpoints import crash_owned
+        from enswright.lab import OwnedProcess
+        from enswright.checkpoints import crash_owned
         with tempfile.TemporaryDirectory() as tmp:
             owner=OwnedProcess([sys.executable,'-c','import time;time.sleep(60)'],tmp)
             class Session:pass
@@ -386,7 +388,7 @@ class PerceptionAndContractsTests(unittest.TestCase):
             report=crash_owned(session)
             self.assertTrue(report['crashed']);self.assertTrue(session.closed);self.assertIsNotNone(owner.process.poll())
     def test_experiment_manifest_preserves_units_and_excludes_credentials(self):
-        from enslab.timeline import experiment_manifest
+        from enswright.timeline import experiment_manifest
         manifest=experiment_manifest('experiment',seed=42,metadata={'token':'hidden'})
         self.assertEqual(manifest['metadata']['token'],'[redacted]')
         self.assertIn('includes transport',manifest['measurement_contract']['controller_elapsed_ns'])
@@ -399,7 +401,7 @@ class RestorePathTests(unittest.TestCase):
         import hashlib
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp);cp=root/'cp';cp.mkdir();data=cp/'data.txt';data.write_text('keep')
-            (cp/'checkpoint.json').write_text(json.dumps({'schema':'enslab.checkpoint/v1','files':{str(data):{'sha256':hashlib.sha256(b'keep').hexdigest(),'bytes':4}}}))
+            (cp/'checkpoint.json').write_text(json.dumps({'schema':'enswright.checkpoint/v1','files':{str(data):{'sha256':hashlib.sha256(b'keep').hexdigest(),'bytes':4}}}))
             with self.assertRaises(ValueError):restore(cp,root/'restored')
             self.assertEqual(data.read_text(),'keep');self.assertFalse((root/'restored').exists())
 
@@ -407,7 +409,7 @@ class RestorePathTests(unittest.TestCase):
 
 class LiveCaptureTests(unittest.TestCase):
     def test_position_capture_is_bounded_and_replayable_as_teleports(self):
-        from enslab.recording import LiveRecorder
+        from enswright.recording import LiveRecorder
         class Session:
             def __init__(self):self.x=0
             def call(self,method,**params):
@@ -419,13 +421,13 @@ class LiveCaptureTests(unittest.TestCase):
         report=recorder.close();teleports=[s for s in report['scenario']['steps'] if s.get('method')=='player.teleport']
         self.assertIsNone(report['error']);self.assertTrue(report['bounded']);self.assertEqual([s['params']['x'] for s in teleports],[1,2,3])
     def test_client_layout_uses_only_visible_widgets(self):
-        from enslab.resources import layout_from_client
+        from enswright.resources import layout_from_client
         class Client:
             def call(self,*args):return {'width':100,'height':100,'widgets':[{'text':'ok','x':1,'y':2,'width':20,'height':10},
                 {'text':'hidden','x':200,'y':200,'width':20,'height':10,'visible':False}]}
         layout=layout_from_client(Client());self.assertEqual(len(layout['elements']),1);self.assertTrue(audit_layout(layout)['passed'])
     def test_recorded_sleep_is_valid_and_bounded(self):
-        from enslab.scenario import execute
+        from enswright.scenario import execute
         self.assertTrue(execute(Fixture(),scenario({'sleep':0}))['passed'])
         self.assertFalse(execute(Fixture(),scenario({'sleep':100}))['passed'])
 

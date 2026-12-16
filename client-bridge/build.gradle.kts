@@ -7,4 +7,4 @@ dependencies {
     modImplementation("net.fabricmc.fabric-api:fabric-api:0.119.3+1.21.4")
 }
 java { toolchain.languageVersion.set(JavaLanguageVersion.of(21)) }
-tasks.remapJar { archiveFileName.set("EnsLab-ClientBridge-1.21.4.jar") }
+tasks.remapJar { archiveFileName.set("EnsWright-ClientBridge-1.21.4.jar") }

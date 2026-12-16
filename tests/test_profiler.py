@@ -8,14 +8,14 @@ import time
 import unittest
 import urllib.request
 import urllib.error
-from enslab.profile import new_profile,frame,validate,from_spark,from_jfr_json,from_trace,write_profile
-from enslab.profiler import Profiler
-from enslab.profiler_analysis import hotspots,call_tree,timings,distribution,attribute,owner_cost,compare_profiles,thread_dump,cache_analysis,traffic_analysis,region_analysis,compare_trials
-from enslab.profiler_live import Probe,LiveCapture,import_journal
-from enslab.profiler_store import ProfileStore
-from enslab.profiler_ui import export_view,WorkspaceServer
-from enslab.profiler_experiments import repeated_trials,evidence_report,parameter_sweep
-from enslab import Lab,LabError
+from enswright.profile import new_profile,frame,validate,from_spark,from_jfr_json,from_trace,write_profile
+from enswright.profiler import Profiler
+from enswright.profiler_analysis import hotspots,call_tree,timings,distribution,attribute,owner_cost,compare_profiles,thread_dump,cache_analysis,traffic_analysis,region_analysis,compare_trials
+from enswright.profiler_live import Probe,LiveCapture,import_journal
+from enswright.profiler_store import ProfileStore
+from enswright.profiler_ui import export_view,WorkspaceServer
+from enswright.profiler_experiments import repeated_trials,evidence_report,parameter_sweep
+from enswright import Lab,LabError
 ROOT=Path(__file__).resolve().parents[1]
 
 
@@ -23,7 +23,7 @@ def fixture():
     p=new_profile('fixture');a=frame(p,'dev.Menu','open','()V',12);b=frame(p,'dev.DB','find','()V',20)
     p['samples']=[{'ts_ms':1000,'thread':'server','metric':'execution-samples','unit':'samples','weight':4,'stack':[a]},
                   {'ts_ms':1010,'thread':'server','metric':'execution-samples','unit':'samples','weight':6,'stack':[a,b]}]
-    p['spans']=[{'start_ms':1000,'duration_ms':5,'thread':'server','kind':'enslab.database.query','stack':[a,b],'attrs':{'operation':'find','owner':'fixture'}}]
+    p['spans']=[{'start_ms':1000,'duration_ms':5,'thread':'server','kind':'enswright.database.query','stack':[a,b],'attrs':{'operation':'find','owner':'fixture'}}]
     return p,a,b
 
 class ProfileTests(unittest.TestCase):
@@ -81,9 +81,9 @@ class AnalysisTests(unittest.TestCase):
         report=thread_dump(text);self.assertEqual(len(report['potential_cycles']),1);self.assertTrue(report['jvm_reported_deadlock'])
     def test_specialized_counters_require_real_adapter_data(self):
         p,a,b=fixture();self.assertFalse(cache_analysis(p)['measured']);self.assertFalse(region_analysis(p)['measured'])
-        for _ in range(2):p['spans'].append({'start_ms':1,'duration_ms':0,'thread':'server','kind':'enslab.cache','stack':[],'attrs':{'cacheName':'menu','hits':3,'misses':1,'counter_mode':'delta'}})
-        p['spans'].append({'start_ms':1,'duration_ms':0,'thread':'server','kind':'enslab.packet','stack':[],'attrs':{'direction':'out','bytes':100}})
-        p['spans'].append({'start_ms':1,'duration_ms':25,'thread':'region','kind':'enslab.region.tick','stack':[],'attrs':{'region':'r','x':10,'z':20}})
+        for _ in range(2):p['spans'].append({'start_ms':1,'duration_ms':0,'thread':'server','kind':'enswright.cache','stack':[],'attrs':{'cacheName':'menu','hits':3,'misses':1,'counter_mode':'delta'}})
+        p['spans'].append({'start_ms':1,'duration_ms':0,'thread':'server','kind':'enswright.packet','stack':[],'attrs':{'direction':'out','bytes':100}})
+        p['spans'].append({'start_ms':1,'duration_ms':25,'thread':'region','kind':'enswright.region.tick','stack':[],'attrs':{'region':'r','x':10,'z':20}})
         self.assertEqual(cache_analysis(p)['caches']['menu']['hit_ratio'],.75);self.assertEqual(traffic_analysis(p)['groups'][0]['observed_bytes'],100)
         self.assertEqual(region_analysis(p)['regions'][0]['observed_tick_ms']['p95'],25)
     def test_independent_trial_gate_and_small_samples(self):
@@ -117,7 +117,7 @@ class LiveTests(unittest.TestCase):
             capture.thread.join(2);capture.close();self.assertEqual(s.stopped,0);self.assertEqual(s.started,0)
     def test_probe_and_clock_calibration_import(self):
         probe=Probe()
-        with probe.operation('buy',kind='enslab.database.query',owner='fixture'):pass
+        with probe.operation('buy',kind='enswright.database.query',owner='fixture'):pass
         probe.gauge('cache.entries',3,unit='entries',scope='cache')
         self.assertEqual(probe.profile['spans'][0]['attrs']['operation'],'buy')
         p=import_journal(probe.profile,{'events':[{'timeNs':10000000,'type':'inventory.open','data':{'player':'A'}}]},{'offset_ms':1000,'uncertainty_ms':1})
@@ -140,7 +140,7 @@ class WorkspaceTests(unittest.TestCase):
             profiler.call('annotate',profile=p['id'],note={'text':'Investigate this','token':'hidden'})
             self.assertEqual(profiler.call('notes',profile=p['id'])[0]['token'],'[redacted]')
             profiler.call('export',profile=p['id'],path=str(root/'viewer.html'))
-            self.assertIn('EnsLab Profiler',(root/'viewer.html').read_text())
+            self.assertIn('EnsWright Profiler',(root/'viewer.html').read_text())
             result=profiler.call('bundle',profile=p['id'],path=str(root/'evidence.zip'));self.assertTrue(Path(result['path']).is_file())
     def test_local_api_auth_origin_and_import(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -161,7 +161,7 @@ class WorkspaceTests(unittest.TestCase):
             p,a,b=fixture();p['name']='</script><img src=x onerror=alert(1)>';path=Path(tmp)/'viewer.html';export_view(p,path)
             text=path.read_text();self.assertNotIn('</script><img src=x',text);self.assertIn('\\u003c/script>',text)
     def test_browser_core_matches_python_and_script_syntax(self):
-        p,a,b=fixture();html=(ROOT/'python/enslab/assets/profiler.html').read_text();core=html.split('/* ENSLAB_CORE_BEGIN */')[1].split('/* ENSLAB_CORE_END */')[0]
+        p,a,b=fixture();html=(ROOT/'python/enswright/assets/profiler.html').read_text();core=html.split('/* ENSWRIGHT_CORE_BEGIN */')[1].split('/* ENSWRIGHT_CORE_END */')[0]
         script=core+"\nconst fs=require('fs');const p=JSON.parse(fs.readFileSync(0,'utf8'));console.log(JSON.stringify(Core.hotspots(p,Core.select(p).samples)));"
         result=subprocess.run(['node','-e',script],input=json.dumps(p),text=True,capture_output=True,check=True)
         rows=json.loads(result.stdout);self.assertEqual(rows[0]['self'],6);self.assertEqual(rows[0]['inclusive'],6)
@@ -218,9 +218,9 @@ class DirectionAndOwnershipTests(unittest.TestCase):
         result=compare_trials([100]*5,[120]*5,bootstrap=100,lower_is_better=False)
         self.assertEqual(result['status'],'improved')
     def test_owner_mapping_requires_actual_class_presence(self):
-        from enslab.profiler_analysis import jar_ownership
-        from enslab.discovery import inspect_jar
-        jar=ROOT/'dist/EnsLab-Fixture.jar';info=inspect_jar(jar)
+        from enswright.profiler_analysis import jar_ownership
+        from enswright.discovery import inspect_jar
+        jar=ROOT/'dist/EnsWright-Fixture.jar';info=inspect_jar(jar)
         cls=next(c for c in info['classes'] if c.startswith('dev.ensisdev.'))
         p=new_profile();key=frame(p,cls,'example')
         mapped=jar_ownership(p,{'fixture':str(jar)});self.assertEqual(mapped['frames'][key]['owner'],'fixture')

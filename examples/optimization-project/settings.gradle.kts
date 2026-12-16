@@ -1,1 +1,1 @@
-rootProject.name = "EnsLabOptimizationExample"
+rootProject.name = "EnsWrightOptimizationExample"

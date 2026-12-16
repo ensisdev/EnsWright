@@ -1,6 +1,6 @@
-# EnsLab 0.8 — 1.8'den güncel sürüme
+# EnsWright 0.8 — 1.8'den güncel sürüme
 
-EnsLab artık Minecraft 1.8'den sağlayıcının güncel sürümüne kadar sürüm
+EnsWright artık Minecraft 1.8'den sağlayıcının güncel sürümüne kadar sürüm
 keşfi, JAR hazırlama, Java seçimi, süreç kontrolü ve kabul kaydı sunar.
 Bu sürümün sorgu anındaki üst sınırı **26.3**, kapsamı **75 oyun sürümü ×
 8 istenen sunucu ailesi = 600 kullanılabilirlik hücresi**. Bu sayı 600 başarılı
@@ -27,7 +27,7 @@ kabulü bulunduğu anlamına gelmez.
 ## Gerçek kabul kapsamı
 
 Ham sonuçlar `verification/v0.8/`, kısa makine indeksi
-`python/enslab/assets/runtime_acceptance08.json` içindedir. Her build ve hash
+`python/enswright/assets/runtime_acceptance08.json` içindedir. Her build ve hash
 kendi kaydında sabittir; sonraki `latest` build'e kabul aktarılmaz.
 
 | Gerçek koşu | Doğrulanan akış |
@@ -62,7 +62,7 @@ Bu bantlar başlangıç politikasıdır; fork/build gereksinimi ayrıca geçerli
 1.8–1.11 için Java 8 üst sınırı, 1.12–1.16 için Java 16 üst sınırı uygulanır.
 Gerekli olduğunda bilinçli `allow_java_mismatch=True` seçilebilir.
 `runtime.start` içindeki `java_runtimes={"8":"/jdk8/bin/java",...}` veya
-`ENSLAB_JAVA8`, `ENSLAB_JAVA16`, `ENSLAB_JAVA17`, `ENSLAB_JAVA21`, `ENSLAB_JAVA25`
+`ENSWRIGHT_JAVA8`, `ENSWRIGHT_JAVA16`, `ENSWRIGHT_JAVA17`, `ENSWRIGHT_JAVA21`, `ENSWRIGHT_JAVA25`
 değişkenleri ile seçilir. JDK'lar pakete gömülü değildir.
 
 Java 8 legacy bridge gerçek heap/thread ve Bukkit durumunu verir; JFR, agent
@@ -87,25 +87,25 @@ taklidi yoktur. Etkin RPC işlemleri her zaman `capabilities` ile sorgulanır.
 ## Kullanım
 
 ```sh
-enslab profiles --family bukkit --game-version 1.8.8
-enslab profiler examples/runtime-coverage.json
-enslab provision leaf --version 1.21.8 --allow-experimental --cache .enslab-downloads
-enslab provision bungeecord --version latest --cache .enslab-downloads
-enslab provision spigot --version 1.8.8 --build-java /jdk8/bin/java --cache .enslab-downloads
+enswright profiles --family bukkit --game-version 1.8.8
+enswright profiler examples/runtime-coverage.json
+enswright provision leaf --version 1.21.8 --allow-experimental --cache .enslab-downloads
+enswright provision bungeecord --version latest --cache .enslab-downloads
+enswright provision spigot --version 1.8.8 --build-java /jdk8/bin/java --cache .enslab-downloads
 ```
 
-`enslab profiles` sayfalıdır; `--limit` ve `--offset` ile devam edilir. MCP
-`enslab_profiles` aynı filtreleri sunar. Profiler toplam 47 işlem, MCP 24 araçtır.
+`enswright profiles` sayfalıdır; `--limit` ve `--offset` ile devam edilir. MCP
+`enswright_profiles` aynı filtreleri sunar. Profiler toplam 47 işlem, MCP 24 araçtır.
 
 ```python
-from enslab import Lab
-from enslab.runtimes import prepare, start
+from enswright import Lab
+from enswright.runtimes import prepare, start
 
-lab = Lab('.enslab', '/jdk8/bin/java')
+lab = Lab('.enswright', '/jdk8/bin/java')
 prepared = prepare('paper', '1.8.8', '.enslab-downloads', 'fresh-server',
                    accept_eula=True, plugins=['my-plugin.jar'])
 launched = start(lab, prepared['manifest'], mode='legacy',
-                 legacy_bridge='dist/EnsLab-LegacyBridge.jar', ready_timeout=180)
+                 legacy_bridge='dist/EnsWright-LegacyBridge.jar', ready_timeout=180)
 session = lab.sessions[launched['session']]
 print(session.capabilities())
 print(session.call('player.list'))

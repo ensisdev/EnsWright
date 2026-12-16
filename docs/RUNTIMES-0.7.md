@@ -1,8 +1,8 @@
-# EnsLab 0.7 — çok sürüm ve sunucu türü
+# EnsWright 0.7 — çok sürüm ve sunucu türü
 
 Runtime sağlayıcıları SDK, CLI ve MCP'ye bağlandı. 154 Python testi geçti; atlama yok. 14 tür tanımı, 50 seçili profil,
 44 profiler işlemi ve toplam 24 MCP aracı var. Profil sayısı, doğrulanmış sunucu
-sayısı değildir. Gerçek kabul indeksi `python/enslab/assets/runtime_acceptance.json`
+sayısı değildir. Gerçek kabul indeksi `python/enswright/assets/runtime_acceptance.json`
 ve ayrıntılı kayıtlar `verification/v0.7/servers/` altında bulunur.
 
 ## Türler ve destek düzeyleri
@@ -51,16 +51,16 @@ Paper/Purpur 1.21.x sürümlerini denemek içindir; başarısızlık görünür 
 ## Sürüm keşfi ve binary çözümleme
 
 ```sh
-enslab profiles
-enslab profiler examples/runtime-catalog.json
-enslab profiler examples/runtime-versions.json
-enslab provision purpur --version 1.21.8 --cache .enslab-downloads
-enslab provision folia --version 1.21.8 --cache .enslab-downloads
-enslab provision velocity --version 3.4.0-SNAPSHOT --cache .enslab-downloads
-enslab provision vanilla --version 1.20.4 --cache .enslab-downloads
+enswright profiles
+enswright profiler examples/runtime-catalog.json
+enswright profiler examples/runtime-versions.json
+enswright provision purpur --version 1.21.8 --cache .enslab-downloads
+enswright provision folia --version 1.21.8 --cache .enslab-downloads
+enswright provision velocity --version 3.4.0-SNAPSHOT --cache .enslab-downloads
+enswright provision vanilla --version 1.20.4 --cache .enslab-downloads
 ```
 
-`enslab_provision` MCP aracına aynı türler eklendi. Fabric grafik istemcisi için eski
+`enswright_provision` MCP aracına aynı türler eklendi. Fabric grafik istemcisi için eski
 `kind='client'` korunur; yeni `kind='fabric'` **sunucudur**. Grafik client bridge hâlâ
 1.21.4'tür. `--build` Fill/Purpur build seçimi içindir. Çözülen build id'leri tüm
 sağlayıcılarda string tutulur; `latest` başlatma sırasında yeniden çözülmez.
@@ -68,8 +68,8 @@ sağlayıcılarda string tutulur; `latest` başlatma sırasında yeniden çözü
 SDK/MCP üzerinden:
 
 ```python
-from enslab import Lab
-lab = Lab('.enslab')
+from enswright import Lab
+lab = Lab('.enswright')
 try:
     p = lab.profiler
     print(p.call('runtime.versions', family='paper'))
@@ -97,8 +97,8 @@ tekrar yapar; kalıcı hata başarıya çevrilmez.
 ## Hazırla, doğrula, başlat
 
 ```python
-from enslab import Lab
-lab = Lab('.enslab')
+from enswright import Lab
+lab = Lab('.enswright')
 try:
     p = lab.profiler
     prepared = p.call('runtime.prepare', family='purpur', version='1.21.8',
@@ -107,7 +107,7 @@ try:
     manifest = prepared['manifest']
     print(p.call('runtime.verify', manifest=manifest))
     started = p.call('runtime.start', manifest=manifest,
-        agent='dist/EnsLab-Agent.jar', bridge='dist/EnsLab-PaperBridge.jar',
+        agent='dist/EnsWright-Agent.jar', bridge='dist/EnsWright-PaperBridge.jar',
         mode='auto', ready_timeout=180)
     print(started)
     if started['mode'] == 'bridge':
@@ -129,7 +129,7 @@ finally:
 Oyun sunucularında EULA için gerçek boolean `True` gerekir; proxy'lerde EULA dosyası
 yazılmaz. Başlatma shell üzerinden yapılmaz. `plugins`/`mods` ayrımı uygulanır;
 Vanilla'ya Bukkit plugin'i veya Paper'a mod dosyası verilirse hazırlama reddedilir.
-Yeni çıktı dizini gerekir. Dosyaların hash'leri `enslab-runtime.json` içinde tutulur;
+Yeni çıktı dizini gerekir. Dosyaların hash'leri `enswright-runtime.json` içinde tutulur;
 yol kaçışı, duplicate hedef, symlink escape ve değiştirilmiş bildirilmiş girdiler
 verify sırasında reddedilir. Yapılandırma/oyun verisi sunucu tarafından değişince
 temiz bir hazırlama yapın. Bu manifest bir sandbox değildir: eklenen dosyalar ve

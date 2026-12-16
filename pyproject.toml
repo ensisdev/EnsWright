@@ -3,9 +3,9 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "enslab"
-version = "0.11.0"
-description = "An observable Minecraft execution laboratory for coding agents"
+name = "enswright"
+version = "1.0.0"
+description = "Playwright for Minecraft — observable execution, testing, 3D preview and profiling framework for AI agents and studios"
 requires-python = ">=3.11"
 dependencies = []
 license = "MIT"
@@ -16,11 +16,14 @@ test = ["pytest>=8", "PyYAML>=6"]
 content = ["PyYAML>=6"]
 
 [project.scripts]
-enslab = "enslab.cli:main"
-redstonetest = "enslab.cli:main"
+enswright = "enswright.cli:main"
+ens-wright = "enswright.cli:main"
+
+[project.entry-points.pytest11]
+enswright = "enswright.pytest_plugin"
 
 [tool.setuptools.packages.find]
 where = ["python"]
 
 [tool.setuptools.package-data]
-enslab = ["assets/*.html", "assets/*.java", "assets/*.json"]
+enswright = ["assets/*.html", "assets/*.java", "assets/*.json"]

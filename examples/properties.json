@@ -1,6 +1,6 @@
 {
   "state_independent": true,
-  "class": "dev.ensisdev.enslab.benchmark.SampleTarget",
+  "class": "dev.ensisdev.enswright.benchmark.SampleTarget",
   "method": "calculate",
   "parameterTypes": ["long"],
   "domains": [{"type": "int", "min": 0, "max": 10000}],

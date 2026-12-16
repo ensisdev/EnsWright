@@ -10,8 +10,8 @@ import os
 from pathlib import Path
 import shutil
 import time
-from enslab import Lab
-from enslab.spark import read_profile, analyze
+from enswright import Lab
+from enswright.spark import read_profile, analyze
 
 PROJECT = Path(__file__).resolve().parents[1]
 
@@ -19,9 +19,9 @@ PROJECT = Path(__file__).resolve().parents[1]
 def validate(args):
     lab = Lab(args.runs, args.java)
     output = Path(args.output).resolve(); output.mkdir(parents=True, exist_ok=True)
-    result = {"schema": "enslab.game-validation/v1", "passed": False, "checks": []}
+    result = {"schema": "enswright.game-validation/v1", "passed": False, "checks": []}
     try:
-        with lab.paper(args.paper, PROJECT / "dist/EnsLab-PaperBridge.jar", [PROJECT / "dist/EnsLab-Fixture.jar"],
+        with lab.paper(args.paper, PROJECT / "dist/EnsWright-PaperBridge.jar", [PROJECT / "dist/EnsWright-Fixture.jar"],
             accept_eula=args.accept_eula, timeout=180, game_port=args.port, jvm_args=args.jvm_arg) as server:
             print("Paper ready", flush=True)
             server.jfr_start(duration_seconds=180)
@@ -29,10 +29,10 @@ def validate(args):
             if args.bot_driver:
                 bots = lab.bots(args.bot_driver)
                 for index in range(2):
-                    name = f"EnsLabBot{index}"
+                    name = f"EnsWrightBot{index}"
                     bots.call("bot.create", name=name, port=args.port)
                     bots.call("player.command", player=name, command="labmenu")
-                    menu = bots.wait_for("inventory.snapshot", lambda v: v["title"] == "EnsLab Market", player=name)
+                    menu = bots.wait_for("inventory.snapshot", lambda v: v["title"] == "EnsWright Market", player=name)
                     bots.call("inventory.click", player=name, slot=13)
                     bots.call("inventory.close", player=name)
                     messages = []
@@ -50,7 +50,7 @@ def validate(args):
                 launch = json.loads(Path(args.client_launch).read_text())
                 mod_directory = Path(launch["cwd"]) / "mods"
                 mod_directory.mkdir(exist_ok=True)
-                shutil.copy2(PROJECT / "dist/EnsLab-ClientBridge-1.21.4.jar", mod_directory / "EnsLab-ClientBridge.jar")
+                shutil.copy2(PROJECT / "dist/EnsWright-ClientBridge-1.21.4.jar", mod_directory / "EnsWright-ClientBridge.jar")
                 if args.fabric_api: shutil.copy2(args.fabric_api, mod_directory / "fabric-api.jar")
                 client = server.launch_client(launch["argv"], launch["cwd"], timeout=180)
                 print("Client bridge ready", flush=True)
@@ -58,11 +58,11 @@ def validate(args):
                 client.call("client.connect", host="127.0.0.1", port=args.port)
                 client.wait_for("client.state", lambda value: value["connected"], timeout=60)
                 client.call("player.command", command="labmenu")
-                menu = client.wait_for("inventory.snapshot", lambda value: value["title"] == "EnsLab Market", timeout=30)
+                menu = client.wait_for("inventory.snapshot", lambda value: value["title"] == "EnsWright Market", timeout=30)
                 frames = client.call("client.state")["renderedFrames"]
-                client.wait_for("client.state", lambda value: value["renderedFrames"] >= frames + 2 and value["overlay"] == "" and value["title"] == "EnsLab Market", timeout=60)
-                screenshot = client.call("client.screenshot", filename="enslab-market.png")
-                assert client.call("client.screen")["title"] == "EnsLab Market"
+                client.wait_for("client.state", lambda value: value["renderedFrames"] >= frames + 2 and value["overlay"] == "" and value["title"] == "EnsWright Market", timeout=60)
+                screenshot = client.call("client.screenshot", filename="enswright-market.png")
+                assert client.call("client.screen")["title"] == "EnsWright Market"
                 shutil.copy2(screenshot["path"], output / "market.png")
                 client.call("inventory.click", slot=13)
                 client.call("client.key", key=256)
@@ -75,7 +75,7 @@ def validate(args):
                 client.call("player.command", command="labhud")
                 observed = client.wait_for("events", lambda value: any(event["type"] == "hud.title" for event in value["events"]), timeout=15)
                 titles = [event for event in observed["events"] if event["type"] in ("hud.title", "hud.subtitle", "hud.bossbar-update", "world.sound-packet", "world.particle-packet")]
-                assert any(event["type"] == "hud.title" and event["data"]["text"] == "EnsLab Title" for event in titles)
+                assert any(event["type"] == "hud.title" and event["data"]["text"] == "EnsWright Title" for event in titles)
                 result["checks"].append({"kind": "hud-events", "observations": titles})
                 (output / "client.json").write_text(json.dumps(client.report(), indent=2))
             server.call("console.command", command="spark profiler stop --save-to-file")

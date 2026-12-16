@@ -9,12 +9,12 @@ import sys
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'python'))
-from enslab.jvm import command
+from enswright.jvm import command
 
 
 def validate(java='java'):
     environment={**os.environ,'JAVA_TOOL_OPTIONS':'-Duser.language=tr -Duser.country=TR -Dfile.encoding=US-ASCII -Dsun.stdout.encoding=US-ASCII -Dsun.stderr.encoding=US-ASCII'}
-    source=ROOT/'scripts/fixtures/EnsLabPortabilityFixture.java';results={}
+    source=ROOT/'scripts/fixtures/EnsWrightPortabilityFixture.java';results={}
     for name,overrides in [('turkish-control',['-Duser.language=tr','-Duser.country=TR']),('normalized-defaults',[])]:
         argv=command(java,'--source','17',source,extra=overrides)
         process=subprocess.run(argv,env=environment,capture_output=True,text=True,encoding='utf-8',errors='strict',timeout=45)
@@ -28,7 +28,7 @@ def validate(java='java'):
     assert fixed['locale']=='en-US' and fixed['charset']=='UTF-8'
     assert '130' not in fixed['uppercase_codepoints'].split(',')
     assert fixed['unicode']=='İstanbul ışık çığ öçşüğ ✓' and fixed['unicode_stderr']
-    return {'schema':'enslab.portability/v1','passed':True,'cases':results,
+    return {'schema':'enswright.portability/v1','passed':True,'cases':results,
             'limits':['Real JVM source fixture; not a fresh MockBukkit/Paper test','Host is not assumed to be Windows; dedicated Windows CI is separate','Explicit JVM options may intentionally select Turkish for plugin locale tests']}
 
 

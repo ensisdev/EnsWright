@@ -1,6 +1,6 @@
 # Third-party components
 
-EnsLab's own code is MIT. Dependencies retain their original licenses.
+EnsWright's own code is MIT. Dependencies retain their original licenses.
 Embedded runtime JARs contain third-party bytecode; extracted legal notices
 are retained in `third-party-notices/` where supplied by dependency archives.
 
@@ -22,8 +22,8 @@ Primary projects and corresponding upstream source:
 
 Minecraft software, assets, and native libraries are not included in the
 release. Build tools fetch these separately from upstream as needed.
-The Fabric client mod distribution contains only EnsLab classes and metadata.
-Dependency coordinates and hashes for the included EnsLab builds are recorded
+The Fabric client mod distribution contains only EnsWright classes and metadata.
+Dependency coordinates and hashes for the included EnsWright builds are recorded
 in `dist/SHA256.json` and the Gradle build scripts.
 
 ## 0.4 analysis references

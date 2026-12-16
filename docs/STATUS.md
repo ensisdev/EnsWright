@@ -1,7 +1,7 @@
 # Güncel durum: 0.9.0
 
 [DEEPTEST-0.9.md](DEEPTEST-0.9.md): 22 DeepTest eylemi, 25 MCP aracı,
-11 EnsLab JAR'ı. 193 Python testi; atlama yok. Kalıcı/leased paralel iş yönetimi,
+11 EnsWright JAR'ı. 193 Python testi; atlama yok. Kalıcı/leased paralel iş yönetimi,
 matris, bağımsız tekrar, bounded minimizer, dış araştırma ajanı, kaynak bütçesi,
 çok node'lu ağ, hash korumalı repair ve rapor/export katmanı eklendi.
 
@@ -28,7 +28,7 @@ Kesin build/hash ve akışlar `verification/v0.8/result.json` içindedir. Matris
 her sürümün her fork'ta var olduğunu veya koşulduğunu iddia etmez. 26.3 native
 JFR koşuları Java 25 ile yapıldı; bot kütüphanesinin son açıkladığı protokol 26.1.
 Folia için tam Bukkit RPC, çok sürümlü mock ve grafik client genişletmesi yoktur.
-Java 8 kontrolünde JFR/agent ölçümü üretilmez. Dağıtımda dokuz EnsLab JAR'ı vardır;
+Java 8 kontrolünde JFR/agent ölçümü üretilmez. Dağıtımda dokuz EnsWright JAR'ı vardır;
 sunucu/proxy JAR'ları paketlenmez.
 
 # Önceki sürüm: 0.7.0
@@ -82,9 +82,9 @@ Yeni Python/CLI/MCP katmanı ve test kaydı: [RELEASE-0.3.md](RELEASE-0.3.md).
 43 Python testi bu turda geçti. Aşağıdaki gerçek oyun kabul kaydı **önceki 0.2.0**
 çalışmasına aittir; Java runtime'ları bu sürümde değişmedi.
 
-# EnsLab 0.2.0 kabul kaydı
+# EnsWright 0.2.0 kabul kaydı
 
-EnsLab, kodlama ajanlarının kontrol ettiği bir Minecraft çalıştırma ve deney
+EnsWright, kodlama ajanlarının kontrol ettiği bir Minecraft çalıştırma ve deney
 kitidir. İlk tamamlanan ve gerçek oyunla doğrulanan profil **Paper/Fabric 1.21.4,
 JDK 21**'dir. Simülasyon, gerçek Paper, protokol oyuncusu ve grafik istemcisi aynı
 SDK/MCP arayüzünde birlikte kullanılabilir.

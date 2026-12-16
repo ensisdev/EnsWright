@@ -1,4 +1,4 @@
-# EnsLab 0.2 gelişmiş iş akışları
+# EnsWright 0.2 gelişmiş iş akışları
 
 ## Protokol oyuncuları: gerçek sunucu, grafik maliyeti olmadan
 
@@ -6,12 +6,12 @@
 
 ```python
 with lab.bots("bot-runtime/index.mjs") as bots:
-    bots.call("bot.create", name="EnsLabBot", port=25589)
-    bots.call("player.command", player="EnsLabBot", command="market")
-    bots.wait_for("inventory.snapshot", lambda v: v["title"] == "Market", player="EnsLabBot")
-    bots.call("inventory.click", player="EnsLabBot", slot=13)
-    bots.call("inventory.close", player="EnsLabBot")
-    print(bots.call("player.messages", player="EnsLabBot"))
+    bots.call("bot.create", name="EnsWrightBot", port=25589)
+    bots.call("player.command", player="EnsWrightBot", command="market")
+    bots.wait_for("inventory.snapshot", lambda v: v["title"] == "Market", player="EnsWrightBot")
+    bots.call("inventory.click", player="EnsWrightBot", slot=13)
+    bots.call("inventory.close", player="EnsWrightBot")
+    print(bots.call("player.messages", player="EnsWrightBot"))
 ```
 
 128 oyuncuya kadar kayıt sınırı vardır; bu sayı donanım kapasitesi veya test
@@ -22,7 +22,7 @@ Botun `size` ve slot indeksleri player inventory dahil tam pencereyi kapsar.
 ## Seed ile girdi üretimi ve hata küçültme
 
 ```python
-from enslab.fuzz import run_properties
+from enswright.fuzz import run_properties
 
 result = run_properties(
     invoke=lambda args: my_method(args[0]),
@@ -38,16 +38,16 @@ küçültme bütçeleri sınırlıdır; sonuç küresel olarak en küçük örne
 Hatalı oracle ve desteklenmeyen/bozulan runtime bir plugin hatası diye sayılmaz.
 SDK'da stateful fixture için `invoke` içinde yeni ortam hazırlayabilirsiniz.
 
-MCP `enslab_fuzz` adapter'ı public static, durumdan bağımsız olduğu açıkça
+MCP `enswright_fuzz` adapter'ı public static, durumdan bağımsız olduğu açıkça
 bildirilen metotlar içindir. Örnek spec: `examples/properties.json`.
 
 ## Menü haritası keşfi
 
 ```python
-from enslab.explore import explore_menus
+from enswright.explore import explore_menus
 graph = explore_menus(
-    lambda: lab.mock("dist/EnsLab-MockRuntime.jar", ["MyPlugin.jar"]),
-    "EnsLabExplorer", ["market", "shop"],
+    lambda: lab.mock("dist/EnsWright-MockRuntime.jar", ["MyPlugin.jar"]),
+    "EnsWrightExplorer", ["market", "shop"],
     max_states=20, max_depth=2, output="menu-graph.json",
 )
 ```
@@ -70,14 +70,14 @@ veya ajanın plugin bilgisinden seçilmelidir.
 7. Özgün kaynağı değiştirmeden rapor ve incelenebilir çalışma kopyasını bırakır.
 
 ```sh
-enslab experiment examples/optimization.json --output ../optimization-run
+enswright experiment examples/optimization.json --output ../optimization-run
 ```
 
 Örnekte döngüyle toplam alma, çift faktörü önce ikiye bölerek hesaplanan formüle
 çevrilir. Örnek davranış kontrolü 1.008 sınır/rastgele girdiyi bağımsız BigInteger
 oracle'ıyla denetler. Bu örnek kontrol tüm olası long girdilerini çalıştırmaz.
 
-Motor kod öneren LLM içermez. Aday kodu bağlı ajan yazar; EnsLab, iddiayı
+Motor kod öneren LLM içermez. Aday kodu bağlı ajan yazar; EnsWright, iddiayı
 doğrulayacak çalışmaları yürütür. Başarılı aday production'a otomatik birleştirilmez.
 
 ## Mutation deneyi
@@ -95,7 +95,7 @@ doğrulayacak çalışmaları yürütür. Başarılı aday production'a otomatik
 ```
 
 ```sh
-enslab mutate mutations.json --output ../mutation-run
+enswright mutate mutations.json --output ../mutation-run
 ```
 
 Sonuçlar `killed`, `survived`, `invalid`, `timeout` olarak ayrılır. Geçersiz
@@ -116,7 +116,7 @@ HTTP fixture sıralı hatalar, gecikme ve bağlantı kesilmesi oluşturur; istek
 kayıtlarını tutar. Veritabanının kendisi yerine geçmez.
 
 ```python
-from enslab.visual import compare_images
+from enswright.visual import compare_images
 result = compare_images("expected.png", "actual.png", masks=[(0, 600, 500, 720)],
                         threshold=16, max_changed_ratio=.01, output="diff.png")
 ```
@@ -137,7 +137,7 @@ server.jfr_start(duration_seconds=30)
 # senaryo...
 print(server.jfr_stop())
 
-from enslab.evidence import bundle
+from enswright.evidence import bundle
 print(bundle(server, "../evidence.zip"))
 ```
 
@@ -152,7 +152,7 @@ allocation ağırlıkları CPU zamanı diye yorumlanmaz. Thread dump için
 istemcisini çalıştırır. Menü, gerçek tıklama, ESC ile kapanma, sunucu mesajları,
 title/subtitle/bossbar/ses/parçacık gözlemleri, gerçek PNG, spark ve JFR doğrulanır.
 
-İstemci başlatma JSON'u `enslab provision client` tarafından hazırlanabilir.
+İstemci başlatma JSON'u `enswright provision client` tarafından hazırlanabilir.
 Minecraft EULA kabulü açık `--accept-eula` ile verilir. Linux CI'da `xvfb-run`
 kullanılabilir; Windows'ta normal masaüstü yeterlidir. CI şablonu oyun testlerini
 yalnızca manuel seçim ve EULA kabulü birlikte verildiğinde çalıştırır.

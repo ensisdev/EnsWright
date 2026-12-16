@@ -1,7 +1,7 @@
 {
   "action": "discover",
   "arguments": {
-    "jar": "dist/EnsLab-DeepMarketFixture.jar",
+    "jar": "dist/EnsWright-DeepMarketFixture.jar",
     "source": "deep-fixture"
   }
 }

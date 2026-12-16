@@ -1,15 +1,15 @@
-# RedstoneTest 0.10
+# EnsWright 0.10
 
-RedstoneTest is an agent-facing Python test framework over EnsLab. It reuses
+EnsWright is an agent-facing Python test framework over EnsWright. It reuses
 MockBukkit for mock execution; it is not a new universal Bukkit emulator.
-Existing enslab imports, CLI, DeepTest and MCP remain compatible.
+Existing enswright imports, CLI, DeepTest and MCP remain compatible.
 
 Install: `python -m pip install -e '.[test]'`.
 
 ```python
-from redstonetest import Sandbox, Scenario
-with Sandbox('dist/EnsLab-MockRuntime.jar',
-             ['dist/RedstoneReference.jar'], java='/jdk21/bin/java') as box:
+from enswright import Sandbox, Scenario
+with Sandbox('dist/EnsWright-MockRuntime.jar',
+             ['dist/EnsWright-Reference.jar'], java='/jdk21/bin/java') as box:
     box.player('Alex')
     test = (Scenario('permission')
         .call('player.command', player='Alex', command='rtref restricted')
@@ -21,15 +21,15 @@ with Sandbox('dist/EnsLab-MockRuntime.jar',
 Use Suite.add / Suite.matrix / Suite.run for parallel cross-target scenarios.
 Suite.repeat(cycles=3) uses separate cycle roots and records cycles.json.
 PluginTestCase supports unittest projects. Pytest integration is opt-in:
-`pytest -p redstonetest.pytest_plugin --rt-runtime dist/EnsLab-MockRuntime.jar
---rt-plugin dist/RedstoneReference.jar --rt-java /jdk21/bin/java`.
+`pytest -p enswright.pytest_plugin --rt-runtime dist/EnsWright-MockRuntime.jar
+--rt-plugin dist/EnsWright-Reference.jar --rt-java /jdk21/bin/java`.
 The `redstone` fixture yields the owned Sandbox, automatically closed per test.
-The redstonetest CLI and `python -m redstonetest` accept the existing EnsLab CLI.
+The enswright CLI and `python -m enswright` accept the existing EnsWright CLI.
 
 ## Reference plugin
 
-`reference-plugin` contains the source. `RedstoneReference.jar` is the normal
-fixture; `RedstoneReference-Faulty.jar` intentionally charges twice.
+`reference-plugin` contains the source. `EnsWright-Reference.jar` is the normal
+fixture; `EnsWright-Reference-Faulty.jar` intentionally charges twice.
 Commands: /rtref menu, reset, balance, restricted, save, load, task, world, hud,
 work. Config fault switches: double-charge, slow-work, retain-player.
 The plugin is for isolated development worlds, not production deployment.

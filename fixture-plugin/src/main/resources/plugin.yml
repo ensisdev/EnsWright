@@ -1,6 +1,6 @@
-name: EnsLabFixture
+name: EnsWrightFixture
 version: '0.2.0'
-main: dev.ensisdev.enslab.fixture.FixturePlugin
+main: dev.ensisdev.enswright.fixture.FixturePlugin
 api-version: '1.21'
 commands:
   labmenu:

@@ -1,5 +1,5 @@
 {
-  "schema":"enslab.bisect/v1",
+  "schema":"enswright.bisect/v1",
   "repository":"/absolute/path/to/your/plugin",
   "good":"GOOD_COMMIT",
   "bad":"BAD_COMMIT",

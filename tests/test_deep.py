@@ -1,12 +1,12 @@
 import concurrent.futures,hashlib,json,os,sys,tempfile,threading,time,unittest,urllib.error,zipfile
 from pathlib import Path
-from enslab.deep import DeepTest
-from enslab.deep.store import Queue
-from enslab.deep.worker import repair_job,outcome
-from enslab.deep.broker import request,work
+from enswright.deep import DeepTest
+from enswright.deep.store import Queue
+from enswright.deep.worker import repair_job,outcome
+from enswright.deep.broker import request,work
 
 class QueueTests(unittest.TestCase):
- def setUp(self):self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup);self.q=Queue(self.tmp.name)
+ def setUp(self):self.tmp=tempfile.TemporaryDirectory(ignore_cleanup_errors=(os.name=='nt'));self.addCleanup(self.tmp.cleanup);self.q=Queue(self.tmp.name)
  def job(self,name='a',**options):return {'id':name,'kind':'command','payload':{'argv':[sys.executable,'-c','print(1)']},**options}
  def test_concurrent_claims_do_not_duplicate_work(self):
   self.q.submit([self.job(str(i)) for i in range(12)])
@@ -34,9 +34,9 @@ class QueueTests(unittest.TestCase):
    with self.assertRaises(ValueError):self.q.submit([self.job(resources={'memory_mb':value})])
 
 class DeepTests(unittest.TestCase):
- def setUp(self):self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup);self.root=Path(self.tmp.name);self.deep=DeepTest(self.root/'run');self.addCleanup(self.deep.close)
+ def setUp(self):self.tmp=tempfile.TemporaryDirectory(ignore_cleanup_errors=(os.name=='nt'));self.addCleanup(self.tmp.cleanup);self.root=Path(self.tmp.name);self.deep=DeepTest(self.root/'run');self.addCleanup(self.deep.close)
  def command(self,name,code,**extras):return {'id':name,'kind':'command','payload':{'argv':[sys.executable,'-c',code]},**extras}
- def submit(self,jobs):self.deep.submit({'schema':'enslab.deep-plan/v1','jobs':jobs})
+ def submit(self,jobs):self.deep.submit({'schema':'enswright.deep-plan/v1','jobs':jobs})
  def test_real_process_parallelism_and_isolated_workspaces(self):
   self.submit([self.command(str(i),'import time,pathlib;pathlib.Path("marker").write_text("owned");time.sleep(.2)') for i in range(4)])
   report=self.deep.run(max_workers=2);self.assertTrue(report['passed']);self.assertEqual(report['peak_local_workers'],2)
@@ -65,8 +65,8 @@ class DeepTests(unittest.TestCase):
    manifest=json.loads(z.read('evidence-manifest.json'))
    for entry in manifest:self.assertEqual(hashlib.sha256(z.read(entry['path'])).hexdigest(),entry['sha256'])
  def test_matrix_expansion_is_bounded_and_reproducible(self):
-  from enslab.deep import plan
-  targets=[{'id':'paper18','backend':'runtime','family':'paper','version':'1.8.8'},{'id':'folia','backend':'runtime','family':'folia','version':'1.21.11'}];scenarios=[{'id':'market','scenario':{'schema':'enslab.scenario/v1','steps':[{'method':'capabilities'}]}}]
+  from enswright.deep import plan
+  targets=[{'id':'paper18','backend':'runtime','family':'paper','version':'1.8.8'},{'id':'folia','backend':'runtime','family':'folia','version':'1.21.11'}];scenarios=[{'id':'market','scenario':{'schema':'enswright.scenario/v1','steps':[{'method':'capabilities'}]}}]
   self.assertEqual(plan(targets,scenarios,seed=42),plan(targets,scenarios,seed=42));self.assertEqual(len(plan(targets,scenarios)['jobs']),2)
   with self.assertRaises(ValueError):plan(targets,scenarios,max_jobs=1)
  def test_invalid_scenario_is_not_reported_as_plugin_defect(self):
@@ -83,8 +83,8 @@ class DeepTests(unittest.TestCase):
   self.submit([self.command('tree',parent,timeout=1)]);r=self.deep.run(max_workers=1);self.assertEqual(r['jobs'][0]['state'],'error');time.sleep(2.2);self.assertFalse(marker.exists())
  def test_missing_container_does_not_fall_back_to_unsandboxed_execution(self):
   from unittest.mock import patch
-  from enslab.deep.worker import command_job,Unsupported
-  with patch('enslab.deep.worker.shutil.which',return_value=None),self.assertRaises(Unsupported):command_job({'argv':['sh','-c','echo unsafe'],'isolation':'docker','image':'test'},self.root/'container',{'cpu':1,'memory_mb':64})
+  from enswright.deep.worker import command_job,Unsupported
+  with patch('enswright.deep.worker.shutil.which',return_value=None),self.assertRaises(Unsupported):command_job({'argv':['sh','-c','echo unsafe'],'isolation':'docker','image':'test'},self.root/'container',{'cpu':1,'memory_mb':64})
  def test_broker_origin_cannot_redirect_worker_credentials(self):
   with self.assertRaises(ValueError):request('http://127.0.0.1:80@evil.example','secret','/status')
  def test_retry_is_explicit_and_attempt_bounded(self):
@@ -99,8 +99,8 @@ class DeepTests(unittest.TestCase):
   self.assertEqual(next(j for j in self.deep.queue.snapshot() if j['id']=='experiment')['state'],'passed')
  def test_performance_does_not_pass_an_unmeasured_budget(self):
   from unittest.mock import patch
-  from enslab.deep.worker import run_job
-  with patch('enslab.deep.worker.scenario_run',return_value={'passed':True,'elapsed_ns':1000,'probes':{}}):
+  from enswright.deep.worker import run_job
+  with patch('enswright.deep.worker.scenario_run',return_value={'passed':True,'elapsed_ns':1000,'probes':{}}):
    r=run_job({'kind':'performance','payload':{'repeats':3,'warmups':0,'budgets':{'MSPT':50}}},self.root/'perf');self.assertEqual(r['status'],'unsupported');self.assertIsNone(r['data']['scores']['metrics']['MSPT']['score'])
  def test_last_failure_runs_its_followup_in_the_same_invocation(self):
   self.submit([self.command('x'*100,'raise SystemExit(1)',verify_failure=True)])

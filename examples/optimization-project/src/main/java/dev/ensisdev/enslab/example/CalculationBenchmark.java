@@ -1,4 +1,4 @@
-package dev.ensisdev.enslab.example;
+package dev.ensisdev.enswright.example;
 
 import java.util.concurrent.TimeUnit;
 import org.openjdk.jmh.annotations.*;

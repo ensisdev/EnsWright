@@ -1,6 +1,6 @@
 """Runnable dupe oracle demonstration; replace callbacks with real server adapters."""
 from decimal import Decimal
-from enslab.model import run_model
+from enswright.model import run_model
 
 
 def fixture(duplicate=False):

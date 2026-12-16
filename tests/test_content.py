@@ -1,8 +1,8 @@
 import json, tempfile, unittest, zipfile
 from pathlib import Path
 from unittest.mock import patch
-from enslab import content
-from enslab.content import lint, fabric_matches, maven_matches, version_facts
+from enswright import content
+from enswright.content import lint, fabric_matches, maven_matches, version_facts
 
 
 def codes(result, severity=None):
@@ -149,11 +149,11 @@ class ContentTests(unittest.TestCase):
     def test_version_facts_reads_the_official_version_json(self):
         server = self.jar("server.jar", {"version.json": json.dumps({"protocol_version": 769, "java_version": 21, "world_version": 4189,
                                                                       "pack_version": {"resource": 46, "data": 61}})})
-        with patch("enslab.runtimes.resolve", return_value={"server_jar": str(server)}):
+        with patch("enswright.runtimes.resolve", return_value={"server_jar": str(server)}):
             facts = version_facts("1.21.4", self.dir)
         self.assertEqual((facts["protocol"], facts["resource_pack"], facts["data_pack"], facts["java"]), (769, 46, 61, 21))
         newer = self.jar("new.jar", {"version.json": json.dumps({"pack_version": {"resource_major": 80, "resource_minor": 1, "data_major": 95, "data_minor": 0}})})
-        with patch("enslab.runtimes.resolve", return_value={"server_jar": str(newer)}):
+        with patch("enswright.runtimes.resolve", return_value={"server_jar": str(newer)}):
             self.assertEqual(version_facts("26.3", self.dir)["data_pack"], 95)
         self.assertEqual(version_facts("1.8.8", self.dir)["resource_pack"], 1)
 

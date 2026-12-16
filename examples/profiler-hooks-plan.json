@@ -1,8 +1,8 @@
 {
   "action": "hooks.plan",
   "arguments": {
-    "agent": "dist/EnsLab-Agent.jar",
-    "output": ".enslab/automatic-hooks",
+    "agent": "dist/EnsWright-Agent.jar",
+    "output": ".enswright/automatic-hooks",
     "categories": [
       "jdbc",
       "cache",

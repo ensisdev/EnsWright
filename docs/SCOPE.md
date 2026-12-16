@@ -1,6 +1,6 @@
 # İstenen kapsamın karşılığı
 
-| İstenen yetenek | EnsLab'daki karşılığı |
+| İstenen yetenek | EnsWright'daki karşılığı |
 |---|---|
 | Ajan terminalinde kod çalıştırsın | Python SDK, CLI ve MCP; ayrı JVM çalışma süreçleri |
 | Direkt JAR alıp içindekileri bulsun | Descriptor/sınıf/resource keşfi; runtime komut/listener/task keşfi |

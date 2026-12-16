@@ -1,1 +1,1 @@
-{"name":"enslab-ui-acceptance","private":true,"version":"0.6.0","scripts":{"test":"node smoke.cjs"},"devDependencies":{"playwright":"1.56.1"}}
+{"name":"enswright-ui-acceptance","private":true,"version":"0.6.0","scripts":{"test":"node smoke.cjs"},"devDependencies":{"playwright":"1.56.1"}}

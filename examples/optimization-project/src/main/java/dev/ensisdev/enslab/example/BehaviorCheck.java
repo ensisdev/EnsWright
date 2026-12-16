@@ -1,4 +1,4 @@
-package dev.ensisdev.enslab.example;
+package dev.ensisdev.enswright.example;
 
 import java.math.BigInteger;
 import java.util.Random;

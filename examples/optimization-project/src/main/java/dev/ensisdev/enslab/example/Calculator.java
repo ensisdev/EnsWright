@@ -1,4 +1,4 @@
-package dev.ensisdev.enslab.example;
+package dev.ensisdev.enswright.example;
 
 public class Calculator {
     public static long calculate(long size) {

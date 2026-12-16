@@ -26,6 +26,6 @@ const {pathToFileURL}=require('node:url');
   await page.locator('#tabs button',{hasText:'Flame'}).click();await page.locator('#flame').waitFor();
   if(errors.length)throw Error(errors.join('\n'));
   const result={passed:true,views:13,modes:['authenticated-loopback','offline-file'],desktop:true,mobile:true,annotation:true,console_errors:errors};
-  const output=process.env.ENSLAB_UI_RESULT||path.join(__dirname,'../verification/v0.6/browser.json');fs.mkdirSync(path.dirname(output),{recursive:true});fs.writeFileSync(output,JSON.stringify(result,null,2));console.log(JSON.stringify(result));
+  const output=process.env.ENSWRIGHT_UI_RESULT||path.join(__dirname,'../verification/v0.6/browser.json');fs.mkdirSync(path.dirname(output),{recursive:true});fs.writeFileSync(output,JSON.stringify(result,null,2));console.log(JSON.stringify(result));
  }finally{if(browser)await browser.close();child.stdin.end('\n');await once(child,'exit');}
 })().catch(e=>{console.error(e);process.exitCode=1});

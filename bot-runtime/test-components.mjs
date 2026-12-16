@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {componentText} from './components.mjs';
-test('legacy JSON literal title loses its encoding quotes',()=>assert.equal(componentText('"EnsLab Market"'),'EnsLab Market'));
+test('legacy JSON literal title loses its encoding quotes',()=>assert.equal(componentText('"EnsWright Market"'),'EnsWright Market'));
 test('structured components and arrays remain readable',()=>assert.equal(componentText({text:'A',extra:[{text:'B'}]}),'AB'));
 test('invalid JSON is retained as received',()=>assert.equal(componentText('{invalid'),'{invalid'));
 test('NBT-like wrapped strings decode',()=>assert.equal(componentText({type:'string',value:'"Menu"'}),'Menu'));

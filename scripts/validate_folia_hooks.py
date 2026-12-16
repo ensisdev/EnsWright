@@ -3,9 +3,9 @@
 import argparse,json,sys,time
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'python'))
-from enslab import Lab
-from enslab.lab import unused_port
-from enslab.provision import paperclip_bootstrap
+from enswright import Lab
+from enswright.lab import unused_port
+from enswright.provision import paperclip_bootstrap
 p=argparse.ArgumentParser();p.add_argument('--server',required=True);p.add_argument('--java',default='java');p.add_argument('--runs',required=True);p.add_argument('--output',required=True);p.add_argument('--bootstrap-cache',required=True);p.add_argument('--accept-eula',action='store_true');args=p.parse_args()
 if not args.accept_eula:raise SystemExit('Explicit --accept-eula required')
 cwd=Path(args.runs).resolve();cwd.mkdir(parents=True,exist_ok=False);out=Path(args.output).resolve();out.mkdir(parents=True,exist_ok=True)
@@ -13,7 +13,7 @@ port=unused_port();(cwd/'eula.txt').write_text('eula=true\n');(cwd/'server.prope
 paperclip_bootstrap(args.server,cwd,args.bootstrap_cache)
 lab=Lab(cwd/'lab',args.java);result={'passed':False,'scope':'agent-only Folia process; no Paper bridge/RPC/ownership-aware reflection acceptance'}
 try:
-    profiler=lab.profiler;capture=profiler.call('process.start',agent=str(ROOT/'dist/EnsLab-Agent.jar'),java=args.java,argv=['-Xmx1G','-jar',str(Path(args.server).resolve()),'--nogui'],cwd=str(cwd),categories=['region','world','packet'],stop_command='stop');ident=capture['capture']
+    profiler=lab.profiler;capture=profiler.call('process.start',agent=str(ROOT/'dist/EnsWright-Agent.jar'),java=args.java,argv=['-Xmx1G','-jar',str(Path(args.server).resolve()),'--nogui'],cwd=str(cwd),categories=['region','world','packet'],stop_command='stop');ident=capture['capture']
     deadline=time.monotonic()+240
     while time.monotonic()<deadline:
         state=profiler.call('process.status',capture=ident)
@@ -21,7 +21,7 @@ try:
         if not state['running']:raise RuntimeError(json.dumps(state))
         time.sleep(.25)
     else:raise TimeoutError('Folia did not become ready')
-    bots=lab.bots(ROOT/'bot-runtime/index.mjs');bots.call('bot.create',name='EnsFoliaBot',port=port,version='1.21.11');profiler.call('process.send',capture=ident,text='say EnsLab agent-only acceptance');bots.call('player.command',player='EnsFoliaBot',command='help');bots.close()
+    bots=lab.bots(ROOT/'bot-runtime/index.mjs');bots.call('bot.create',name='EnsFoliaBot',port=port,version='1.21.11');profiler.call('process.send',capture=ident,text='say EnsWright agent-only acceptance');bots.call('player.command',player='EnsFoliaBot',command='help');bots.close()
     profiler.call('process.stop',capture=ident);collected=profiler.call('process.collect',capture=ident)
     result['coverage']=collected['coverage'];result['capture']=ident
     states={c['category']:c for c in collected['coverage']['categories']}

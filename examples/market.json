@@ -1,11 +1,11 @@
 {
-  "schema": "enslab.scenario/v1",
+  "schema": "enswright.scenario/v1",
   "name": "market-purchase-and-close",
   "steps": [
     {"method": "player.create", "params": {"name": "EnsisDev"}},
     {"method": "player.command", "params": {"player": "EnsisDev", "command": "labmenu"}},
     {"method": "inventory.snapshot", "params": {"player": "EnsisDev"}, "save": "menu"},
-    {"assert": {"actual": "$menu.title", "equals": "EnsLab Market"}},
+    {"assert": {"actual": "$menu.title", "equals": "EnsWright Market"}},
     {"assert": {"actual": "$menu.items.0.slot", "equals": 13}},
     {"method": "inventory.click", "params": {"player": "EnsisDev", "slot": 13}},
     {"method": "inventory.close", "params": {"player": "EnsisDev"}},

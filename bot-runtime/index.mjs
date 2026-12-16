@@ -251,9 +251,9 @@ for await (const line of input) {
     try {
       request = JSON.parse(line);
       const result = await handle(request.method, request.params || {});
-      process.stdout.write('@enslab ' + encode({id: request.id, ok: true, result}) + '\n');
+      process.stdout.write('@enswright ' + encode({id: request.id, ok: true, result}) + '\n');
     } catch (error) {
-      process.stdout.write('@enslab ' + encode({id: request?.id ?? null, ok: false,
+      process.stdout.write('@enswright ' + encode({id: request?.id ?? null, ok: false,
         error: {code: error.code || 'BOT_ERROR', message: String(error)}}) + '\n');
     }
   });

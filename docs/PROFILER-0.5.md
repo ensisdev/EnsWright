@@ -1,8 +1,8 @@
-# EnsLab 0.5 — optimizasyon çalışma alanı
+# EnsWright 0.5 — optimizasyon çalışma alanı
 
 Bu sürüm kaydıdır. Güncel otomatik hook ve gerçek oyun kabulü: [PROFILER-0.6.md](PROFILER-0.6.md).
 
-SDK, CLI ve `enslab_profiler` MCP aracı aynı 28 işlemi kullanır. Yerel web arayüzü
+SDK, CLI ve `enswright_profiler` MCP aracı aynı 28 işlemi kullanır. Yerel web arayüzü
 flame graph, call tree, sıcak metotlar, süre dağılımları, thread, allocation/GC,
 özel sistem olayları, bölge görünümü, benchmark, karşılaştırma ve notlar sunar.
 Bu bir gözlem ve kontrollü deney katmanıdır. Her plugin için otomatik teşhis veya
@@ -13,9 +13,9 @@ hatasız optimizasyon sözü vermez; patch kabulü davranış oracle'ı gerektir
 Proje dizininde `python -m pip install -e .` ardından:
 
 ```sh
-enslab profiler examples/profiler-import-jfr.json
-enslab profiler examples/profiler-import-spark.json
-enslab --root .enslab profiler serve
+enswright profiler examples/profiler-import-jfr.json
+enswright profiler examples/profiler-import-spark.json
+enswright --root .enswright profiler serve
 ```
 
 Terminalin yazdığı yerel URL'yi açın. Sunucu loopback üzerinde bearer token,
@@ -29,9 +29,9 @@ Yeni sunucu başlatmazlar. Kendi `.jfr`, `.sparkprofile`, JMH JSON veya canonica
 JSON dosyanızı web arayüzünden ya da SDK üzerinden içe aktarabilirsiniz.
 
 ```python
-from enslab import Lab
+from enswright import Lab
 
-lab = Lab('.enslab')
+lab = Lab('.enswright')
 try:
     p = lab.profiler
     imported = p.call('import', kind='jfr', path='recording.jfr')
@@ -84,18 +84,18 @@ Kalibrasyonsuz trace zamanı JFR zamanına otomatik yapıştırılmaz.
 Python işlemleri veya harici adapter için açık enstrümantasyon:
 
 ```python
-from enslab.profiler_live import Probe
-from enslab.profile import write_profile
+from enswright.profiler_live import Probe
+from enswright.profile import write_profile
 
 probe = Probe()
-with probe.operation('market-load', kind='enslab.database.query', owner='MyPlugin'):
+with probe.operation('market-load', kind='enswright.database.query', owner='MyPlugin'):
     load_market_data()  # uygulamanızın gerçek çağrısı
 probe.gauge('queue.depth', 3, unit='items', scope='market-worker')
 write_profile(probe.profile, 'instrumented.json')
 ```
 
 Java adapter'ları aynı ad alanında özel JFR olayları üretebilir. Fixture örneği:
-`scripts/fixtures/EnsLabProfilerFixture.java`. Bu fixture gerçek Minecraft hook'u
+`scripts/fixtures/EnsWrightProfilerFixture.java`. Bu fixture gerçek Minecraft hook'u
 kurmaz. Cache için hits/misses ve `counter_mode=delta|cumulative`, paket için
 bytes/direction/player, bölge için region/x/z ve süre açıkça sağlanmalıdır.
 
@@ -151,7 +151,7 @@ kapısına yollar. Tek bir profil veya düşük p95 otomatik patch kabulü deği
 
 ## Veri doğruluğu ve limitler
 
-Canonical şema `enslab.profile/v1`: frames, samples, spans, series, markers,
+Canonical şema `enswright.profile/v1`: frames, samples, spans, series, markers,
 sources, environment, warnings, complete; ayrıca benchmark ve source_links.
 CPU örneği, spark native ağırlığı, allocation tahmini ve byte rezervi karıştırılmaz.
 Spark zaman penceresi eşlemesi çözülmediği için stack zaman damgası **null** kalır;

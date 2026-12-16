@@ -2,13 +2,13 @@
   "action": "submit",
   "arguments": {
     "plan": {
-      "schema": "enslab.deep-plan/v1",
+      "schema": "enswright.deep-plan/v1",
       "jobs": [
         {
           "id": "inspect-fixture",
           "kind": "inspect",
           "payload": {
-            "jar": "dist/EnsLab-DeepMarketFixture.jar",
+            "jar": "dist/EnsWright-DeepMarketFixture.jar",
             "source": "deep-fixture"
           }
         }

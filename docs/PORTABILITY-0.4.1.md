@@ -1,4 +1,4 @@
-# EnsLab 0.4.1 — saha geri bildirimi düzeltmeleri
+# EnsWright 0.4.1 — saha geri bildirimi düzeltmeleri
 
 0.3 üzerinde Windows/Türkçe locale ile bildirilen iki kusur güncel SDK'ya
 uyarlandı. Bu bir taşınabilirlik/diagnostics düzeltmesidir; 1.21.11 veya Folia
@@ -20,7 +20,7 @@ adapter'ı eklenmiş sayılmaz. Java runtime JAR'ları değişmedi.
   yoksa tanı `unresolved` kalır.
 - `inspect`: `api_version_hint`, `folia_supported_hint`, sampled
   `base_class_major_hint` eklendi. Bunlar binary API uyumluluk sertifikası değildir.
-- `enslab doctor` / Workbench `doctor`: seçilen Java, sürüm, varsayılanlar ve
+- `enswright doctor` / Workbench `doctor`: seçilen Java, sürüm, varsayılanlar ve
   plugin ipuçları. `passed` yalnız Java>=21 gereksinimini değerlendirir.
 - Windows/Linux + JDK21 portability CI job'ı eklendi. Bu oturumda uzak CI veya
   Windows host çalıştırıldığı iddia edilmez.
@@ -49,8 +49,8 @@ olarak düzenlenmez. Sağlanan doğrudan Java/Fabric argv'si normalize edilir.
 
 ```sh
 python -m pip install -e '.[visual]'
-enslab --java /path/to/jdk21/bin/java doctor --plugin /path/to/plugin.jar
-enslab run examples/market.json --runtime-jar dist/EnsLab-MockRuntime.jar --plugin dist/EnsLab-Fixture.jar
+enswright --java /path/to/jdk21/bin/java doctor --plugin /path/to/plugin.jar
+enswright run examples/market.json --runtime-jar dist/EnsWright-MockRuntime.jar --plugin dist/EnsWright-Fixture.jar
 ```
 
 Windows'ta yolları çift tırnak içine al. JVM elle başlatılacaksa aynı

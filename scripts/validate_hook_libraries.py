@@ -3,10 +3,10 @@
 import argparse,hashlib,json,os,subprocess,sys,tempfile
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'python'))
-from enslab.provision import fetch
-from enslab.profile import from_jfr
-from enslab.hooks import attach_status
-from enslab.profiler_analysis import cache_analysis,event_summary
+from enswright.provision import fetch
+from enswright.profile import from_jfr
+from enswright.hooks import attach_status
+from enswright.profiler_analysis import cache_analysis,event_summary
 p=argparse.ArgumentParser();p.add_argument('--java',default='java');p.add_argument('--cache',required=True);p.add_argument('--output',required=True);args=p.parse_args()
 cache=Path(args.cache);out=Path(args.output);out.mkdir(parents=True,exist_ok=True)
 libraries={}
@@ -21,10 +21,10 @@ with tempfile.TemporaryDirectory() as tmp:
         return r
     run([args.java,'-m','jdk.compiler/com.sun.tools.javac.Main','--release','17','-d',tmp,ROOT/'scripts/fixtures/hooks/demo/LibraryFixture.java'])
     jfr=(out/'libraries.jfr').resolve();status=(out/'status.json').resolve()
-    r=run([args.java,f'-javaagent:{ROOT}/dist/EnsLab-Agent.jar=demo.','-Denslab.trace.enabled=false','-Denslab.hooks=jdbc,cache',f'-Denslab.hooks.jfr={jfr}',f'-Denslab.hooks.status={status}',
+    r=run([args.java,f'-javaagent:{ROOT}/dist/EnsWright-Agent.jar=demo.','-Denswright.trace.enabled=false','-Denswright.hooks=jdbc,cache',f'-Denswright.hooks.jfr={jfr}',f'-Denswright.hooks.status={status}',
          '-cp',os.pathsep.join([tmp,*[v['path'] for v in libraries.values()]]),'demo.LibraryFixture'])
     (out/'process.txt').write_text(r.stdout+r.stderr);assert 'real-libraries-behavior-preserved' in r.stdout
-    profile=attach_status(from_jfr(jfr,java=args.java),status);caches=cache_analysis(profile);db=event_summary(profile,'enslab.database');assert db['measured']
+    profile=attach_status(from_jfr(jfr,java=args.java),status);caches=cache_analysis(profile);db=event_summary(profile,'enswright.database');assert db['measured']
     assert sum(c['hits'] for c in caches['caches'].values())==3,caches
     assert sum(c['misses'] for c in caches['caches'].values())==1,caches
     assert any(s['attrs'].get('outcome','').startswith('org.h2.') for s in profile['spans'])

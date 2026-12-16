@@ -1,0 +1,44 @@
+# Değişiklik Günlüğü
+
+Tüm önemli değişiklikler bu dosyada belgelenir. Biçim
+[Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) standardını izler,
+sürümleme [SemVer](https://semver.org/) kullanır.
+
+## [1.0.0] - 2026
+
+### Eklendi
+
+- **Playwright tarzı Python DSL & runner:** `enswright run`, `EnsWright.mock(...)`,
+  `expect(...)` ile envanter/mesaj/izin/scheduler/saat testleri.
+- **Çok sürümlü smoke & matris:** 1.8 → en son sürüm, 23 sunucu ailesi
+  (Paper, Folia, Purpur, Spigot, CraftBukkit, Leaf, Pufferfish, Vanilla, Fabric,
+  Forge, NeoForge, Quilt, Mohist, Arclight, SpongeVanilla, Velocity, BungeeCord, Waterfall).
+- **`--fast` hızlı açılış:** Flat dünya, dünya şablonu önbelleği, hardlink artifact
+  paylaşımı, kalıcı sıcak sunucu (`enswright server`).
+- **`enswright preview3d`:** `.mcfunction`, `/summon block_display`, Resource Pack JSON,
+  `.bbmodel` ve canlı sahnelerden 4 açılı PNG, geometri anomali analizi, interaktif 3D HTML.
+- **`enswright audit`:** Yayın öncesi QA — statik lint, JAR bytecode güvenlik sinyalleri,
+  `folia-supported` kontrolü, mock otomatik yetki sızıntısı probu, opsiyonel çok sürümlü smoke.
+- **EnsWright Studio:** Yerel web paneli (`enswright ui`) — SSE canlı ajan akışı,
+  test/matris sonuçları, 9×6 GUI önizleyici, 360° 3D Canvas, konsol ve audit raporu.
+- **Protokol botları & MCP:** Mineflayer botları ve 31 araçlı MCP sunucusu (`enswright mcp`).
+
+### Notlar
+
+- Paket adı `enslab`/`redstonetest` yerine `enswright` olarak yeniden adlandırıldı;
+  Python paketi `python/enswright/`, JVM grupları `dev.ensisdev.enswright`.
+- Proje geçmişi: 0.2.0 kabul profili → 0.8 uyumluluk matrisi → 0.9 DeepTest →
+  1.0 Playwright tarzı katman. Ayrıntılar `docs/` altında sürüm belgelerinde.
+
+## [0.11.0] ve öncesi
+
+- 0.11 World etkileşimli botlar, metin sunucu seçenekleri.
+- 0.10 RedstoneTest sürüm belgeleri ve matris genişletmeleri.
+- 0.9 DeepTest: 22 DeepTest eylemi, kalıcı/paralel iş yönetimi, kanıt raporları.
+- 0.8 Uyumluluk: 1.8–26.3 aralığında 75 oyun sürümü, 600 kullanılabilirlik hücresi.
+- 0.7 Runtime'lar: 14 tür tanımı, gerçek kabul koşuları.
+- 0.6 Profiler: Otomatik ölçüm, bootstrap köprüsü, JVM süreç kontrolü.
+- 0.5 Profiler SDK/CLI/MCP ve yerel web çalışma alanı.
+- 0.4 Workbench: heap/bytecode/TCP/SQLite kabulü.
+- 0.3 Python CLI/MCP katmanı.
+- 0.2 İlk tamamlanan profil: Paper/Fabric 1.21.4, JDK 21 gerçek kabul kaydı.

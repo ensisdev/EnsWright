@@ -1,4 +1,4 @@
-# EnsLab 0.6 — otomatik ölçüm ve gerçek runtime kabulü
+# EnsWright 0.6 — otomatik ölçüm ve gerçek runtime kabulü
 
 0.5'in profil okuyucusuna otomatik üretici hook'lar, bridge gerektirmeyen JVM süreç
 kontrolü ve çevrimdışı API metot kontrolü eklendi. 37 profiler işlemi, 24 MCP aracı.
@@ -10,9 +10,9 @@ Bu belge önceki sürümün otomatik hook ve doğrulama sınırlarını güncell
 
 ```sh
 python -m pip install -e .
-enslab profiler examples/profiler-hooks-plan.json
-enslab profiler examples/profiler-import-jfr.json
-enslab --root .enslab profiler serve
+enswright profiler examples/profiler-hooks-plan.json
+enswright profiler examples/profiler-import-jfr.json
+enswright --root .enswright profiler serve
 ```
 
 `hooks.plan` yalnızca JVM argümanlarını hazırlar, süreç başlatmaz. Planın her
@@ -23,12 +23,12 @@ kaydeder; viewer'ın Hooks sekmesi eşleşmeyen/ölçülmeyen kategorileri göst
 Paper SDK:
 
 ```python
-from enslab import Lab
-lab = Lab('.enslab')
+from enswright import Lab
+lab = Lab('.enswright')
 try:
-    server = lab.paper('paper.jar', 'dist/EnsLab-PaperBridge.jar', ['MyPlugin.jar'],
+    server = lab.paper('paper.jar', 'dist/EnsWright-PaperBridge.jar', ['MyPlugin.jar'],
         accept_eula=True,  # yalnızca EULA'yı kabul ettiyseniz
-        agent_jar='dist/EnsLab-Agent.jar',
+        agent_jar='dist/EnsWright-Agent.jar',
         hooks=['jdbc', 'cache', 'listener', 'task', 'packet', 'world'],
         bootstrap_cache='.enslab-downloads/bootstrap')
     # Senaryonuzu burada çalıştırın.
@@ -48,11 +48,11 @@ JVM çalıştırmaz veya sertifika kontrolünü kapatmaz. Verilen JAR'daki URL k
 Folia veya bağımsız bir JVM için Paper bridge yüklemeyin:
 
 ```python
-from enslab import Lab
-lab = Lab('.enslab')
+from enswright import Lab
+lab = Lab('.enswright')
 try:
     p = lab.profiler
-    started = p.call('process.start', agent='dist/EnsLab-Agent.jar',
+    started = p.call('process.start', agent='dist/EnsWright-Agent.jar',
         argv=['-Xmx1G', '-jar', '/absolute/path/folia.jar', '--nogui'],
         cwd='/absolute/path/prepared-server', categories=['region', 'packet'],
         stop_command='stop')

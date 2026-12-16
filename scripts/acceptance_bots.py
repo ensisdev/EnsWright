@@ -8,7 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "python"))
-from enslab import Lab, runtimes, jdks  # noqa: E402
+from enswright import Lab, runtimes, jdks  # noqa: E402
 
 PACK_HASH = "0123456789abcdef0123456789abcdef01234567"
 
@@ -31,7 +31,7 @@ def main():
     args = parser.parse_args()
     cache, out = Path(args.cache).resolve(), Path(args.output).resolve() / f"{args.version}-{int(time.time())}"
     java = jdks.runtimes(cache, (8, 17, 21, 25))
-    port = __import__("enslab.lab", fromlist=["unused_port"]).unused_port()
+    port = __import__("enswright.lab", fromlist=["unused_port"]).unused_port()
     prepared = runtimes.prepare("paper", args.version, cache, out / "server", accept_eula=True, game_port=port,
                                 server_options={"resource-pack": "https://example.invalid/lab-pack.zip", "resource-pack-sha1": PACK_HASH, "resource-pack-hash": PACK_HASH,
                                                 "gamemode": "survival", "max-players": 10})

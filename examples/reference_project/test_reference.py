@@ -1,4 +1,4 @@
-from redstonetest import Scenario
+from enswright import Scenario
 
 def test_permission(redstone):
     redstone.player('PytestBot')

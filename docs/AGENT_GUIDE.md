@@ -1,6 +1,6 @@
 # Ajan çalışma sözleşmesi
 
-1. JAR'ı önce `enslab_inspect` ile incele. Statik keşif, çalışma kapsamı değildir.
+1. JAR'ı önce `enswright_inspect` ile incele. Statik keşif, çalışma kapsamı değildir.
 2. Gereken ortamı seç: saf metot → method; Bukkit mantığı → mock; gerçek
    scheduler/NMS/dünya → paper; görünüş/ağ/tıklama → client.
 3. Başlattığın oturumun `capabilities` yanıtını oku. Desteklenmeyen çağrıları
@@ -22,25 +22,25 @@
    Instrumentation ve transport sürelerini saf metot süresiyle karıştırma.
 10. Raporu topla, eksik kapsamı belirt ve sahip olduğun oturumları kapat.
 
-EnsLab bir LLM çalıştırmaz veya kodu kendi başına düzenlemez. MCP/SDK'yi
+EnsWright bir LLM çalıştırmaz veya kodu kendi başına düzenlemez. MCP/SDK'yi
 kullanan ajan deneyi yönetir; çalışma motoru gerçek veriyi üretir.
 
 ## 0.3 deney araçları
 
-- `enslab_model`: probe kapsamını ve doğru deltaları önce tanımla; altyapı
+- `enswright_model`: probe kapsamını ve doğru deltaları önce tanımla; altyapı
   hatasını ekonomik çoğaltma sayma. Replay'i temiz fixture'da çalıştır.
-- `enslab_matrix`: plugin requires kapanışını belirt; her kombinasyona yeni JVM.
-- `enslab_bisect`: monoton first-parent regresyon ve açık good/bad oracle'ı.
-- `enslab_gate`: kararsız sonucu başarılı CI kabulü yapma.
-- `enslab_soak`: ısıtma örneklerini çıkar; heap eğimini leak kanıtı sayma.
-- `enslab_visual_matrix`: baseline'sız ekran görüntüsüne puan verme.
-- `enslab_profiles`: catalog'daki unverified/unsupported durumunu koru.
+- `enswright_matrix`: plugin requires kapanışını belirt; her kombinasyona yeni JVM.
+- `enswright_bisect`: monoton first-parent regresyon ve açık good/bad oracle'ı.
+- `enswright_gate`: kararsız sonucu başarılı CI kabulü yapma.
+- `enswright_soak`: ısıtma örneklerini çıkar; heap eğimini leak kanıtı sayma.
+- `enswright_visual_matrix`: baseline'sız ekran görüntüsüne puan verme.
+- `enswright_profiles`: catalog'daki unverified/unsupported durumunu koru.
 
 SDK/CLI/MCP 0.3.0, değiştirilmemiş runtime JAR'ları 0.2.0'dır.
 
 ## Workbench 0.4
 
-Önce `enslab_workbench(action="catalog")` çağır. İşlemler workflow içinde
+Önce `enswright_workbench(action="catalog")` çağır. İşlemler workflow içinde
 `save`/`$variable.path` referanslarıyla birleştirilebilir. Yeni analizleri
 `observed`/`inferred`/`asserted` kanıt ayrımıyla raporla. Gerçek oyun kabulü
 olmadan adapter fixture testini oyun doğrulaması sayma. Her başlığın

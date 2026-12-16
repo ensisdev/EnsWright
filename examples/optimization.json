@@ -1,8 +1,8 @@
 {
-  "schema": "enslab.experiment/v1",
+  "schema": "enswright.experiment/v1",
   "project": "examples/optimization-project",
   "build": [["./gradlew", "jar", "--no-daemon", "--console", "plain"]],
-  "test": [["java", "-cp", "build/libs/experiment.jar", "dev.ensisdev.enslab.example.BehaviorCheck"]],
+  "test": [["java", "-cp", "build/libs/experiment.jar", "dev.ensisdev.enswright.example.BehaviorCheck"]],
   "benchmark": {
     "argv": ["java", "-jar", "build/libs/experiment.jar", "-wi", "2", "-i", "3", "-f", "2", "-w", "200ms", "-r", "200ms", "-rf", "json", "-rff", "jmh.json"],
     "result": "jmh.json"
@@ -11,7 +11,7 @@
     {
       "name": "arithmetic-series",
       "edits": [{
-        "path": "src/main/java/dev/ensisdev/enslab/example/Calculator.java",
+        "path": "src/main/java/dev/ensisdev/enswright/example/Calculator.java",
         "before": "long sum = 0;\n        for (long i = 0; i < size; i++) sum += i;\n        return sum;",
         "after": "if (size <= 0) return 0;\n        return size % 2 == 0 ? (size / 2) * (size - 1) : size * ((size - 1) / 2);"
       }]
