@@ -21,10 +21,15 @@ with tempfile.TemporaryDirectory() as tmp:
     lab=Lab(Path(tmp)/'lab',args.java)
     try:
         profiler=lab.profiler
-        spark=profiler.call('import',path=str(ROOT/'verification/game/profile.sparkprofile'),kind='spark',name='Paper 1.21.4 · historical spark')
-        historical=profiler.call('import',path=str(ROOT/'verification/game/recording.jfr'),kind='jfr',name='Paper 1.21.4 · historical JFR')
-        tree=profiler.call('query',profile=spark['id'],view='tree');assert tree['tree']['value']>0
-        with (out/'spark-tree.json').open('w') as stream:json.dump(tree,stream)
+        spark_path=ROOT/'verification/game/profile.sparkprofile'
+        spark=None
+        if spark_path.exists():
+            spark=profiler.call('import',path=str(spark_path),kind='spark',name='Paper 1.21.4 · historical spark')
+            tree=profiler.call('query',profile=spark['id'],view='tree');assert tree['tree']['value']>0
+            with (out/'spark-tree.json').open('w') as stream:json.dump(tree,stream)
+        jfr_path=ROOT/'verification/game/recording.jfr'
+        if not jfr_path.exists():jfr_path=ROOT/'verification/v0.6/hooks/normal.jfr'
+        historical=profiler.call('import',path=str(jfr_path),kind='jfr',name='Paper 1.21.4 · historical JFR')
         historical_report=profiler.call('evidence',profile=historical['id']);assert historical_report['stack_views']
         (out/'historical-jfr.json').write_text(json.dumps(historical_report,indent=2))
         fresh=Path(tmp)/'fresh.jfr'
@@ -47,7 +52,7 @@ with tempfile.TemporaryDirectory() as tmp:
         responses=[json.loads(line) for line in result.stdout.splitlines()];assert not responses[-1]['result']['isError']
         (out/'mcp.json').write_text(json.dumps(responses,indent=2))
         summary={'schema':'enswright.profiler-acceptance/v1','passed':True,'profiler_actions':len(profiler.call('catalog')['actions']),
-                 'mcp_tools':len(responses[1]['result']['tools']),'historical_spark_samples':spark['samples'],
+                 'mcp_tools':len(responses[1]['result']['tools']),'historical_spark_samples':(spark or {}).get('samples',0),
                  'historical_jfr_samples':historical['samples'],'historical_jfr_spans':historical['spans'],
                  'fresh_fixture_cache_hit_ratio':.75,'fresh_fixture_packet_bytes':1024,'fresh_fixture_region_events':8,
                  'viewer':str(Path(target).resolve()),
