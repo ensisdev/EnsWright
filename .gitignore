@@ -1,6 +1,7 @@
 # --- EnsWright çalışma çıktıları ---
 .enswright/
 verification/orchestration-*/
+verification/profiler-*/
 verification/portability-ci.json
 verification/hook-libraries-ci/
 .enslab/
