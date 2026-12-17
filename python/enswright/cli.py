@@ -25,6 +25,8 @@ def guide_payload() -> dict:
             "pytest_suite": "enswright test tests/",
             "static_lint": "enswright lint MyPlugin.jar --version 1.21.4 --family paper",
             "fast_smoke": "enswright smoke MyPlugin.jar --family paper --version 1.21.4 --fast --accept-eula",
+            "real_client_screenshot": "enswright shot MyPlugin.jar --family paper --version 1.21.4 --out .enswright/shot.png --accept-eula --fast",
+            "real_client_baseline": "enswright shot MyPlugin.jar --camera 0,100,0,90,0 --baseline baseline.png --threshold 0.02 --diff diff.png --accept-eula",
             "multi_version_matrix": "enswright matrix MyPlugin.jar --targets paper:1.8.8,paper:1.21.4,folia:1.21.4,purpur:1.21.4 --fast --accept-eula",
             "preview_3d_block_display": "enswright preview3d model.mcfunction --out .enswright/3d --render-png",
             "security_and_qa_audit": "enswright audit MyPlugin.jar --targets paper:1.21.4,folia:1.21.4 --accept-eula",
@@ -161,9 +163,37 @@ def main(argv: list[str] | None = None):
     matrix_smoke_cmd.add_argument("--output", default=".enswright/matrix")
     matrix_smoke_cmd.add_argument("--command", dest="console_commands", action="append", default=[])
     matrix_smoke_cmd.add_argument("--parallel", type=int, default=1)
+    matrix_smoke_cmd.add_argument("--shot", action="store_true", help="Capture a real-client screenshot per target instead of console smoke")
+    matrix_smoke_cmd.add_argument("--shot-out", default="shot.png")
     matrix_smoke_cmd.add_argument("--fast", action="store_true", default=True)
     matrix_smoke_cmd.add_argument("--no-fast", dest="fast", action="store_false")
     matrix_smoke_cmd.add_argument("--accept-eula", action="store_true")
+
+    # Real Fabric client screenshot (server + client in one command)
+    shot_cmd = commands.add_parser("shot", help="Boot a real server + Fabric client and capture a framebuffer PNG")
+    shot_cmd.add_argument("content", nargs="*", help="Plugin/mod JARs to load on the server")
+    shot_cmd.add_argument("--family", default="paper")
+    shot_cmd.add_argument("--version", default="1.21.4")
+    shot_cmd.add_argument("--cache")
+    shot_cmd.add_argument("--out", default=".enswright/shot.png")
+    shot_cmd.add_argument("--accept-eula", action="store_true")
+    shot_cmd.add_argument("--fast", action="store_true", default=True)
+    shot_cmd.add_argument("--no-fast", dest="fast", action="store_false")
+    shot_cmd.add_argument("--memory", default="2G")
+    shot_cmd.add_argument("--command", dest="console_commands", action="append", default=[], help="Server console command or 'cmd:expect_regex'")
+    shot_cmd.add_argument("--player-command", dest="player_commands", action="append", default=[], help="Command sent from the client player")
+    shot_cmd.add_argument("--username", default="EnsWrightTest")
+    shot_cmd.add_argument("--width", type=int, default=1280)
+    shot_cmd.add_argument("--height", type=int, default=720)
+    shot_cmd.add_argument("--camera", dest="cameras", action="append", default=[], help="x,y,z[,yaw[,pitch]][=baseline.png] (repeatable)")
+    shot_cmd.add_argument("--baseline")
+    shot_cmd.add_argument("--threshold", type=float, default=0.02, help="Max changed-pixel ratio vs baseline")
+    shot_cmd.add_argument("--pixel-threshold", type=int, default=16)
+    shot_cmd.add_argument("--diff")
+    shot_cmd.add_argument("--video", help="Output .mp4 (ffmpeg) or .gif video path")
+    shot_cmd.add_argument("--fps", type=int, default=10)
+    shot_cmd.add_argument("--duration", type=float, default=5)
+    shot_cmd.add_argument("--keep-open", action="store_true", help="Leave client/server running after capture (same process lifetime)")
 
     # Studio Web Panel
     ui_cmd = commands.add_parser("ui", help="Start local EnsWright Studio web panel (live timeline, 3D viewer, profiler)")
@@ -423,7 +453,32 @@ def main(argv: list[str] | None = None):
                     parser.error("--targets is required for multi-version smoke matrix (e.g. paper:1.8.8,paper:1.21.4,folia:1.21.4)")
                 classified = _classify_content(args.inputs)
                 targets = [t.strip() for t in args.targets.split(",") if t.strip()]
-                result = matrix_smoke(
+                if getattr(args, "shot", False):
+                    from .shot import run_shot
+                    rows = []
+                    for target in targets:
+                        fam, _, ver = target.partition(":")
+                        out_dir = Path(args.output) / f"{fam.strip()}-{ver.strip()}"
+                        shot_report = run_shot(
+                            classified.get("plugins", []),
+                            mods=classified.get("mods", []),
+                            family=fam.strip(), version=ver.strip(), cache=args.cache,
+                            out=str(out_dir / args.shot_out), root=args.root,
+                            accept_eula=args.accept_eula, fast=args.fast,
+                            commands=_parse_command_specs(args.console_commands),
+                            java=args.java, studio_root=args.root,
+                        )
+                        rows.append({"target": target, "passed": bool(shot_report.get("passed")),
+                                     "screenshot": shot_report.get("screenshot"),
+                                     "report": shot_report.get("report")})
+                    result = {"schema": "enswright.shot-matrix/v1",
+                              "passed": all(r["passed"] for r in rows), "results": rows}
+                    report_file = Path(args.output) / "shot-matrix.json"
+                    report_file.parent.mkdir(parents=True, exist_ok=True)
+                    report_file.write_text(json.dumps(result, indent=2, ensure_ascii=False), encoding="utf-8")
+                    result["report"] = str(report_file)
+                else:
+                    result = matrix_smoke(
                     targets,
                     plugins=classified["plugins"],
                     mods=classified["mods"],
@@ -437,6 +492,37 @@ def main(argv: list[str] | None = None):
                     parallel=args.parallel,
                     studio_root=args.root,
                 )
+        elif args.command == "shot":
+            from .shot import run_shot
+            classified = _classify_content(args.content)
+            result = run_shot(
+                classified.get("plugins", []),
+                mods=classified.get("mods", []),
+                family=args.family,
+                version=args.version,
+                cache=args.cache,
+                out=args.out,
+                root=args.root,
+                accept_eula=args.accept_eula,
+                fast=args.fast,
+                memory=args.memory,
+                commands=_parse_command_specs(args.console_commands),
+                player_commands=args.player_commands,
+                username=args.username,
+                width=args.width,
+                height=args.height,
+                cameras=args.cameras,
+                baseline=args.baseline,
+                threshold=args.threshold,
+                pixel_threshold=args.pixel_threshold,
+                diff=args.diff,
+                video=args.video,
+                video_fps=args.fps,
+                video_duration=args.duration,
+                keep_open=args.keep_open,
+                java=args.java,
+                studio_root=args.root,
+            )
         elif args.command == "ui":
             import time as _t
             import webbrowser

@@ -362,6 +362,7 @@ class Lab:
         self._profiler = None
         self._deep = None
         self.fixtures = []
+        self._client_hosts = []
         atexit.register(self.close)
 
     @property
@@ -496,12 +497,29 @@ class Lab:
         self.sessions[session.id] = session
         return session
 
+    def launch_client(self, argv, cwd=None, timeout=120, env_overrides=None):
+        """Launch a real client without a server Session (e.g. console-mode servers).
+
+        Delegates to `Session.launch_client` via a lightweight host session so the
+        returned client session is tracked and closed by this Lab.
+        """
+        host = Session(self._directory(), "client-host", None, experiment_id=self.experiment_id)
+        host.id = f"{self.root.name}:client-host-{len(self._client_hosts)}"
+        self._client_hosts.append(host)
+        client = host.launch_client(argv, cwd, timeout=timeout, env_overrides=env_overrides)
+        client._host = host
+        return client
+
     def close(self):
         if self._deep is not None:self._deep.close()
         failures=[]
         for fixture in self.fixtures:
             if getattr(fixture,"before_sessions",False):
                 try: fixture.close()
+                except Exception as exc: failures.append(str(exc))
+        for host in getattr(self, "_client_hosts", []):
+            for client in list(getattr(host, "clients", [])):
+                try: client.close()
                 except Exception as exc: failures.append(str(exc))
         for session in list(self.sessions.values()):
             try: session.close()

@@ -3,12 +3,13 @@ from .lab import Lab, Session, Player, LiveObject
 from .errors import LabError, CapabilityError
 from .framework import Sandbox, Scenario, Suite, PluginTestCase
 from .deep import DeepTest
-from .api import EnsWright, expect
+from .api import EnsWright, expect, RealClientContext
 from .telemetry_bus import StudioBus
 
 __all__ = [
     "EnsWright",
     "expect",
+    "RealClientContext",
     "StudioBus",
     "Lab",
     "Session",

@@ -7,6 +7,7 @@ from pathlib import Path
 import threading
 import time
 from urllib.parse import parse_qs, unquote, urlsplit
+from .live import LiveCaptureService
 from .profiler_store import ProfileStore
 from .runtimes import FAMILIES
 from .server_ctl import list_servers
@@ -25,6 +26,10 @@ class StudioServer:
         self.root.mkdir(parents=True, exist_ok=True)
         self.bus = StudioBus(self.root)
         self.profile_store = ProfileStore(self.root / "profiler")
+        self.live_service = LiveCaptureService(self.bus, self.root)
+        # Simple registry of live client sessions keyed by run_id. Callers
+        # (e.g. a shot rig) register here or via live_service.register_client().
+        self.live_clients: dict[str, object] = {}
         owner = self
 
         class Handler(BaseHTTPRequestHandler):
@@ -165,6 +170,32 @@ class StudioServer:
                         png_bytes = get_mc_texture_png(mat_name, default_cache())
                         self._respond(200, png_bytes, "image/png")
                         return
+                    if path == "/api/live/frames":
+                        qs = parse_qs(parsed.query)
+                        run_id = qs.get("run_id", [None])[0]
+                        if not run_id:
+                            self._respond(400, {"error": "run_id query parameter is required"})
+                            return
+                        frames = owner.live_service.list_frames(unquote(run_id))
+                        self._respond(200, {"run_id": run_id, "frames": frames, "count": len(frames)})
+                        return
+                    if path == "/api/live/status":
+                        qs = parse_qs(parsed.query)
+                        run_id = qs.get("run_id", [None])[0]
+                        self._respond(200, owner.live_service.status(unquote(run_id) if run_id else None))
+                        return
+                    if path.startswith("/api/live/frame/"):
+                        parts = path[len("/api/live/frame/"):].split("/")
+                        if len(parts) != 2:
+                            self._respond(404, {"error": "Frame not found"})
+                            return
+                        try:
+                            target = owner.live_service.frame_path(unquote(parts[0]), unquote(parts[1]))
+                        except (ValueError, FileNotFoundError):
+                            self._respond(404, {"error": "Frame not found"})
+                            return
+                        self._respond(200, target.read_bytes(), "image/png")
+                        return
                     if path.startswith("/api/artifacts/"):
                         rel = unquote(path[len("/api/artifacts/"):]).lstrip("/")
                         target = (owner.root / rel).resolve()
@@ -212,6 +243,26 @@ class StudioServer:
                         owner.bus.save_run(None, {"kind": "lint", "title": f"Lint {Path(body['path']).name}", "status": "passed" if res.get("passed") else "failed", "summary": res.get("counts", {}), "lint": [res]})
                         self._respond(200, res)
                         return
+                    if parsed.path == "/api/actions/live-capture":
+                        run_id = body.get("run_id")
+                        if not run_id or not isinstance(run_id, str):
+                            self._respond(400, {"error": "run_id is required"})
+                            return
+                        label = str(body.get("label") or "")
+                        client = owner.live_clients.get(run_id)
+                        if client is None:
+                            try:
+                                client = owner.live_service.get_client(run_id)
+                            except ValueError as exc:
+                                self._respond(400, {"error": str(exc)})
+                                return
+                        if client is None:
+                            owner.bus.emit("live.capture.request", {"run_id": run_id, "label": label}, run_id=run_id, level="error")
+                            self._respond(409, {"error": f"No live client registered for run {run_id!r}; start a shot rig / live poller first"})
+                            return
+                        result = owner.live_service.request_capture(client, run_id, label)
+                        self._respond(200, {"ok": True, "run_id": run_id, "frame": result.get("frame"), "request": result})
+                        return
                     if parsed.path == "/api/actions/preview3d":
                         from .preview3d import render_preview
                         out_dir = owner.root / "studio" / "preview-renders" / f"live-{int(time.time() * 1000)}"
@@ -230,10 +281,22 @@ class StudioServer:
         self.thread = threading.Thread(target=self.server.serve_forever, daemon=True)
         self.thread.start()
 
+    def register_live_client(self, run_id: str, client) -> None:
+        self.live_clients[str(run_id)] = client
+        self.live_service.register_client(run_id, client)
+
+    def unregister_live_client(self, run_id: str) -> None:
+        self.live_clients.pop(str(run_id), None)
+        self.live_service.unregister_client(run_id)
+
     def close(self):
         if self.closed:
             return
         self.closed = True
+        try:
+            self.live_service.stop()
+        except Exception:
+            pass
         self.server.shutdown()
         self.server.server_close()
         self.thread.join(timeout=3)

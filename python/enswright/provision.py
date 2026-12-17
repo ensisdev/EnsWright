@@ -81,12 +81,134 @@ def allowed_library(library):
     return allowed
 
 
-def fabric_client(cache, java="java", version="1.21.4", loader="0.16.10", username="EnsWrightTest", assets=True):
-    if version != "1.21.4": raise ValueError("The supplied client bridge supports 1.21.4")
+FABRIC_API_RELEASES = {"1.21.4": "0.119.3+1.21.4"}
+BRIDGE_PATTERN = "EnsWright-ClientBridge-{version}.jar"
+FABRIC_API_MAVEN = "https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/"
+
+
+def sha256_file(path):
+    with Path(path).open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def _remote_sha256(url):
+    if not url.startswith("https://"):
+        raise ValueError("Downloads must use HTTPS")
+    request = urllib.request.Request(url + ".sha256", headers={"User-Agent": USER_AGENT})
+    for attempt in range(2):
+        try:
+            with urllib.request.urlopen(request, timeout=30) as response:
+                text = response.read(256).decode("ascii", "replace").strip().lower()
+            return text if re.fullmatch(r"[0-9a-f]{64}", text) else None
+        except (urllib.error.URLError, TimeoutError, OSError) as error:
+            if attempt == 1 or isinstance(error, urllib.error.HTTPError) and error.code not in (429, 500, 502, 503, 504):
+                return None
+            time.sleep(.25)
+    return None
+
+
+def client_bridge_jar(version="1.21.4", bridge_jar=None):
+    if bridge_jar is not None:
+        path = Path(bridge_jar).resolve()
+    else:
+        from .fastboot import default_dist_jar
+        path = default_dist_jar(BRIDGE_PATTERN.format(version=version))
+    if not path.is_file():
+        raise LabError("CLIENT_BRIDGE_MISSING",
+            f"Client bridge JAR not found: {path}. Build it with `python scripts/build.py --with-client` "
+            f"or `python scripts/build_client_portable.py --java-home <JDK21>`, or pass bridge_jar explicitly.")
+    digest = sha256_file(path)
+    manifest = path.parent / "SHA256.json"
+    if manifest.is_file():
+        try:
+            recorded = json.loads(manifest.read_text(encoding="utf-8")).get(path.name)
+        except (ValueError, OSError, AttributeError):
+            recorded = None
+        if isinstance(recorded, str) and recorded.lower() != digest:
+            raise LabError("CHECKSUM_FAILED", f"{path.name} does not match {manifest}")
+    return path, digest
+
+
+def _client_version(version):
+    from .client_versions import get_client_version
+    return get_client_version(version)
+
+
+def fabric_api_jar(cache, version="1.21.4", release=None, fabric_api=None):
+    if fabric_api is not None:
+        path = Path(fabric_api).resolve()
+        if not path.is_file():
+            raise LabError("FABRIC_API_MISSING", f"Fabric API JAR not found: {path}")
+        return path, sha256_file(path)
+    release = release or FABRIC_API_RELEASES.get(version)
+    if not release:
+        try:
+            release = _client_version(version).fabric_api
+        except LabError:
+            raise ValueError(f"No pinned Fabric API release for Minecraft {version}")
+    url = f"{FABRIC_API_MAVEN}{release}/fabric-api-{release}.jar"
+    path = Path(cache).resolve() / "fabric-api" / f"fabric-api-{release}.jar"
+    marker = path.with_suffix(path.suffix + ".sha256")
+    if path.is_file() and marker.is_file():
+        recorded = marker.read_text(encoding="ascii", errors="replace").strip().lower()
+        if re.fullmatch(r"[0-9a-f]{64}", recorded) and sha256_file(path) == recorded:
+            return path, recorded
+    digest = _remote_sha256(url)
+    path = fetch(url, path, digest)
+    actual = sha256_file(path)
+    if digest and actual != digest:
+        raise LabError("CHECKSUM_FAILED", path.name)
+    marker.parent.mkdir(parents=True, exist_ok=True)
+    marker.write_text(actual + "\n", encoding="ascii")
+    return path, actual
+
+
+def _copy_verified(source, target, expected=None):
+    source, target = Path(source).resolve(), Path(target)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(source, target)
+    digest = sha256_file(target)
+    if (expected and digest != expected) or sha256_file(source) != digest:
+        target.unlink(missing_ok=True)
+        raise LabError("CHECKSUM_FAILED", target.name)
+    return digest
+
+
+def install_client_mods(game_dir, version="1.21.4", *, bridge_jar=None, fabric_api=None, cache=None,
+                        fabric_api_release=None):
+    """Copy the pinned bridge and Fabric API into a client game directory and verify their hashes."""
+    game_dir = Path(game_dir).resolve()
+    mods = game_dir / "mods"
+    mods.mkdir(parents=True, exist_ok=True)
+    for stale in mods.glob("EnsWright-ClientBridge*.jar"):
+        stale.unlink()
+    source, bridge_digest = client_bridge_jar(version, bridge_jar)
+    bridge_target = mods / BRIDGE_PATTERN.format(version=version)
+    _copy_verified(source, bridge_target, bridge_digest)
+    api_source, api_digest = fabric_api_jar(cache or game_dir.parent, version, fabric_api_release, fabric_api)
+    api_target = mods / "fabric-api.jar"
+    _copy_verified(api_source, api_target, api_digest)
+    return {
+        "bridge": {"path": str(bridge_target), "source": str(source), "sha256": bridge_digest},
+        "fabric_api": {"path": str(api_target), "source": str(api_source), "sha256": api_digest},
+        "mods": [str(bridge_target), str(api_target)],
+    }
+
+
+def fabric_client(cache, java="java", version="1.21.4", loader=None, username="EnsWrightTest", assets=True, *,
+                  install_bridge=False, bridge_jar=None, fabric_api=None, game_dir=None, width=1280, height=720):
+    client_version = _client_version(version)
+    if loader is None:
+        loader = client_version.loader
     if not re.fullmatch(r"[A-Za-z0-9_]{1,16}", username): raise ValueError("Invalid local test username")
+    if isinstance(width, bool) or isinstance(height, bool) or not isinstance(width, int) or not isinstance(height, int) \
+            or not 320 <= width <= 4096 or not 320 <= height <= 4096:
+        raise ValueError("Client window dimensions must be 320..4096")
     cache = Path(cache).resolve()
-    game_dir = cache / "client-game"
+    game_dir = Path(game_dir).resolve() if game_dir is not None else cache / "client-game"
     (game_dir / "mods").mkdir(parents=True, exist_ok=True)
+    installed = install_client_mods(game_dir, version, bridge_jar=bridge_jar, fabric_api=fabric_api, cache=cache) \
+        if install_bridge else None
     manifest = get_json("https://piston-meta.mojang.com/mc/game/version_manifest_v2.json")
     selected = next(row for row in manifest["versions"] if row["id"] == version)
     metadata_path = fetch(selected["url"], cache / "metadata" / f"{version}.json", selected["sha1"], "sha1")
@@ -125,9 +247,13 @@ def fabric_client(cache, java="java", version="1.21.4", loader="0.16.10", userna
         os.pathsep.join(str(p) for p in dict.fromkeys([*libraries, game_jar])), profile["mainClass"],
         "--username", username, "--version", profile["id"], "--gameDir", str(game_dir),
         "--assetsDir", str(cache / "assets"), "--assetIndex", index["id"], "--accessToken", "0",
-        "--userType", "legacy", "--versionType", "release", "--width", "1280", "--height", "720"]
+        "--userType", "legacy", "--versionType", "release", "--width", str(width), "--height", str(height)]
     configuration = {"argv": argv, "cwd": str(game_dir), "minecraft": version,
-        "loader": loader, "assets_downloaded": assets, "authentication": "local offline development only"}
+        "loader": loader, "assets_downloaded": assets, "authentication": "local offline development only",
+        "width": width, "height": height}
+    if installed:
+        configuration["bridge"] = installed
+        configuration["fabric_api"] = installed["fabric_api"]
     (cache / "client-launch.json").write_text(json.dumps(configuration, indent=2))
     return configuration
 

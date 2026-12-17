@@ -4,6 +4,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import {
   Activity,
   Box,
+  Camera,
   CheckCircle2,
   Layers,
   Package,
@@ -12,11 +13,12 @@ import {
   Search,
   ShieldCheck,
 } from "lucide-react";
+import LiveView from "@/components/LiveView";
 import Viewport3D, { stripMcCodes } from "@/components/Viewport3D";
 import { studioApi } from "@/lib/api";
 import type { InventoryItem, Overview, Part3D, RunDetail, Scene3DDetail } from "@/lib/types";
 
-type TabId = "3d" | "runs" | "gui" | "spark" | "audit";
+type TabId = "3d" | "runs" | "gui" | "spark" | "audit" | "live";
 type RailMode = "scenes" | "runs";
 
 export default function StudioApp() {
@@ -342,6 +344,7 @@ export default function StudioApp() {
               {(
                 [
                   ["3d", "3D Sahne & Animasyon", Box],
+                  ["live", "Canlı İzleme (Live)", Camera],
                   ["gui", "Oyun İçi Menü (GUI)", Package],
                   ["audit", "Güvenlik Raporu", ShieldCheck],
                   ["runs", "Test & Matris Sonuçları", CheckCircle2],
@@ -410,6 +413,8 @@ export default function StudioApp() {
 
           {/* Active Workspace Content */}
           <div className="flex-1 overflow-y-auto p-6">
+            {tab === "live" && <LiveView runId={selectedRun?.id ?? null} />}
+
             {tab === "3d" && (
               <div className="grid grid-cols-1 items-start gap-5 xl:grid-cols-[1fr_320px]">
                 <Viewport3D

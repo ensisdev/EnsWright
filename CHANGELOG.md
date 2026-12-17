@@ -4,6 +4,24 @@ Tüm önemli değişiklikler bu dosyada belgelenir. Biçim
 [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) standardını izler,
 sürümleme [SemVer](https://semver.org/) kullanır.
 
+## [Unreleased]
+
+### Eklendi
+
+- **Gerçek istemci ekran görüntüsü:** `enswright shot` — sunucu + Fabric istemcisini tek komutta başlatır,
+  framebuffer PNG ve aşama aşama JSON raporu üretir (boş/siyah kare denetimi dahil).
+- **Python DSL:** `EnsWright.client(...)` / `RealClientContext` (`command`, `chat`, `teleport`, `look`,
+  `move`, `inventory`, `click`, `screenshot`, `wait_for_frames`) ve
+  `expect(...).to_have_screenshot(baseline, ...)` görsel assertion'ı.
+- **Studio canlı görüntü:** `live.py` polling servisi, `/api/live/*` uçları ve Live View sekmesi;
+  DSL `screenshot()` çağrıları `live.frame` olayı yayar.
+- **Görsel doğrulama ve video:** `shot --baseline/--threshold/--pixel-threshold/--diff`,
+  tekrarlanabilir `--camera x,y,z,yaw,pitch[=baseline.png]`, `--video out.mp4|out.gif --fps --duration`
+  (ffmpeg yoksa GIF'e düşer), `matrix --shot` çok sürümlü görsel matris.
+- **Çok sürümlü istemci:** `client_versions.py` tablosu (1.21.4 supported; 1.20.4, 1.21.8 experimental),
+  `build_client_portable.py --version`, köprüye `player.chat` RPC'si.
+- **Paketleme:** `assets_remote.py` ilk-kullanımda indirme + SHA-256 doğrulama, `doctor` asset/istemci durumu.
+
 ## [1.0.0] - 2026
 
 ### Eklendi

@@ -3,9 +3,15 @@ from __future__ import annotations
 from contextlib import contextmanager
 from pathlib import Path
 import re
+import shutil
+from .errors import LabError
 from .fastboot import default_cache, default_dist_jar, default_java
 from .lab import Lab
+from .shot import RealClientRig
 from .telemetry_bus import StudioBus
+
+_ORIGINAL_REAL_CLIENT_RIG = RealClientRig
+_UNSUPPORTED_CODES = {"UNSUPPORTED", "METHOD_NOT_SUPPORTED", "CAPABILITY_UNSUPPORTED", "NOT_SUPPORTED"}
 
 
 class Expectation:
@@ -76,6 +82,43 @@ class Expectation:
             raise AssertionError(f"Expected length {count}, got {actual_len}")
         return self
 
+    def to_have_screenshot(self, baseline, *, threshold: int = 16, max_changed_ratio: float = 0.02, output=None):
+        """Compare the actual screenshot against a baseline PNG (via `visual.compare_images`).
+
+        `actual` may be a screenshot path or a capture-info dict with a ``path`` key
+        (as returned by `RealClientContext.screenshot` / `RealClientRig.capture`).
+        Returns `self` when it passes; raises `AssertionError` otherwise. Pillow is
+        required — without it this fails loudly instead of silently skipping.
+        """
+        from .visual import compare_images
+
+        actual = self.actual
+        if isinstance(actual, dict):
+            actual = actual.get("path")
+        elif hasattr(actual, "path"):
+            actual = getattr(actual, "path")
+        if actual is None or not Path(actual).is_file():
+            raise AssertionError(f"Expected screenshot to exist at {actual!r}, got {self.actual!r}")
+        if not Path(baseline).is_file():
+            raise AssertionError(f"Baseline screenshot not found: {baseline!r}")
+        try:
+            result = compare_images(
+                baseline, actual,
+                threshold=threshold, max_changed_ratio=max_changed_ratio, output=output,
+            )
+        except ImportError as exc:
+            raise AssertionError(
+                "Pillow is required for screenshot comparison (pip install Pillow)"
+            ) from exc
+        if not result.get("passed"):
+            reason = result.get("reason") or (
+                f"changed_ratio={result.get('changed_ratio')} "
+                f"(changed_pixels={result.get('changed_pixels')}, "
+                f"threshold={result.get('threshold')}, max_changed_ratio={result.get('max_changed_ratio')})"
+            )
+            raise AssertionError(f"Screenshot does not match baseline {baseline!r}: {reason}; full result: {result!r}")
+        return self
+
 
 def expect(actual) -> Expectation:
     return Expectation(actual)
@@ -117,6 +160,200 @@ class MockContext:
         return self.session.object(root, name)
 
 
+def _format_coord(value) -> str:
+    if isinstance(value, float) and value.is_integer():
+        return str(int(value))
+    return f"{value:g}" if isinstance(value, (int, float)) and not isinstance(value, bool) else str(value)
+
+
+class RealClientContext:
+    """Playwright-style handle to a real Minecraft client, backed by a `RealClientRig`.
+
+    `rig` is normally a `RealClientRig` (started via `EnsWright.client`); a bare
+    client session (anything with ``call``/``wait_for``) is also accepted, in which
+    case rig-level helpers such as console commands and `capture` fall back to
+    direct session calls. Methods route to the client bridge (`rig.client`),
+    except `command` (server console, via the rig) and `screenshot` (rig capture).
+    """
+
+    def __init__(self, rig, bus: StudioBus | None = None):
+        self.rig = rig
+        self.bus = bus
+        self._closed = False
+
+    @property
+    def client(self):
+        rig_client = getattr(self.rig, "client", None) if self.rig is not None else None
+        if rig_client is not None:
+            return rig_client
+        if self.rig is not None and callable(getattr(self.rig, "call", None)):
+            return self.rig
+        return None
+
+    @property
+    def session(self):
+        return self.client
+
+    def _require_client(self):
+        client = self.client
+        if client is None:
+            raise LabError("RIG_NOT_STARTED", "Real client session is not available; start the rig first")
+        return client
+
+    def call(self, method: str, **params):
+        """Passthrough to the client session (e.g. ``client.mouse``, ``client.key``)."""
+        return self._require_client().call(method, **params)
+
+    def command(self, cmd: str, expect=None, timeout: int = 30):
+        """Run a server console command via the rig (`rig.command`)."""
+        rig_command = getattr(self.rig, "command", None) if self.rig is not None else None
+        if callable(rig_command):
+            if expect is None and timeout == 30:
+                return rig_command(cmd)
+            return rig_command(cmd, expect, timeout)
+        return self._require_client().call("console.command", command=str(cmd).lstrip("/"))
+
+    def player_command(self, cmd: str, timeout: int = 30):
+        """Run a command as the player (chat command) via the rig/client."""
+        rig_player_command = getattr(self.rig, "player_command", None) if self.rig is not None else None
+        # A bare session passed as `rig` has no player_command; only delegate to a real rig.
+        if callable(rig_player_command) and rig_player_command is not getattr(self.rig, "call", None):
+            try:
+                return rig_player_command(str(cmd).lstrip("/"), timeout=timeout)
+            except TypeError:
+                return rig_player_command(str(cmd).lstrip("/"))
+        return self.call("player.command", command=str(cmd).lstrip("/"))
+
+    def chat(self, text: str):
+        """Send a chat message. Bridges without `player.chat` raise CLIENT_CHAT_UNSUPPORTED."""
+        try:
+            return self.call("player.chat", text=text)
+        except LabError as exc:
+            if exc.code in _UNSUPPORTED_CODES or "unsupported" in str(exc).lower():
+                raise LabError(
+                    "CLIENT_CHAT_UNSUPPORTED",
+                    "This client bridge does not support player.chat; "
+                    "use player_command()/command() (e.g. 'say ...') instead",
+                    {"text": text, "bridge_code": exc.code},
+                ) from exc
+            raise
+
+    def look(self, yaw: float = 0, pitch: float = 0):
+        return self.call("player.look", yaw=yaw, pitch=pitch)
+
+    def teleport(self, x, y, z, yaw=None, pitch=None):
+        """Teleport the player. Uses `player.teleport` when the bridge supports it,
+        otherwise falls back to a player ``tp`` command (plus `player.look` when a
+        yaw/pitch is given)."""
+        params = {"x": x, "y": y, "z": z}
+        if yaw is not None:
+            params["yaw"] = yaw
+        if pitch is not None:
+            params["pitch"] = pitch
+        try:
+            return self.call("player.teleport", **params)
+        except LabError as exc:
+            if exc.code not in _UNSUPPORTED_CODES and "unsupported" not in str(exc).lower():
+                raise
+        result = self.player_command(f"tp @s {_format_coord(x)} {_format_coord(y)} {_format_coord(z)}")
+        if yaw is not None or pitch is not None:
+            self.look(0 if yaw is None else yaw, 0 if pitch is None else pitch)
+        return result
+
+    def move(self, direction: str, ticks: int = 20):
+        return self.call("player.move", direction=direction, ticks=ticks)
+
+    def inventory(self):
+        return self.call("inventory.snapshot")
+
+    def click(self, slot: int, button: int = 0, action: str = "PICKUP"):
+        return self.call("inventory.click", slot=slot, button=button, action=action)
+
+    def close_inventory(self):
+        return self.call("inventory.close")
+
+    def messages(self):
+        return self.call("player.messages")
+
+    def screen(self):
+        return self.call("client.screen")
+
+    def state(self):
+        return self.call("client.state")
+
+    def _emit_live(self, info, path):
+        if self.bus is None:
+            return
+        try:
+            import time as _time
+            payload = {"path": str(path), "name": Path(path).name, "ts": _time.time()}
+            if isinstance(info, dict):
+                payload.update({k: info.get(k) for k in ("bytes", "width", "height", "renderedFrames") if info.get(k) is not None})
+            self.bus.emit("live.frame", payload)
+        except Exception:
+            pass
+
+    def screenshot(self, path):
+        """Capture a screenshot to `path`. Uses `rig.capture` when a rig is
+        present; otherwise asks the session for `client.screenshot` and copies
+        the reported file to `path`. Also emits a `live.frame` Studio event."""
+        destination = Path(path)
+        rig_capture = getattr(self.rig, "capture", None) if self.rig is not None else None
+        if callable(rig_capture):
+            info = rig_capture(destination)
+            self._emit_live(info, destination)
+            return info
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        shot = self._require_client().call("client.screenshot", filename=destination.name)
+        source = Path(shot["path"]) if isinstance(shot, dict) else Path(str(shot))
+        if not source.is_file():
+            raise LabError("SCREENSHOT_MISSING", f"Client reported a screenshot that does not exist: {source}")
+        shutil.copy2(source, destination)
+        info = dict(shot) if isinstance(shot, dict) else {}
+        info.update(path=str(destination), source=str(source))
+        self._emit_live(info, destination)
+        return info
+
+    def wait_for_frames(self, count: int = 3, timeout: int = 60):
+        rig_wait = getattr(self.rig, "wait_for_frames", None) if self.rig is not None else None
+        if callable(rig_wait):
+            return rig_wait(count, timeout=timeout)
+        client = self._require_client()
+        state = client.call("client.state")
+        target = int(state.get("renderedFrames", 0)) + count
+        if count == 0:
+            return state
+        return client.wait_for(
+            "client.state",
+            lambda s: s.get("overlay", "") == "" and int(s.get("renderedFrames", 0)) >= target,
+            timeout=timeout,
+        )
+
+    def wait_for(self, method: str, predicate, timeout: int = 30, interval: float = 0.1, **params):
+        rig_wait = getattr(self.rig, "wait_for", None) if self.rig is not None else None
+        if callable(rig_wait) and self.rig is not self.client:
+            if interval == 0.1:
+                return rig_wait(method, predicate, timeout=timeout, **params)
+            return rig_wait(method, predicate, timeout=timeout, interval=interval, **params)
+        if interval == 0.1:
+            return self._require_client().wait_for(method, predicate, timeout=timeout, **params)
+        return self._require_client().wait_for(method, predicate, timeout=timeout, interval=interval, **params)
+
+    def close(self):
+        if self._closed:
+            return
+        self._closed = True
+        rig_close = getattr(self.rig, "close", None) if self.rig is not None else None
+        if callable(rig_close):
+            rig_close()
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *_):
+        self.close()
+
+
 class EnsWright:
     """High-level Playwright-style entry points for Minecraft testing, previewing, and auditing."""
 
@@ -134,6 +371,68 @@ class EnsWright:
                 yield MockContext(lab, session, bus)
         finally:
             lab.close()
+
+    @staticmethod
+    @contextmanager
+    def client(
+        plugins=(),
+        *,
+        family: str = "paper",
+        version: str = "1.21.4",
+        accept_eula: bool = False,
+        fast: bool = True,
+        cache=None,
+        root=".enswright",
+        run_dir=None,
+        memory: str = "2G",
+        width: int = 1280,
+        height: int = 720,
+        username: str = "EnsWrightTest",
+        bridge_jar=None,
+        fabric_api=None,
+        assets="visual",
+        mods=(),
+        java=None,
+        ready_timeout: int = 240,
+        launch_timeout: int = 180,
+        connect_timeout: int = 120,
+        server_options=None,
+    ):
+        """Run a real server + real Fabric client and yield a `RealClientContext`.
+
+        `root` is the StudioBus root (telemetry); `run_dir` is the rig working
+        directory (the rig generates a timestamped one under ``.enswright/``
+        when omitted). The rig is always closed on exit, even when the body raises.
+        """
+        # Resolve the class at call time so tests can patch either
+        # `enswright.api.RealClientRig` or `enswright.shot.RealClientRig`.
+        from . import shot as _shot
+
+        rig_cls = RealClientRig if RealClientRig is not _ORIGINAL_REAL_CLIENT_RIG else _shot.RealClientRig
+        bus = StudioBus(root)
+        rig = rig_cls(
+            plugins, mods=mods, family=family, version=version, cache=cache, run_dir=run_dir,
+            accept_eula=accept_eula, fast=fast, memory=memory, width=width, height=height,
+            username=username, java=java, bridge_jar=bridge_jar, fabric_api=fabric_api,
+            assets=assets, ready_timeout=ready_timeout, launch_timeout=launch_timeout,
+            connect_timeout=connect_timeout, server_options=server_options,
+        )
+        try:
+            rig.prepare()
+            bus.emit(
+                "session.client.prepared",
+                {"family": family, "version": str(version), "plugins": [str(p) for p in plugins],
+                 "run_dir": str(run_dir) if run_dir else None},
+            )
+            rig.start()
+            bus.emit(
+                "session.client.started",
+                {"family": family, "version": str(version), "username": username,
+                 "width": width, "height": height},
+            )
+            yield RealClientContext(rig, bus=bus)
+        finally:
+            rig.close()
 
     @staticmethod
     @contextmanager

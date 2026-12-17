@@ -61,17 +61,17 @@ Akış:
 
 ### İşler
 
-- [ ] `provision.fabric_client()` içine `install_bridge=True` parametresi: köprü JAR + Fabric API kopyalama, hash doğrulama.
-- [ ] `python/enswright/shot.py`: yukarıdaki akışın gövdesi (sunucu+istemci yaşam döngüsü, zaman aşımları, hata raporu).
-- [ ] `cli.py`'ye `shot` alt komutu (`--family --version --command ... --out --width --height --username --keep-open`).
-- [ ] `scripts/build.py --with-client` yolunu `shot` önkoşulu olarak dokümante et; JAR yoksa anlamlı hata mesajı.
-- [ ] Headless davranış: ekran yoksa (Linux) Xvfb otomatik başlatma ipucu/hata mesajı; Windows'ta normal pencere.
+- [x] `provision.fabric_client()` içine `install_bridge=True` parametresi: köprü JAR + Fabric API kopyalama, hash doğrulama.
+- [x] `python/enswright/shot.py`: yukarıdaki akışın gövdesi (sunucu+istemci yaşam döngüsü, zaman aşımları, hata raporu).
+- [x] `cli.py`'ye `shot` alt komutu (`--family --version --command ... --out --width --height --username --keep-open`).
+- [x] `scripts/build.py --with-client` yolunu `shot` önkoşulu olarak dokümante et; JAR yoksa anlamlı hata mesajı.
+- [x] Headless davranış: ekran yoksa (Linux) Xvfb otomatik başlatma ipucu/hata mesajı; Windows'ta normal pencere.
 
 ### Kabul kriterleri
 
 - [ ] Temiz makinede `enswright shot <plugin> --out shot.png --accept-eula` tek komutla ≥1 gerçek PNG üretir.
-- [ ] PNG, `client.state.renderedFrames` artışıyla birlikte raporlanır (boş/siyah kare yakalanırsa fail).
-- [ ] Hata durumunda adım adım hangi aşamada takıldığını gösteren rapor JSON'u yazılır.
+- [x] PNG, `client.state.renderedFrames` artışıyla birlikte raporlanır (boş/siyah kare yakalanırsa fail).
+- [x] Hata durumunda adım adım hangi aşamada takıldığını gösteren rapor JSON'u yazılır.
 
 ---
 
@@ -94,15 +94,15 @@ with EnsWright.client("dist/MyPlugin.jar", accept_eula=True) as mc:
 
 ### İşler
 
-- [ ] `api.py`: `RealClientContext` — `command()`, `chat()`, `teleport()`, `look()`, `move()`, `inventory()`, `click()`, `close_inventory()`, `messages()`, `screen()`, `screenshot(path)`, `wait_for_frames(n)`, `wait_for(method, predicate)`.
-- [ ] `EnsWright.client(plugins, ...)` context manager: Faz 1'in yaşam döngüsünü paylaşır (kod tekrarı yok — `shot.py` gövdesi buraya taşınır).
-- [ ] `expect(...).to_have_screenshot(baseline_path, threshold=...)` görsel assertion'ı (Faz 4'ün çekirdeği).
-- [ ] `examples/demo_real_client.py` örneği + `tests/test_real_client.py` birim testleri (mock transport ile).
+- [x] `api.py`: `RealClientContext` — `command()`, `chat()`, `teleport()`, `look()`, `move()`, `inventory()`, `click()`, `close_inventory()`, `messages()`, `screen()`, `screenshot(path)`, `wait_for_frames(n)`, `wait_for(method, predicate)`.
+- [x] `EnsWright.client(plugins, ...)` context manager: Faz 1'in yaşam döngüsünü paylaşır (kod tekrarı yok — `shot.py` gövdesi buraya taşınır).
+- [x] `expect(...).to_have_screenshot(baseline_path, threshold=...)` görsel assertion'ı (Faz 4'ün çekirdeği).
+- [x] `examples/demo_real_client.py` örneği + `tests/test_real_client.py` birim testleri (mock transport ile).
 
 ### Kabul kriterleri
 
 - [ ] Örnek script, Xvfb altında gerçek istemciyle koşup PNG + assertion'ları geçirir.
-- [ ] DSL hataları (istemci açılmadı, oyuna girilemedi, kare çizilmedi) ayrı ayrı anlaşılır mesajlarla raise eder.
+- [x] DSL hataları (istemci açılmadı, oyuna girilemedi, kare çizilmedi) ayrı ayrı anlaşılır mesajlarla raise eder.
 
 ---
 
@@ -119,14 +119,14 @@ Hedef: `enswright ui` panelinde gerçek istemcinin canlı görüntüsü ve geçm
 
 ### İşler
 
-- [ ] Köprüde `client.stream` ayarı (fps, çözünürlük ölçeği) veya Python polling katmanı (`studio.py`).
-- [ ] `studio-web`: Live View bileşeni (img dizisi + SSE), kare geçmişi, "screenshot al" butonu.
-- [ ] Karelerin test adımlarıyla eşlenmesi: her DSL komutu sonrası otomatik kare yakalama (opsiyonel bayrak).
+- [x] Köprüde `client.stream` ayarı (fps, çözünürlük ölçeği) veya Python polling katmanı (`studio.py`).
+- [x] `studio-web`: Live View bileşeni (img dizisi + SSE), kare geçmişi, "screenshot al" butonu.
+- [x] Karelerin test adımlarıyla eşlenmesi: her DSL komutu sonrası otomatik kare yakalama (opsiyonel bayrak).
 
 ### Kabul kriterleri
 
 - [ ] Panelde istemci görüntüsü ≤ ~500ms gecikmeyle akar; kare geçmişinden eski kareler tıklanabilir.
-- [ ] Akış kapalıyken panel performansı etkilenmez (polling durur).
+- [x] Akış kapalıyken panel performansı etkilenmez (polling durur).
 
 ---
 
@@ -136,15 +136,15 @@ Hedef: ekran görüntüsünden fazlası — regresyon testi ve kanıt videosu.
 
 ### İşler
 
-- [ ] `visual.py` karşılaştırmasını `enswright shot --baseline base.png --threshold 0.02` bayrağına ve `expect().to_have_screenshot()`'a bağla; diff PNG + yüzde raporu üret (`visual_matrix.py` mantığını paylaş).
-- [ ] Çoklu açı: aynı sahne için birden çok kamera konumu (`--camera x,y,z,yaw,pitch` tekrarlanabilir).
-- [ ] Video: kare dizisinden GIF/MP4 çıktısı (`enswright shot --video out.mp4 --fps 10 --duration 5`); ffmpeg yoksa GIF'e düş.
-- [ ] Matris: aynı plugin'in N sürümde görsel kabulü (`matrix` ile birleştir).
+- [x] `visual.py` karşılaştırmasını `enswright shot --baseline base.png --threshold 0.02` bayrağına ve `expect().to_have_screenshot()`'a bağla; diff PNG + yüzde raporu üret (`visual_matrix.py` mantığını paylaş).
+- [x] Çoklu açı: aynı sahne için birden çok kamera konumu (`--camera x,y,z,yaw,pitch` tekrarlanabilir).
+- [x] Video: kare dizisinden GIF/MP4 çıktısı (`enswright shot --video out.mp4 --fps 10 --duration 5`); ffmpeg yoksa GIF'e düş.
+- [x] Matris: aynı plugin'in N sürümde görsel kabulü (`matrix` ile birleştir).
 
 ### Kabul kriterleri
 
 - [ ] Baseline ile yüklenen sahnede 1 piksellik değişiklik diff'te görünür; eşik altı gürültü fail vermez.
-- [ ] Video çıktısı hem Studio'da hem dosya olarak izlenebilir.
+- [x] Video çıktısı hem Studio'da hem dosya olarak izlenebilir.
 
 ---
 
@@ -154,8 +154,8 @@ Hedef: 1.21.4 sabitliğini kaldırmak.
 
 ### İşler
 
-- [ ] `scripts/build_client_portable.py` ve `provision.fabric_client()`'daki sabitleri (MC sürümü, Yarn, loader, Fabric API) parametreleştir.
-- [ ] Sürüm tablosu: her MC sürümü için uyumlu Yarn/loader/Fabric API kombinasyonları (hash'leriyle).
+- [x] `scripts/build_client_portable.py` ve `provision.fabric_client()`'daki sabitleri (MC sürümü, Yarn, loader, Fabric API) parametreleştir.
+- [x] Sürüm tablosu: her MC sürümü için uyumlu Yarn/loader/Fabric API kombinasyonları (hash'leriyle).
 - [ ] 1.21.4 dışı en az 2 sürümde (örn. 1.20.4 ve 1.21.8) kabul koşusu; köprü API uyumsuzluklarını (mapping farkları) düzelt.
 - [ ] CI: Xvfb altında gecelik `validate_game` benzeri istemci kabulü (workflow_dispatch + zamanlanmış).
 
@@ -171,10 +171,10 @@ Hedef: Kaynaktan derlemeden çalışan kurulum.
 
 ### İşler
 
-- [ ] pip wheel'ine JAR'ların dahil edilmesi seçenekleri: (a) hepsini göm (~60-70 MB, MockRuntime şişkin), (b) ilk kullanımda indirme/önbellek + hash doğrulama (önerilen), (c) `[game]` extra'sı ile ayrı büyük wheel.
-- [ ] `enswright doctor` çıktısına istemci köprüsü/asset durumu ekle.
+- [x] pip wheel'ine JAR'ların dahil edilmesi seçenekleri: (a) hepsini göm (~60-70 MB, MockRuntime şişkin), (b) ilk kullanımda indirme/önbellek + hash doğrulama (önerilen), (c) `[game]` extra'sı ile ayrı büyük wheel.
+- [x] `enswright doctor` çıktısına istemci köprüsü/asset durumu ekle.
 - [ ] npm `enswright-bot-runtime` yayını (2FA bypass token) ve PyPI Windows/macOS/Linux smoke kabulü.
-- [ ] `docs/PUBLISHING.md` bu akışlarla güncelle.
+- [x] `docs/PUBLISHING.md` bu akışlarla güncelle.
 
 ### Kabul kriterleri
 

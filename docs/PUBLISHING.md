@@ -66,6 +66,46 @@ veya sadece tag:
 git tag v1.0.1 && git push origin v1.0.1
 ```
 
+## Faz 6 — Uzak İstemci Varlıkları (assets_remote)
+
+`enswright doctor` çıktısındaki `assets` / `client_bridge` bölümleri ve
+`python/enswright/assets_remote.py`, kurulu (wheel) kopyada iki JAR'ı ilk
+gerektiğinde indirir:
+
+- **Bridge JAR**: GitHub Release varlığı
+  `https://github.com/ensisdev/EnsWright/releases/download/v<release>/EnsWright-ClientBridge-<mc>.jar`
+  (`ASSET_MANIFEST`'teki `release` = EnsWright sürümü, örn. `1.0.0`).
+- **Fabric API JAR**: Fabric Maven
+  (`provision.FABRIC_API_MAVEN`), sürümü `provision.FABRIC_API_RELEASES`'tan pinli.
+
+**Neden wheel'e gömme değil:** bridge bytecode'u Minecraft sürümüne bağlıdır,
+Fabric API üçüncü taraf bir bağımlılıktır; gömme wheel boyutunu şişirir ve
+lisans/yeniden dağıtım yüzeyini büyütür. Mevcut ilke zaten "oyun binary'leri
+kullanıcı cache'inde kalır" (`provision.py` başlığı). İndirilenler
+`<cache>/assets-remote/<mc>/` altına, yanındaki `<jar>.sha256` marker'ıyla
+konur; doğrulama `provision.fetch` + `.sha256` özeti (Fabric Maven her zaman
+sağlar; bridge için release'e `.sha256` yan dosyası da yüklenir) ile yapılır.
+`download=False` / ağsız sorgularda `asset_status()` durum sözlüğünü döner
+(`missing`/`invalid`/`ready`), istisna fırlatmaz.
+
+### Release varlığı yükleme
+
+```sh
+# 1) Bridge'i JDK 21 ile derleyin (shot dahil istemci atışları için önkoşul budur:
+#    JDK 21 + `dist/EnsWright-ClientBridge-1.21.4.jar` build edilmiş olmalı)
+python scripts/build.py --with-client        # veya scripts/build_client_portable.py --java-home <JDK21>
+
+# 2) Özet yan dosyasını üretin ve release'e yükleyin
+python -c "import hashlib,pathlib; p=pathlib.Path('dist/EnsWright-ClientBridge-1.21.4.jar'); pathlib.Path(str(p)+'.sha256').write_text(hashlib.sha256(p.read_bytes()).hexdigest()+'\n')"
+gh release upload v1.0.0 dist/EnsWright-ClientBridge-1.21.4.jar dist/EnsWright-ClientBridge-1.21.4.jar.sha256 --clobber
+```
+
+Yeni sürümde `ASSET_MANIFEST["<mc>"]["bridge"]["release"]` alanını yeni
+EnsWright sürümüyle güncelleyin; URL doğrudan bu manifestten üretilir.
+
+> npm notu: `npm publish` için hesapta 2FA etkin olmalıdır (web girişi);
+> provenance kullanan otomasyon token'larında 2FA istisnası ayrıca doğrulanır.
+
 ## Sürüm Senkronu
 
 - `pyproject.toml` version, `bot-runtime/package.json` version ve git tag'i **aynı** tutun.

@@ -23,6 +23,33 @@ import java.security.MessageDigest;
 import java.util.*;
 import java.util.concurrent.*;
 
+/**
+ * Compat notes (documentation only, no behaviour change): the
+ * version-specific Fabric/Minecraft APIs used by this bridge are
+ * the parts that must be isolated behind a small per-version Compat
+ * shim before other Minecraft versions (see
+ * python/enswright/client_versions.py) can be built:
+ * <ul>
+ *   <li>{@code HudRenderCallback.EVENT} (onInitializeClient): the
+ *       second lambda parameter is a {@code float} tickDelta in
+ *       &le;1.21.1 but a {@code RenderTickCounter} in &ge;1.21.2;
+ *       this bridge ignores it, so only the lambda type differs.</li>
+ *   <li>{@code ClientReceiveMessageEvents.GAME/CHAT} (onInitializeClient):
+ *       GAME is {@code (Text, boolean overlay)}; CHAT is
+ *       {@code (Text, SignedMessage, GameProfile, MessageIndicator, long)};
+ *       verify the functional-interface arities per Fabric API release.</li>
+ *   <li>{@code ConnectScreen.connect(...)} (client.connect): in 1.21.4 it
+ *       takes (parent, client, ServerAddress, ServerInfo, boolean
+ *       quickPlay, TransferOrigin); arg count and the
+ *       {@code ServerInfo.ServerType}/{@code TransferOrigin} types
+ *       differ across versions and must be checked per version.</li>
+ *   <li>{@code ScreenshotRecorder.takeScreenshot(framebuffer)}
+ *       (client.screenshot): returns a {@code NativeImage} consumed
+ *       with try-with-resources here; verify the return type per version.</li>
+ *   <li>{@code capabilities} reports a hard-coded {@code "1.21.4"};
+ *       a Compat shim should supply the built Minecraft version.</li>
+ * </ul>
+ */
 public final class EnsClient implements ClientModInitializer {
     public static volatile EnsClient INSTANCE;
     private final Gson gson = new Gson();
@@ -139,7 +166,7 @@ public final class EnsClient implements ClientModInitializer {
         record("operation", Map.of("method", method, "params", p));
         switch (method) {
             case "capabilities": return Map.of("backend", "client", "minecraft", "1.21.4", "operations", List.of(
-                "capabilities", "scenario.begin", "client.connect", "client.state", "player.command", "player.messages", "player.look",
+                "capabilities", "scenario.begin", "client.connect", "client.state", "player.command", "player.chat", "player.messages", "player.look",
                 "player.move", "inventory.snapshot", "inventory.click", "inventory.close", "client.screenshot", "client.screen", "client.mouse", "client.key", "client.text", "events", "report"));
             case "scenario.begin": scenario = p.get("name").getAsString(); return Map.of("scenario", scenario);
             case "client.connect": {
@@ -187,6 +214,13 @@ public final class EnsClient implements ClientModInitializer {
                 return Map.of("handledCharacters", handled);
             }
             case "player.command": requirePlayer(mc); mc.getNetworkHandler().sendChatCommand(p.get("command").getAsString().replaceFirst("^/", "")); return true;
+            case "player.chat": {
+                requirePlayer(mc);
+                String value = p.has("text") ? p.get("text").getAsString() : p.has("message") ? p.get("message").getAsString() : "";
+                if (value.isBlank() || value.length() > 256) throw new IllegalArgumentException("Chat text must be 1..256 characters");
+                mc.getNetworkHandler().sendChatMessage(value);
+                return true;
+            }
             case "player.messages": { var copy = new ArrayList<>(messages); messages.clear(); return copy; }
             case "player.look": requirePlayer(mc); mc.player.setYaw(p.get("yaw").getAsFloat()); mc.player.setPitch(p.get("pitch").getAsFloat()); return true;
             case "player.move": {
