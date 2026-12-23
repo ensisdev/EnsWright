@@ -30,10 +30,18 @@ interface Backend {
     fun click(player: Player, slot: Int, button: Int, action: String): Any =
         throw Unsupported("Use the real client for inventory clicks; server-side synthetic clicks would omit vanilla handling")
     fun close(player: Player) { player.closeInventory() }
+    fun act(player: Player, params: JsonObject): Any = throw Unsupported("Player actions on a real server come from protocol bots")
+    fun tick(): Int = Bukkit.getCurrentTick()
+    /** Average cost of the last `count` ticks, without the pause between ticks. */
+    fun tickMs(tick: Int, count: Int): Double? = try {
+        val times = Bukkit.getServer().tickTimes
+        (1..count.coerceAtMost(times.size)).map { times[Math.floorMod(tick - it, times.size)] }.average() / 1e6
+    } catch (_: Throwable) { null }
 }
 
 class Engine(val backend: Backend, val journal: Journal, val owner: Plugin? = null) {
     private val objects = Objects()
+    private val explore = Explore(this, backend)
     private var recording: jdk.jfr.Recording? = null
     private var recordingPath: java.nio.file.Path? = null
     private var recordingSequence = 0
@@ -69,8 +77,9 @@ class Engine(val backend: Backend, val journal: Journal, val owner: Plugin? = nu
             "player.permission", "player.op", "player.teleport", "player.give", "inventory.snapshot", "inventory.close",
             "console.command", "world.block.get", "world.block.set", "world.entities", "world.entity.spawn",
             "world.displays", "world.region.blocks",
-            "events", "metrics", "report", "debug.threads", "profiler.jfr.start", "profiler.jfr.stop", "object.get", "object.methods", "object.invoke", "object.construct", "object.static", "object.elements", "object.release") + if (backend.name == "mock") listOf(
-            "player.create", "plugin.load", "time.advance", "player.messages", "inventory.click") else emptyList(),
+            "events", "metrics", "report", "debug.threads", "profiler.jfr.start", "profiler.jfr.stop", "object.get", "object.methods", "object.invoke", "object.construct", "object.static", "object.elements", "object.release",
+            "explore.observe", "explore.suggest", "explore.prepare") + if (backend.name == "mock") listOf(
+            "player.create", "plugin.load", "time.advance", "player.messages", "inventory.click", "explore.act") else emptyList(),
         "limits" to listOf("No universal API emulation", "Synthetic mock click dispatches events; it does not implement vanilla item movement",
             "Tick interval is wall time between scheduler observations, not MSPT", "No arbitrary world snapshot or deterministic real-thread replay"))
 
@@ -104,16 +113,24 @@ class Engine(val backend: Backend, val journal: Journal, val owner: Plugin? = nu
             val result: Any? = when (method) {
                 "capabilities" -> capabilities()
                 "scenario.begin" -> { journal.scenario = params.text("name"); mapOf("scenario" to journal.scenario) }
-                "discover" -> mapOf(
-                    "plugins" to Bukkit.getPluginManager().plugins.map { mapOf("name" to it.name,
-                        "version" to it.description.version, "enabled" to it.isEnabled,
-                        "commands" to it.description.commands, "permissions" to it.description.permissions.map { p -> p.name }) },
-                    "commands" to Bukkit.getServer().commandMap.knownCommands.entries.take(5000).map { (name, cmd) ->
-                        mapOf("name" to name, "class" to cmd.javaClass.name, "description" to cmd.description,
-                            "permission" to cmd.permission, "aliases" to cmd.aliases) },
-                    "listeners" to org.bukkit.event.HandlerList.getHandlerLists().flatMap { it.registeredListeners.toList() }
-                        .map { mapOf("plugin" to it.plugin.name, "listener" to it.listener.javaClass.name, "priority" to it.priority.name) }.distinct(),
-                    "tasks" to Bukkit.getScheduler().pendingTasks.map { mapOf("id" to it.taskId, "plugin" to it.owner.name, "sync" to it.isSync) })
+                "discover" -> {
+                    // A backend may lack one of these lists; the others are still useful, and the gap is named.
+                    val missing = mutableListOf<String>()
+                    fun part(name: String, read: () -> Any?): Any? = try { read() } catch (e: RuntimeException) {
+                        missing.add("$name: ${e.javaClass.simpleName}"); emptyList<Any>()
+                    }
+                    mapOf(
+                        "plugins" to part("plugins") { Bukkit.getPluginManager().plugins.map { mapOf("name" to it.name,
+                            "version" to it.description.version, "enabled" to it.isEnabled,
+                            "commands" to it.description.commands, "permissions" to it.description.permissions.map { p -> p.name }) } },
+                        "commands" to part("commands") { Bukkit.getServer().commandMap.knownCommands.entries.take(5000).map { (name, cmd) ->
+                            mapOf("name" to name, "class" to cmd.javaClass.name, "description" to cmd.description,
+                                "permission" to cmd.permission, "aliases" to cmd.aliases) } },
+                        "listeners" to part("listeners") { org.bukkit.event.HandlerList.getHandlerLists().flatMap { it.registeredListeners.toList() }
+                            .map { mapOf("plugin" to it.plugin.name, "listener" to it.listener.javaClass.name, "priority" to it.priority.name) }.distinct() },
+                        "tasks" to part("tasks") { Bukkit.getScheduler().pendingTasks.map { mapOf("id" to it.taskId, "plugin" to it.owner.name, "sync" to it.isSync) } },
+                        "unavailable" to missing)
+                }
                 "plugin.load" -> backend.load(params.text("path")).let { mapOf("name" to it.name, "enabled" to it.isEnabled) }
                 "player.create" -> backend.create(params.text("name")).let { mapOf("name" to it.name, "uuid" to it.uniqueId.toString()) }
                 "player.list" -> Bukkit.getOnlinePlayers().map { mapOf("name" to it.name, "uuid" to it.uniqueId.toString()) }
@@ -188,9 +205,9 @@ class Engine(val backend: Backend, val journal: Journal, val owner: Plugin? = nu
                         try { mapOf("name" to p.name, "inventory" to inventory(p)) }
                         catch (t: Throwable) { mapOf("name" to p.name, "snapshotError" to t.toString()) }
                     })
-                else -> if (method.startsWith("object.")) objects.handle(method, params) else throw Unsupported("Unknown operation: $method")
+                else -> if (method.startsWith("explore.")) explore.handle(method, params) else if (method.startsWith("object.")) objects.handle(method, params) else throw Unsupported("Unknown operation: $method")
             }
-            if (method !in setOf("events", "metrics", "report", "capabilities")) journal.add("operation", mapOf(
+            if (method !in setOf("events", "metrics", "report", "capabilities", "explore.observe", "explore.suggest")) journal.add("operation", mapOf(
                 "method" to method, "params" to params, "elapsedNs" to System.nanoTime() - start))
             return result
         } catch (t: Throwable) {

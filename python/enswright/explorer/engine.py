@@ -6,7 +6,7 @@ import time
 from ..errors import LabError
 from ..testing import minimize
 from . import detectors
-from .actions import ASSISTED, KINDS, Action, ActionGenerator
+from .actions import ASSISTED, KINDS, PRODUCTIVE, Action, ActionGenerator
 from .detectors import Baseline, Finding, KnownEvents
 from .hints import Hints, hints_from_runtime
 from .observation import error_signature, template
@@ -20,6 +20,7 @@ class Settings:
     episode_steps: int = 40
     growth_threshold: int = 25       # extra entities that make the explorer stop and watch
     settle_ticks: int = 2400         # how long an event may take to clean up after itself
+    slow_seconds: float = 12.0       # real time spent watching a server that stays slow
     entity_cap: int = 3000           # a runaway this large is proven; stop feeding it
     repeats: int = 3                 # further rounds a suspected gain must survive
     confirmations: int = 2           # fresh runs needed for "confirmed"
@@ -28,7 +29,7 @@ class Settings:
 
     def __post_init__(self):
         for name, low, high in (("max_steps", 1, 10 ** 7), ("max_seconds", 1, 7 * 86400), ("episode_steps", 1, 5000), ("growth_threshold", 1, 10 ** 6),
-                                ("settle_ticks", 20, 72000), ("entity_cap", 50, 10 ** 6), ("repeats", 1, 20), ("confirmations", 1, 10),
+                                ("settle_ticks", 20, 72000), ("slow_seconds", 1, 3600), ("entity_cap", 50, 10 ** 6), ("repeats", 1, 20), ("confirmations", 1, 10),
                                 ("replay_budget", 1, 5000), ("verify_seconds", 1, 7 * 86400)):
             if not low <= getattr(self, name) <= high:
                 raise ValueError(f"{name} must be {low}..{high}")
@@ -69,7 +70,7 @@ class Monitor:
         after = self.view = self.target.observe()
         self.trace.append(action)
         self.points.append(after)
-        if action.kind in ASSISTED:
+        if action.kind in ASSISTED or result.get("assisted"):
             self.last_assist = index
         here = list(self.trace)
         found = []
@@ -82,8 +83,8 @@ class Monitor:
             found += detectors.errors(after, action, self.baseline)
             found += detectors.harm(before, after, action, index - self.last_assist <= 3)
             found += self._watch(action, after, result.get("main_thread_ms"))
-            if not self.spoiled:
-                found += self._wealth(action, before, after)
+            if not self.spoiled and not result.get("assisted"):
+                found += self._wealth(action, before, after, result)
         for finding in found:
             finding.steps = finding.steps or here
         self.result = result
@@ -114,9 +115,10 @@ class Monitor:
             return []
         before_total, start, found = sum(self.settled.values()), after.tick, []
         series = [(after.tick, after.entity_total)]
-        verdict, info, chunk = "recovered", {}, 40
+        verdict, info, chunk, slow_since = "recovered", {}, 40, time.monotonic()
         while series[-1][0] - start < self.settings.settle_ticks:
-            view = self.view = self.target.idle(chunk)
+            # A server that needs 200 ms per tick makes every look expensive, so look in shorter pieces.
+            view = self.view = self.target.idle(max(4, min(chunk, int(1000 / max(1.0, costs[-1])))))
             if not view.alive:
                 self.spoiled = True
                 found.append(detectors.crash(after, view, action))
@@ -128,8 +130,10 @@ class Monitor:
             if grew:
                 verdict, info = detectors.growth_verdict(series, before_total, self.baseline)
             calm = costs[-1] < self.baseline.slow_ms
+            if calm:
+                slow_since = time.monotonic()
             if len(series) >= 6 and (verdict == "recovered" and calm or view.entity_total >= self.settings.entity_cap
-                                     or not calm and len(costs) >= 10):
+                                     or not calm and time.monotonic() - slow_since >= self.settings.slow_seconds):
                 break
             if verdict == "recovered" and calm and len(series) >= 3:
                 break
@@ -153,15 +157,21 @@ class Monitor:
         self.points[-1] = self.view
         return found
 
-    def _wealth(self, action, before, after) -> list[Finding]:
+    def _wealth(self, action, before, after, result) -> list[Finding]:
         now, was = after.items, before.items
         richer = any(v > was.get(k, 0) for k, v in now.items()) or \
             after.balance is not None and before.balance is not None and after.balance > before.balance + 1e-6
+        last = len(self.trace)
+        if result.get("taken"):
+            taken = self._taken(action, before)
+            if taken:
+                return [taken]
         if not richer:
             return []
-        last = len(self.trace)
         for start in range(last - 1, max(-1, last - 9), -1):
             segment = self.trace[start:last]
+            if start <= self.last_assist and self.trace[self.last_assist].kind not in ASSISTED:
+                break       # the harness handed out an item in between
             if any(s.kind in ASSISTED | {"respawn"} for s in segment):
                 break
             gain = detectors.wealth_gain(self.points[start], after)
@@ -188,6 +198,24 @@ class Monitor:
             finding.steps = steps
             return [finding]
         return []
+
+    def _taken(self, action, before) -> Finding | None:
+        """A menu gave its own item away: open it again and see whether the item is back for the next taker."""
+        opened = len(self.trace) - 1
+        while opened > 0 and self.points[opened].players[action.actor].menu is not None:
+            opened -= 1
+        steps, segment = list(self.trace), self.trace[opened:]
+        if any(s.kind in ASSISTED | PRODUCTIVE for s in segment) or len(segment) > 8:
+            return None
+        gain = detectors.wealth_gain(before, self.view)
+        self._quiet(Action.of("close", action.actor))
+        rounds = self.settings.repeats
+        repeats = self._pays([*segment, Action.of("close", action.actor)], rounds) if self.view.alive else 0
+        if repeats < rounds or not gain:
+            return None         # a real container that is empty afterwards, like a chest or a backpack
+        finding = detectors.gain_finding(segment, gain, repeats, rounds, taken=True)
+        finding.steps = steps
+        return finding
 
     def _pays(self, segment, rounds: int) -> int:
         """How many times in a row the segment leaves the players richer."""
@@ -268,7 +296,9 @@ class Explorer:
         if not self.monitor.view.alive:
             raise LabError("SERVER_NOT_READY", "The server was gone before the first action", {"detail": self.monitor.view.detail[-2000:]})
         try:
-            hints_from_runtime(self.target.discover() or {}, self.hints)
+            listed = self.target.discover() or {}
+            hints_from_runtime(listed, self.hints)
+            self.notes += [f"The server could not list its {gap}" for gap in listed.get("unavailable", ())]
         except LabError as error:
             self.notes.append(f"Registered commands could not be listed: {error}")
         self.generator = ActionGenerator(self.hints, self.players, s.seed, self.target.actions)
@@ -377,7 +407,8 @@ class Explorer:
                 return hit is not None
             shorter = steps
             try:
-                result = minimize(steps, reproduces, budget=self.settings.replay_budget)
+                rough = self._rough(steps, reproduces) if len(steps) > 4 else steps
+                result = minimize(rough, reproduces, budget=self.settings.replay_budget)
                 shorter = result["steps"]
                 shorter = self._plainer(shorter, reproduces)
                 finding.reproduced["shortest_proven"] = not result["budget_exhausted"] and self.clock() < deadline
@@ -387,6 +418,17 @@ class Explorer:
         if best is not None:
             finding.title, finding.reasons, finding.evidence, finding.trigger = best.title, best.reasons, best.evidence, best.trigger
         finding.steps = list(steps)
+
+    @staticmethod
+    def _rough(steps, reproduces) -> list[Action]:
+        """Cheap guesses first: one player is usually enough, and strolling or chatting rarely matters."""
+        last = len(steps) - 1
+        for keep in (lambda s: s.actor == steps[last].actor, lambda s: s.kind in ("command", "click", "teleport", "interact", "place"),
+                     lambda s: s.kind == "command"):
+            shorter = [s for i, s in enumerate(steps) if i == last or keep(s)]
+            if len(shorter) < len(steps) and reproduces(shorter):
+                steps, last = shorter, len(shorter) - 1
+        return steps
 
     @staticmethod
     def _plainer(steps, reproduces) -> list[Action]:

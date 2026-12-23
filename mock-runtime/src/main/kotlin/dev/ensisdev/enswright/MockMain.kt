@@ -18,6 +18,7 @@ fun main() {
     val journal = Journal()
     val anchor = MockBukkit.createMockPlugin()
     server.pluginManager.registerEvents(Observer(journal), anchor)
+    val actions = MockActions(server)
     val backend = object : Backend {
         override val name = "mock"
         override fun create(name: String): Player {
@@ -30,6 +31,9 @@ fun main() {
             check(it.isEnabled) { "Plugin failed to enable: ${it.name}" }
         }
         override fun advance(ticks: Int): Any { server.scheduler.performTicks(ticks.toLong()); return mapOf("tick" to server.scheduler.currentTick) }
+        override fun act(player: Player, params: com.google.gson.JsonObject) = actions.run(player, params)
+        override fun tick(): Int = server.scheduler.currentTick.toInt()
+        override fun tickMs(tick: Int, count: Int): Double? = actions.tickMs
         override fun messages(player: Player): Any {
             val messages = mutableListOf<String>()
             repeat(1000) { val message = (player as PlayerMock).nextMessage() ?: return messages; messages.add(message) }

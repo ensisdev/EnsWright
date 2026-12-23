@@ -51,6 +51,7 @@ def main():
         ":jvm-agent:jar",
         ":benchmark:jar",
         ":method-runtime:jar",
+        ":explorer-fixtures:fixtureJars",
         ":bridge-core:test",
     ]
     if args.with_client:
@@ -73,6 +74,11 @@ def main():
     }
     for module, filename in outputs.items():
         shutil.copy2(ROOT / module / "build/libs" / filename, dist / filename)
+
+    laboratory = dist / "explorer-fixtures"
+    laboratory.mkdir(exist_ok=True)
+    for jar in sorted((ROOT / "explorer-fixtures/build/fixtures").glob("*.jar")):
+        shutil.copy2(jar, laboratory / jar.name)
 
     subprocess.run([sys.executable, str(ROOT / "scripts/build_legacy.py"), "--javac", javac], cwd=ROOT, env=env, check=True)
     subprocess.run([sys.executable, str(ROOT / "scripts/build_deep_fixture.py"), "--javac", javac], cwd=ROOT, env=env, check=True)

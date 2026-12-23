@@ -5,6 +5,7 @@ verification/profiler-*/
 verification/portability-ci.json
 verification/hook-libraries-ci/
 .enslab/
+.enswright-cache/
 .enslab-downloads/
 .enslab-game-runs/
 .client-build-cache/

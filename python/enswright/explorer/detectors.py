@@ -209,6 +209,8 @@ def lag(series, baseline: Baseline, trigger: str, cause: str) -> Finding | None:
     worst, last = max(series), series[-1]
     if worst < baseline.slow_ms:
         return None
+    if last < baseline.slow_ms and worst < 3 * baseline.slow_ms:
+        return None         # one hitch, such as a class being loaded, is not worth a line
     tps = min(20.0, 1000.0 / worst)
     finding = Finding("lag", cause, f"Ticks took {worst:.0f} ms (about {tps:.1f} TPS)", trigger=trigger,
                       evidence={"tick_ms": [round(v, 1) for v in series], "idle_tick_ms": round(baseline.tick_ms, 1)})
@@ -246,7 +248,7 @@ def dipped_below(start, middle) -> bool:
         start.balance is not None and middle.balance is not None and middle.balance < start.balance - 1e-6
 
 
-def gain_finding(segment, gain, repeats: int, attempts: int, *, dipped=False, by_itself=False, odd_input=False) -> Finding:
+def gain_finding(segment, gain, repeats: int, attempts: int, *, dipped=False, by_itself=False, odd_input=False, taken=False) -> Finding:
     """`segment` turned nothing into something; it was then repeated on the spot `attempts` times."""
     amount = f"{gain['money']:g} money" if gain["money"] else ", ".join(f"{v} {k}" for k, v in sorted(gain["items"].items())[:4])
     trigger = "time" if by_itself else "loop:" + "+".join(sorted({s.signature for s in segment if s.kind in ("command", "click", "place")})) if dipped else segment[-1].signature
@@ -259,6 +261,8 @@ def gain_finding(segment, gain, repeats: int, attempts: int, *, dipped=False, by
         return finding.because(30, "Waiting paid out as well; salaries and running rewards do this")
     if segment[-1].kind in CONSERVING:
         return finding.because(85, "The reward came from leaving, closing or dropping, not from asking for it")
+    if taken:
+        return finding.because(75, "The menu let its own item be taken out, again after every reopening")
     if odd_input:
         return finding.because(80, "An impossible input was accepted and paid out; an ordinary one was not")
     if dipped:
