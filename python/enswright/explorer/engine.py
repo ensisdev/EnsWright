@@ -290,7 +290,7 @@ class Explorer:
     # ------------------------------------------------------------ search
 
     def run(self) -> dict:
-        s, started = self.settings, self.clock()
+        s = self.settings
         self.monitor = Monitor(self.target, s)
         self.baseline = self.monitor.calibrate()
         if not self.monitor.view.alive:
@@ -305,6 +305,7 @@ class Explorer:
         if self.baseline.tick_ms >= 50:
             self.notes.append(f"The server was already below 20 TPS before any action ({self.baseline.tick_ms:.0f} ms per tick)")
         self.emit("explore.started", {"seed": s.seed, "commands": len(self.hints.commands), "places": len(self.hints.places)})
+        started = self.clock()      # booting and learning the idle state is not search time
         while self.stats["steps"] < s.max_steps and self.clock() - started < s.max_seconds:
             self._episode(started)
         self.stats["search_seconds"] = round(self.clock() - started, 1)

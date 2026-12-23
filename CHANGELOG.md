@@ -8,6 +8,13 @@ sürümleme [SemVer](https://semver.org/) kullanır.
 
 ### Eklendi
 
+- **Sunucu kâşifi:** `enswright explore` — botlar sunucu klasörü, eklenti, mod, datapack ya da Skript üzerinde kendi
+  başına dener; çökme, konsol hatası, kalıcı yavaşlama, kontrolsüz çoğalma, oyuncu zararı ve yoktan eşya/para
+  bulgularını temiz ortamda tekrar edip en kısa adımlara indirir. JSON/HTML rapor, `--replay`, `--known`,
+  `EnsWright.explore(...)`, `expect(...).to_have_no_confirmed_bugs()` ve MCP `enswright_explore_server`.
+  Ayrıntı ve denenmemiş olanlar: [docs/EXPLORER.md](docs/EXPLORER.md).
+- **Bot runtime:** `player.drop`, `player.interact`, `commands.list`, `entities.census`; `player.state` içinde `worldAge`.
+- **Köprü/mock:** `explore.*` işlemleri; `discover`, sunucunun veremediği listeyi `unavailable` altında bildirir.
 - **Gerçek istemci ekran görüntüsü:** `enswright shot` — sunucu + Fabric istemcisini tek komutta başlatır,
   framebuffer PNG ve aşama aşama JSON raporu üretir (boş/siyah kare denetimi dahil).
 - **Python DSL:** `EnsWright.client(...)` / `RealClientContext` (`command`, `chat`, `teleport`, `look`,

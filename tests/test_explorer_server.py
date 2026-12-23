@@ -112,3 +112,35 @@ def test_the_bridge_is_refused_with_a_reason(tmp_path):
     launcher = ServerLauncher(folder(tmp_path), accept_eula=True, bridge_jar=tmp_path / "missing.jar")
     assert launcher.bridge_jar is None and "not found" in launcher.notes[0]
     assert launcher.command[-3:] == ["-jar", "paper-1.21.4.jar", "nogui"]
+
+
+BRIDGE = """
+import http.server, json, os, sys, threading
+class Rpc(http.server.BaseHTTPRequestHandler):
+    def do_POST(self):
+        ask = json.loads(self.rfile.read(int(self.headers['Content-Length'])))
+        good = self.headers['Authorization'] == 'Bearer ' + os.environ['ENSWRIGHT_TOKEN']
+        body = json.dumps({'id': ask['id'], 'ok': good, 'result': {'said': ask['method']}}).encode()
+        self.send_response(200); self.send_header('Content-Length', str(len(body))); self.end_headers(); self.wfile.write(body)
+    def log_message(self, *a): pass
+if sys.argv[1] == 'yes':
+    threading.Thread(target=http.server.HTTPServer(('127.0.0.1', int(os.environ['ENSWRIGHT_PORT'])), Rpc).serve_forever, daemon=True).start()
+print('Done (1s)!', flush=True); sys.stdin.readline()
+"""
+
+
+@pytest.mark.parametrize("answers", ["yes", "no"])
+def test_the_bridge_is_used_when_it_answers_and_given_up_when_it_does_not(tmp_path, answers, monkeypatch):
+    monkeypatch.setattr("enswright.explorer.launch.BRIDGE_SECONDS", 2 if answers == "no" else 15)
+    jar = tmp_path / "bridge.jar"
+    jar.write_bytes(b"x")
+    launcher = ServerLauncher(folder(tmp_path), argv=[sys.executable, "-c", BRIDGE, answers], bridge_jar=jar)
+    server = launcher()
+    try:
+        assert (server.folder / "plugins/000-EnsWright-PaperBridge.jar").is_file()
+        if answers == "yes":
+            assert server.bridge.call("explore.observe") == {"said": "explore.observe"} and not launcher.notes
+        else:
+            assert server.bridge is None and "did not answer" in launcher.notes[0] and launcher.bridge_jar is None
+    finally:
+        server.close()

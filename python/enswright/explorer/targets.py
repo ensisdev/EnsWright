@@ -188,6 +188,8 @@ class ServerTarget:
     def fresh(self, hard=True):
         self._stop()
         self.server = self.launch()
+        for note in getattr(self.launch, "notes", ()):
+            self._note(note)
         self.starts += 1
         self.actions = frozenset(KINDS) if self.server.can_command else frozenset(KINDS) - {"teleport", "die"}
         if self.server.bridge is None:
@@ -304,7 +306,11 @@ class ServerTarget:
         return self.observe()
 
     def observe(self) -> Observation:
-        seen = Observation(errors=split_errors(self.server.new_lines()))
+        lines = self.server.new_lines()
+        if not self.server.alive:
+            self.sleep(0.3)         # the last words of a dying process arrive a moment later
+            lines += self.server.new_lines()
+        seen = Observation(errors=split_errors(lines))
         if self.server.alive and self.server.bridge is not None:
             try:
                 data = self.server.bridge.call("explore.observe")
@@ -316,7 +322,7 @@ class ServerTarget:
             if data is not None:
                 seen.tick, seen.tick_ms, seen.entities, seen.players = data["tick"], data["tickMs"], data["entities"], _players(data["players"])
         if not self.server.alive:
-            return Observation(False, detail="The server process exited\n" + "\n".join(self.server.tail()), errors=seen.errors)
+            return Observation(False, detail="The server process exited\n" + "\n".join(lines[-60:]), errors=seen.errors)
         for name in self.player_names:
             if name not in self.connected:
                 seen.players[name] = PlayerView(online=False, kick=self.kicks.get(name))

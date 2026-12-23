@@ -1,6 +1,7 @@
 """Choosing a backend, the command line, MCP, the Python entry and replays."""
 import json
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import zipfile
@@ -88,3 +89,24 @@ def test_mcp_offers_the_explorer(tmp_path, shop):
                           cwd=tmp_path, timeout=100)
     answers = [json.loads(line) for line in done.stdout.splitlines() if line.startswith("{")]
     assert "EMERALD" in json.dumps(next(a for a in answers if a.get("id") == 2)["result"])
+
+
+BOTS = ROOT / "bot-runtime"
+
+
+@pytest.mark.skipif(not shutil.which("node") or not (BOTS / "node_modules/mineflayer").is_dir(), reason="run npm ci in bot-runtime first")
+def test_a_server_folder_is_copied_started_and_explored(tmp_path, monkeypatch):
+    """The whole path over the real protocol, with a fixture server instead of Minecraft."""
+    monkeypatch.setattr("enswright.explorer.launch.BRIDGE_SECONDS", 2)
+    folder = tmp_path / "mine"
+    folder.mkdir()
+    (folder / "server.properties").write_text("server-port=25565\n")
+    (folder / "bukkit.yml").write_text("settings:\n")
+    before = {p.name: p.read_bytes() for p in folder.iterdir()}
+    report = run(folder, tmp_path / "out", version="1.16.5", start=["node", str(ROOT / "tests/fixtures/protocol_server.mjs"), "{port}", str(BOTS)],
+                 settings={"max_steps": 30, "max_seconds": 25, "verify_seconds": 25, "confirmations": 1, "replay_budget": 3, "settle_ticks": 100})
+    crashes = [f for f in report["findings"] if f["kind"] == "crash"]
+    assert len(crashes) == 1 and crashes[0]["steps_text"][-1].endswith("/halt"), report["findings"]
+    assert report["coverage"]["commands_known"] == 4
+    assert any(n.startswith("The bridge is not used") for n in report["notes"])
+    assert {p.name: p.read_bytes() for p in folder.iterdir()} == before

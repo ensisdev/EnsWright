@@ -38,7 +38,8 @@ ortamda tekrar etsin, en kısa adımlara indirsin ve kanıtıyla raporlasın.
 | 6 | Yenilik güdümlü arama, tekrar, küçültme | `explorer/engine.py` |
 | 7 | JSON/HTML rapor, tekrar dosyası | `explorer/report.py` |
 | 8 | Datapack simülatörü | `explorer/datapack.py` |
-| 9 | CLI, Python DSL, MCP, belge | `cli.py`, `api.py`, `mcp.py`, `docs/EXPLORER.md` |
+| 9 | Sunucuyu her seferinde temiz kopyadan başlatma | `explorer/launch.py` |
+| 10 | Ortak giriş, CLI, Python DSL, MCP, belge | `explorer/run.py`, `cli.py`, `api.py`, `mcp.py`, `docs/EXPLORER.md` |
 
 ## Ölçüm
 

@@ -13,6 +13,7 @@ from .workspace import _set_properties, inspect_server
 
 BUKKIT = {"paper", "purpur", "folia", "pufferfish", "leaf", "spigot", "craftbukkit"}
 READY = re.compile(r"Done \(|Done!|For help, type")
+BRIDGE_SECONDS = 15
 SKIP = {"logs", "crash-reports", "session.lock"}
 
 
@@ -26,6 +27,7 @@ class RunningServer:
     def __init__(self, argv, folder, port, *, bridge=None, can_command=True, ready=READY, timeout=300, stop="stop"):
         self.folder, self.port, self.can_command, self.stop_word = Path(folder), port, can_command, stop
         self.log_file, self.offset, self.bridge = self.folder / "enswright-console.log", 0, None
+        self.bridge_error = ""
         env = dict(os.environ)
         if bridge:
             env.update(ENSWRIGHT_PORT=str(bridge[0]), ENSWRIGHT_TOKEN=bridge[1])
@@ -36,14 +38,23 @@ class RunningServer:
         try:
             self._wait(ready, timeout)
             if bridge:
-                transport = HttpTransport(*bridge)
-                transport.wait_ready(self.owned.process, 30)
-                self.bridge = Session(self.folder / "enswright-bridge", "paper", transport)
+                self._connect(bridge)
         except LabError as error:
             tail = self.tail()
             self.close()
             raise LabError("SERVER_START_FAILED", str(error), {"log": tail}) from error
         self.boot_log = self.new_lines()
+
+    def _connect(self, bridge):
+        transport = HttpTransport(*bridge)
+        try:
+            transport.wait_ready(self.owned.process, BRIDGE_SECONDS)
+        except LabError as error:
+            if not self.alive:
+                raise
+            self.bridge_error = str(error)
+            return
+        self.bridge = Session(self.folder / "enswright-bridge", "paper", transport)
 
     def _wait(self, ready, timeout):
         deadline = time.monotonic() + timeout
@@ -96,7 +107,7 @@ class RunningServer:
 class ServerLauncher:
     """Calling it gives a fresh server. `workspace` is the pristine copy and is never started itself."""
 
-    def __init__(self, workspace, *, accept_eula=False, java="java", memory="2G", bridge_jar=None, argv=None, jvm_args=(), ready_timeout=300, ready=None):
+    def __init__(self, workspace, *, accept_eula=False, java="java", memory="2G", bridge_jar=None, argv=None, jvm_args=(), ready_timeout=300, ready=None, version=None):
         self.workspace = Path(workspace).resolve()
         self.info = inspect_server(self.workspace)
         if not accept_eula and argv is None:
@@ -105,7 +116,7 @@ class ServerLauncher:
             raise ValueError("memory must be a JVM size such as 2G")
         self.accept_eula, self.java, self.memory, self.jvm_args = accept_eula, java, memory, tuple(jvm_args)
         self.argv, self.ready_timeout, self.ready = argv, ready_timeout, re.compile(ready) if ready else READY
-        self.version, self.family = self.info["version"], self.info["family"]
+        self.version, self.family = version or self.info["version"], self.info["family"]
         self.notes: list[str] = []
         self.bridge_jar = self._usable_bridge(bridge_jar)
         self.run_folder = self.workspace.with_name(self.workspace.name + "-run")
@@ -164,7 +175,11 @@ class ServerLauncher:
             shutil.copy2(self.bridge_jar, self.run_folder / "plugins" / "000-EnsWright-PaperBridge.jar")
             bridge = (unused_port(), secrets.token_urlsafe(32))
         argv = [a.replace("{port}", str(port)) for a in self.command]
-        return RunningServer(argv, self.run_folder, port, bridge=bridge, ready=self.ready, timeout=self.ready_timeout)
+        server = RunningServer(argv, self.run_folder, port, bridge=bridge, ready=self.ready, timeout=self.ready_timeout)
+        if server.bridge_error:
+            self.bridge_jar = None      # do not wait for it again on every start
+            self.notes.append(f"The bridge is not used: it was installed but did not answer ({server.bridge_error})")
+        return server
 
     def discard(self) -> None:
         shutil.rmtree(self.run_folder, ignore_errors=True)

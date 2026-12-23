@@ -140,14 +140,13 @@ def open_target(paths, output, *, backend="auto", accept_eula=False, family="pap
         workspace = _built_server(content, output, family, version, cache, _java(version, family, cache, java), memory)
     info = inspect_server(workspace)
     version = version or info["version"]
-    launcher = ServerLauncher(workspace, accept_eula=accept_eula, java=_java(version, info["family"], cache, java), memory=memory, argv=start, ready_timeout=boot_timeout,
+    launcher = ServerLauncher(workspace, accept_eula=accept_eula, java=_java(version, info["family"], cache, java), memory=memory, argv=start, ready_timeout=boot_timeout, version=version,
                               bridge_jar=None if bridge in (None, "none") else default_dist_jar("EnsWright-PaperBridge.jar") if bridge == "auto" else bridge)
     driver = Path(bots) if bots else PROJECT_ROOT / "bot-runtime" / "index.mjs"
     if not (driver.parent / "node_modules").is_dir():
         raise LabError("BOTS_MISSING", f"The bot runtime is not installed; run `npm ci` in {driver.parent}")
     lab = Lab(output / "lab")
     target = ServerTarget(launcher, lambda: lab.bots(driver), version=version, players=players, balance_command=balance_command)
-    target.notes += launcher.notes
     return target, collect_hints(workspace), notes
 
 

@@ -81,7 +81,11 @@ enswright audit dist/EnsWright-Reference.jar --out .enswright/demo-audit
 enswright smoke dist/EnsWright-Reference.jar --family paper --version 1.21.4 --fast --accept-eula
 enswright matrix dist/EnsWright-Reference.jar --targets paper:1.8.8,paper:1.21.4,folia:1.21.4 --fast --accept-eula
 
-# 6. Yerel web panelini aç (http://127.0.0.1:4173)
+# 6. Botlar kendi başına dolaşıp tuhaf durumları arasın (docs/EXPLORER.md)
+enswright explore MyPlugin.jar
+enswright explore ./sunucum --accept-eula --minutes 30
+
+# 7. Yerel web panelini aç (http://127.0.0.1:4173)
 enswright ui --port 4173
 ```
 
