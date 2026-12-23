@@ -44,6 +44,7 @@ def serve(root, java):
         ("enswright_spark", "Read a local canonical spark JSON or binary/gzip sparkprofile and rank sampled hotspots", {"path": {"type": "string"}, "package_prefix": {"type": "string"}}, ["path"]),
         ("enswright_provision", "Resolve version-pinned server artifacts (Paper family, proxies, Vanilla, Fabric, Forge, NeoForge, Quilt, hybrids, Sponge) or prepare a Fabric client; runtime prepare/start is in enswright_profiler", {"kind": {"enum": ["forge", "neoforge", "quilt", "pufferfish", "mohist", "arclight", "spongevanilla", "paper", "purpur", "leaf", "folia", "velocity", "bungeecord", "spigot", "craftbukkit", "bukkit", "waterfall", "vanilla", "fabric", "client"]}, "options": {"type": "object"}}, ["kind", "options"]),
         ("enswright_explore", "Explore occupied menu slots in fresh mock sessions with explicit limits", {"runtime_jar": {"type": "string"}, "plugins": {"type": "array"}, "commands": {"type": "array"}, "max_states": {"type": "integer"}}, ["runtime_jar", "plugins", "commands"]),
+        ("enswright_explore_server", "Let bots try commands, menus, items and places on a whole server folder (copied, never changed), plugin or mod JARs, data packs or Skript scripts; report crashes, console errors, lag, runaway growth, player harm and wealth from nothing with the shortest repeatable steps. Without accept_eula only the mock (plugins) and data pack model run. An empty list is not proof of a bug-free server", {"paths": {"type": "array", "items": {"type": "string"}}, "output": {"type": "string"}, "accept_eula": {"type": "boolean"}, "backend": {"enum": ["auto", "mock", "datapack", "server"]}, "family": {"type": "string"}, "version": {"type": "string"}, "known": {"type": "string"}, "replay": {"type": "string"}, "settings": {"type": "object"}, "options": {"type": "object"}}, ["paths"]),
         ("enswright_visual", "Compare PNG screenshots with explicit masks and thresholds (Pillow optional extra)", {"expected": {"type": "string"}, "actual": {"type": "string"}, "options": {"type": "object"}}, ["expected", "actual"]),
         ("enswright_http_fixture", "Start a local HTTP dependency fixture with delays, status failures and disconnects; owned until MCP exits", {"responses": {"type": "array", "items": {"type": "object"}}}, ["responses"]),
         ("enswright_lint", "Static checks for a plugin/mod JAR, data or resource pack, Skript script, .mcfunction, YAML or JSON against an optional target version and server family", {"path": {"type": "string"}, "version": {"type": "string"}, "family": {"type": "string"}, "cache": {"type": "string"}}, ["path"]),
@@ -147,6 +148,11 @@ def serve(root, java):
                         elif name == "enswright_explore":
                             from .explore import explore_menus
                             value = explore_menus(lambda: lab.mock(args["runtime_jar"], args["plugins"]), "EnsWrightExplorer", args["commands"], max_states=args.get("max_states", 20))
+                        elif name == "enswright_explore_server":
+                            from .explorer.run import run as run_explorer
+                            where = {k: args[k] for k in ("accept_eula", "backend", "family", "version") if k in args}
+                            value = run_explorer(args["paths"], args.get("output"), known=args.get("known"), replay=args.get("replay"),
+                                                 settings=args.get("settings"), **where, **args.get("options", {}))
                         elif name == "enswright_visual":
                             from .visual import compare_images
                             value = compare_images(args["expected"], args["actual"], **args.get("options", {}))

@@ -101,7 +101,10 @@ class ActionGenerator:
             self.queue.append((name,))
         for name, entry in self.hints.commands.items():
             self.queue.extend((name, word) for word in entry["words"][:60])
-        self.shapes: list[tuple] = [(name, shape) for name, entry in self.hints.commands.items() for shape in entry.get("shapes", ())]
+        self.shapes: list[tuple] = []
+        for name, entry in self.hints.commands.items():
+            for shape in entry.get("shapes", ()):
+                self.learn(name, shape)
         # Without help text, the two most common argument orders are still worth one look each.
         for name, entry in self.hints.commands.items():
             for word in ((), *((w,) for w in entry["words"][:12])):

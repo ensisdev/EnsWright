@@ -66,6 +66,13 @@ class Expectation:
             raise AssertionError(f"Slot {slot} name expected to contain {name!r}, got {match.get('name')!r}")
         return self
 
+    def to_have_no_confirmed_bugs(self):
+        """For an exploration report. Passing means nothing was found within that budget, not that nothing exists."""
+        bugs = [f for f in self.actual["findings"] if f["tier"] == "bug" and f["status"] == "confirmed"]
+        if bugs:
+            raise AssertionError("The explorer confirmed problems:\n" + "\n".join(f"- {f['title']}: " + " -> ".join(f["steps_text"]) for f in bugs))
+        return self
+
     def to_be_truthy(self):
         if not self.actual:
             raise AssertionError(f"Expected truthy value, got {self.actual!r}")
@@ -356,6 +363,12 @@ class RealClientContext:
 
 class EnsWright:
     """High-level Playwright-style entry points for Minecraft testing, previewing, and auditing."""
+
+    @staticmethod
+    def explore(paths, output=None, **options) -> dict:
+        """Let bots search a server folder, plugin, mod, data pack or script; see `explorer.run.run` for the options."""
+        from .explorer.run import run
+        return run(paths, output, **options)
 
     @staticmethod
     @contextmanager

@@ -275,8 +275,7 @@ def hints_from_datapack(path: Path, hints: Hints) -> None:
         if len(parts) < 4 or parts[0] != "data":
             continue
         if name.endswith(".mcfunction") and parts[2] in ("function", "functions"):
-            ident = f"{parts[1]}:{'/'.join(parts[3:])[:-len('.mcfunction')]}"
-            hints.command("function", path.name, [ident])
+            # /function needs operator rights, so players only get the triggers.
             for line in (read() or b"").decode("utf-8", errors="replace").splitlines():
                 for objective in re.findall(r"scoreboard objectives add (\S+) trigger", line):
                     hints.command("trigger", path.name, [objective])

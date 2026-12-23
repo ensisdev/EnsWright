@@ -34,6 +34,9 @@ def guide_payload() -> dict:
             "warm_server": "enswright server start --family paper --version 1.21.4 --plugin MyPlugin.jar --accept-eula",
             "protocol_bot": "enswright bot command --port 25565 --player Bot1 --command 'shop'",
             "fuzz_plugin": "enswright fuzz MyPlugin.jar --gui-command shop --out .enswright/fuzz.json",
+            "explore_plugin": "enswright explore MyPlugin.jar --output .enswright/explore1",
+            "explore_whole_server": "enswright explore ./my-server --accept-eula --minutes 30 --output .enswright/explore2",
+            "explore_replay": "enswright explore MyPlugin.jar --replay .enswright/explore1/replays/gain-0123.json",
             "init_tests": "enswright init MyPlugin.jar --out-dir tests",
             "init_ci": "enswright ci-init",
             "dev_watch": "enswright dev tests/test_plugin.py --watch src",
@@ -59,7 +62,7 @@ def guide_payload() -> dict:
             "enswright_profiler", "enswright_deep", "enswright_workbench", "enswright_profiles",
             "enswright_model", "enswright_bisect", "enswright_soak", "enswright_visual_matrix",
             "enswright_gate", "enswright_scenario", "enswright_fuzz", "enswright_experiment",
-            "enswright_mutations", "enswright_spark", "enswright_provision", "enswright_explore",
+            "enswright_mutations", "enswright_spark", "enswright_provision", "enswright_explore", "enswright_explore_server",
             "enswright_visual", "enswright_http_fixture", "enswright_java",
         ],
     }
@@ -363,6 +366,27 @@ def main(argv: list[str] | None = None):
         item = commands.add_parser(name)
         item.add_argument("plan")
         item.add_argument("--output", required=True)
+    ex = commands.add_parser("explore", help="Let bots try things on a whole server, plugin, mod, data pack or script and report what looks wrong")
+    ex.add_argument("content", nargs="+", help="A server folder (it is copied, never changed), or plugin/mod JARs, data packs and .sk scripts")
+    ex.add_argument("--output", help="Empty folder for the report, the copy and the replays")
+    ex.add_argument("--backend", choices=["auto", "mock", "datapack", "server"], default="auto")
+    ex.add_argument("--accept-eula", action="store_true", help="You accept Minecraft's EULA; needed to start a real server")
+    ex.add_argument("--family", default="paper", help="Server software for loose content")
+    ex.add_argument("--server-version", help="Minecraft version (default: detected from the folder, else 1.21.4)")
+    ex.add_argument("--start", nargs=argparse.REMAINDER, help="Last option: your own start command; {port} is replaced")
+    ex.add_argument("--allow-external", action="store_true", help="Run although settings point to a database or service outside the copy")
+    ex.add_argument("--exclude-plugin", action="append", default=[])
+    ex.add_argument("--bridge", default="auto", help="Bridge JAR, 'auto' or 'none'")
+    ex.add_argument("--balance-command", help="Command that prints a player's money, for servers without the bridge or Vault")
+    ex.add_argument("--known", help="JSON file with events that are meant to happen")
+    ex.add_argument("--replay", help="Repeat the steps of one saved finding instead of searching")
+    ex.add_argument("--seed", type=int, default=1)
+    ex.add_argument("--steps", type=int, default=600)
+    ex.add_argument("--minutes", type=float, default=5, help="Time limit for the search")
+    ex.add_argument("--verify-minutes", type=float, default=5, help="Time limit for repeating and shortening")
+    ex.add_argument("--cache"); ex.add_argument("--java"); ex.add_argument("--memory", default="2G")
+    ex.add_argument("--json", action="store_true", help="Print the whole report as JSON")
+
     spark = commands.add_parser("spark", help="Analyze spark profile")
     spark.add_argument("profile")
     spark.add_argument("--package-prefix")
@@ -705,6 +729,20 @@ def main(argv: list[str] | None = None):
         elif args.command == "gate":
             from .performance import performance_gate
             result = performance_gate(args.before, args.after, args.max_regression)
+        elif args.command == "explore":
+            from .explorer.run import run as run_explorer, summary
+            result = run_explorer(
+                args.content, args.output, known=args.known, replay=args.replay,
+                on_event=lambda kind, data: print(f"  found: {data['title']}", file=sys.stderr) if kind == "explore.finding" and data["score"] >= 35 else None,
+                settings={"seed": args.seed, "max_steps": args.steps, "max_seconds": args.minutes * 60, "verify_seconds": args.verify_minutes * 60},
+                backend=args.backend, accept_eula=args.accept_eula, family=args.family, version=args.server_version, start=args.start,
+                allow_external=args.allow_external, exclude_plugins=args.exclude_plugin, bridge=args.bridge, balance_command=args.balance_command,
+                cache=args.cache, java=args.java, memory=args.memory,
+            )
+            print(json.dumps(result, ensure_ascii=False, indent=2, default=str) if args.json else summary(result))
+            if result.get("happened_again") or result.get("summary", {}).get("bugs"):
+                sys.exit(1)
+            return
         elif args.command == "spark":
             from .spark import read_profile, analyze
             result = analyze(read_profile(args.profile), args.package_prefix)

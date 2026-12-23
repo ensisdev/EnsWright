@@ -159,7 +159,7 @@ def test_hints_from_datapack_skript_and_mod(tmp_path):
     mod = tmp_path / "m.jar"
     jar(mod, {"fabric.mod.json": '{"id":"m"}', "assets/m/lang/en_us.json": '{"item.m.ruby":"Ruby","block.m.ore":"Ore","entity.m.golem":"G"}'})
     hints = collect_hints(datapacks=[pack], scripts=[script], mods=[mod])
-    assert hints.commands["function"]["words"] == ["boss:start"] and hints.commands["trigger"]["words"] == ["menu"]
+    assert "function" not in hints.commands and hints.commands["trigger"]["words"] == ["menu"]
     assert hints.commands["heal"]["shapes"] == [("@player", "@number")]
     assert {(p["x"], p["z"]) for p in hints.places} == {(100.0, -200.0), (5.0, 7.0)}
     assert "WITHER" in hints.entities and {"m:ruby", "m:ore"} <= set(hints.materials) and 100 in hints.ticks and hints.actions["break"]
