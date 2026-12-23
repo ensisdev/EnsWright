@@ -132,6 +132,11 @@ adım sayısına sınır koyun. Gerçek sunucuda zamanlama değiştiği için so
 
 Bu örnekleri ve kuralları aynı kişi yazdı; tanınmayan bir eklentide başarı oranı **daha düşük olacaktır**.
 
+Bağımsız bir sınama: projenin daha eski `EnsWright-Reference-Faulty.jar` eklentisindeki **çift ücret** hatası
+**bulunamadı**. Doğru fiyat hiçbir yerde yazmadığı için genel bir kural bunu bilemez. Aynı eklentinin hatasız
+hâlinde de menüden alınan kılıç "gözden geçirin" (45 puan) olarak listelendi; çünkü eklenti parayı kendi içinde
+tutuyor ve kâşif ödemeyi göremiyor. Fiyat, oran, süre gibi **iş kuralları** için senaryo testi yazın.
+
 ## Denenmemiş olanlar
 
 - Gerçek Minecraft sunucusunda (Paper, Fabric, Forge, Skript) keşif **henüz çalıştırılmadı**. Sunucu yolu,
