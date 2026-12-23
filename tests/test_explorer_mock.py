@@ -39,6 +39,9 @@ def test_a_held_item_survives_closing_the_menu(tmp_path):
         assert result["taken"]
         target.perform(Action.of("close", "Alex"))
         assert target.observe().players["Alex"].items == {"NETHERITE_INGOT": 1}
+        assert target.perform(Action.of("drop", "Alex", all=True))["ok"]
+        seen = target.observe()
+        assert seen.players["Alex"].items == {} and seen.entities.get("ITEM") == 1 and not target.errors and len(target.notes) == 1
         assert target.discover()["commands"]
     finally:
         target.close()

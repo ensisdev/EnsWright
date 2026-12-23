@@ -11,6 +11,7 @@ import org.bukkit.event.inventory.InventoryAction
 import org.bukkit.event.inventory.InventoryClickEvent
 import org.bukkit.event.inventory.InventoryType
 import org.bukkit.event.player.PlayerCommandPreprocessEvent
+import org.bukkit.event.player.PlayerDropItemEvent
 import org.bukkit.event.player.PlayerInteractEvent
 import org.bukkit.block.BlockFace
 import org.bukkit.inventory.EquipmentSlot
@@ -93,7 +94,16 @@ class MockActions(private val server: ServerMock) {
                 "drop" -> {
                     val slot = mock.inventory.contents.indexOfFirst { it != null && !it.type.isAir }
                     ok = slot >= 0
-                    if (ok) mock.dropItem(slot, if (params.get("all")?.asBoolean == true) mock.inventory.getItem(slot)!!.amount else 1, false, null)
+                    if (ok) {
+                        // MockBukkit has no dropItem, so the event and the item on the ground are made here.
+                        val stack = mock.inventory.getItem(slot)!!
+                        val count = if (params.get("all")?.asBoolean == true) stack.amount else 1
+                        val entity = mock.world.dropItem(mock.location, stack.clone().apply { amount = count })
+                        val event = PlayerDropItemEvent(mock, entity)
+                        server.pluginManager.callEvent(event)
+                        ok = !event.isCancelled
+                        if (ok) mock.inventory.setItem(slot, stack.clone().apply { amount = stack.amount - count }.takeIf { it.amount > 0 }) else entity.remove()
+                    }
                 }
                 "attack" -> {
                     val target = mock.world.entities.filterIsInstance<LivingEntity>().filter { it != mock }
