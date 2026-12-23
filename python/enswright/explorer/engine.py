@@ -445,6 +445,7 @@ class Explorer:
     # ------------------------------------------------------------ result
 
     def report(self) -> dict:
+        self.notes += [n for n in getattr(self.target, "notes", ()) if n not in self.notes]
         ordered = sorted(self.findings.values(), key=lambda f: (-f.score, f.kind, f.subject))
         tried = self.stats["commands_tried"]
         groups = {"findings": [f for f in ordered if not f.known and f.tier != "info"], "known_events": [f for f in ordered if f.known],

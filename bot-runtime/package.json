@@ -10,13 +10,14 @@
   "files": [
     "index.mjs",
     "click.mjs",
+    "commands.mjs",
     "components.mjs",
     "protocol.mjs",
     "sign.mjs",
     "README.md"
   ],
   "scripts": {
-    "test": "node --test test-components.mjs test-sign.mjs"
+    "test": "node --test test-commands.mjs test-components.mjs test-sign.mjs"
   },
   "keywords": [
     "minecraft",

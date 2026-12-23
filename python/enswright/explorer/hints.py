@@ -384,3 +384,5 @@ def hints_from_runtime(discovery: dict, hints: Hints) -> None:
         if ":" in name or str(command.get("class", "")).startswith(("org.bukkit.command.defaults", "io.papermc.paper.command")):
             continue
         hints.command(name, command.get("description") or "runtime", command.get("suggestions", ()), command.get("permission"))
+        for shape in command.get("shapes", ()):
+            hints.usage(f"/{name} {shape}")

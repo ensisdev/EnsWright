@@ -180,6 +180,7 @@ class ServerTarget:
         self.launch, self.make_bots, self.version, self.player_names, self.sleep = launch, bots, version, list(players), sleep
         self.balance_command, self.balance_pattern = balance_command, re.compile(balance_pattern)
         self.server = self.bots = None
+        self.clock_useless = False
         self.starts, self.notes, self.actions = 0, ["Bots reach far places by teleport; how a player gets there was not tested"], frozenset(KINDS) - {"teleport", "die"}
 
     # ------------------------------------------------------------ life cycle
@@ -190,13 +191,13 @@ class ServerTarget:
         self.starts += 1
         self.actions = frozenset(KINDS) if self.server.can_command else frozenset(KINDS) - {"teleport", "die"}
         if self.server.bridge is None:
-            self._note("No bridge on this server: entities are counted within 64 blocks of the bots, tick time is estimated from the world "
+            self._note("No bridge on this server: only entities the bots can see are counted, tick time is estimated from the world "
                        "clock, and operator rights are not visible")
-        self.bots, self.connected, self.kicks, self.after, self.journal = self.make_bots(), set(), {}, 0, 0
+        self.bots, self.connected, self.kicks = self.make_bots(), set(), {}
         for name in self.player_names:
             self._join(name)
-        self.clock = {}
-        self.taken = False
+        self.quiet = True       # nobody has acted yet
+        self.clock, self.began = {}, time.monotonic()
         self.sleep(1)
         return self.observe()
 
@@ -245,6 +246,7 @@ class ServerTarget:
             return {"ok": False}
         if actor not in self.connected and action.kind not in ("wait", "relog"):
             return {"ok": False, "error": "player is offline"}
+        self.quiet = self.quiet and action.kind == "wait"
         try:
             if action.kind == "wait":
                 self.sleep(action.get("ticks") / 20)
@@ -347,22 +349,26 @@ class ServerTarget:
         seen.players[name] = PlayerView(True, (state["health"] or 0) <= 0, state["health"], False, str(state.get("gameMode") or "").upper() or None, items, None,
                                         menu, (at.get("x"), at.get("y"), at.get("z")))
         known = seen.__dict__.setdefault("_ids", set())
-        for entity in self.bots.call("entities.nearby", player=name, radius=64):
-            if entity["id"] not in known and entity["type"] != "player":
-                known.add(entity["id"])
-                kind = str(entity["name"]).upper()
-                seen.entities[kind] = seen.entities.get(kind, 0) + 1
+        for ident, kind in self.bots.call("entities.census", player=name):
+            if ident not in known:
+                known.add(ident)
+                seen.entities[kind.upper()] = seen.entities.get(kind.upper(), 0) + 1
         age, now = state.get("worldAge"), time.monotonic()
-        if age is not None:
+        # Not every server sends its clock often, so waiting is counted in real time.
+        seen.tick = int((now - self.began) * 20)
+        if age is not None and not self.clock_useless:
             old_age, old_time = self.clock.get(name, (None, None))
             # The clock packet comes once a second, so shorter spans would only measure its jitter.
             if old_age is None or age < old_age:
                 self.clock[name] = (age, now)
             elif now - old_time >= 3:
                 busy = (now - old_time) * 1000 / max(1, age - old_age)
+                if busy > 1000 and self.quiet:
+                    self.clock_useless = True
+                    self._note("This server does not send a usable world clock, so slow ticks cannot be seen without the bridge")
+                    return
                 seen.tick_ms = max(seen.tick_ms or 0.0, 0.0 if busy < 60 else busy)
                 self.clock[name] = (age, now)
-            seen.tick = max(seen.tick, age)
 
     def _ask_balance(self, seen):
         for name in list(self.connected):
@@ -387,4 +393,4 @@ class ServerTarget:
                     command["suggestions"] = []
             return found
         names = self.bots.call("commands.list", player=self.player_names[0])
-        return {"commands": [{"name": n["name"], "suggestions": n["words"]} for n in names]}
+        return {"commands": [{"name": n["name"], "suggestions": n["words"], "shapes": n["shapes"]} for n in names]}

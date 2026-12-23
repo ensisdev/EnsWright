@@ -3,6 +3,7 @@ import {clickWithConfirmation} from './click.mjs';
 import {componentText as text} from './components.mjs';
 import {simplifyNbt, signLines, positionKey} from './sign.mjs';
 import {registerChannelName} from './protocol.mjs';
+import {listCommands} from './commands.mjs';
 import vec3 from 'vec3';
 
 const FACES = {up: [0, 1, 0], down: [0, -1, 0], north: [0, 0, -1], south: [0, 0, 1], east: [1, 0, 0], west: [-1, 0, 0]};
@@ -69,7 +70,7 @@ async function createBot(p) {
     options.fakeHost = p.virtualHost;
   }
   const bot = mineflayer.createBot(options);
-  const entry = {bot, messages: [], connected: false, kick: null, signs: new Map(), signEditor: null, resourcePack: null}; bots.set(p.name, entry);
+  const entry = {bot, messages: [], connected: false, kick: null, signs: new Map(), signEditor: null, resourcePack: null, commandTree: null}; bots.set(p.name, entry);
   // Raw packets: mineflayer's resourcePack event changes argument order between protocol versions.
   for (const packet of ['resource_pack_send', 'add_resource_pack']) {
     bot._client.on(packet, data => {
@@ -78,6 +79,7 @@ async function createBot(p) {
       record('resourcepack.offer', {player: p.name, ...entry.resourcePack});
     });
   }
+  bot._client.on('declare_commands', packet => { entry.commandTree = packet; });
   bot.on('messagestr', text => { if (entry.messages.length === 1000) entry.messages.shift(); entry.messages.push(text); record('message', {player: p.name, text}); });
   bot.on('windowOpen', () => record('inventory.open', {player: p.name, inventory: snapshot(entry)}));
   bot.on('windowClose', () => record('inventory.close', {player: p.name}));
@@ -116,7 +118,7 @@ async function handle(method, p) {
     case 'capabilities': return {backend: 'bot', supportedVersions: mcProtocol.supportedVersions || [], operations: ['capabilities', 'scenario.begin', 'bot.create', 'bot.createMany', 'bot.disconnect',
       'bot.registerChannels', 'player.list', 'player.command', 'player.messages', 'player.state', 'inventory.snapshot', 'inventory.click', 'inventory.close',
       'player.look', 'player.move', 'player.chat', 'player.dig', 'player.place', 'player.equip', 'player.useItem', 'player.attack',
-      'player.respawn', 'world.block', 'entities.nearby', 'resourcepack.state', 'resourcepack.respond', 'sign.state', 'sign.respond', 'events', 'report'],
+      'player.respawn', 'player.drop', 'player.interact', 'commands.list', 'world.block', 'entities.nearby', 'entities.census', 'resourcepack.state', 'resourcepack.respond', 'sign.state', 'sign.respond', 'events', 'report'],
       limits: ['No visual rendering or resource-pack fidelity', 'Local lab connections only',
         'brand/channels emulate client declarations only; no Forge/Fabric mod-list handshake',
         'sign.respond renders components from a caller-supplied translation table, not a real client language']};
@@ -139,6 +141,12 @@ async function handle(method, p) {
       if (!(radius > 0 && radius <= 64)) throw new Error('radius must be 1..64');
       return Object.values(e.bot.entities).filter(en => en !== e.bot.entity && en.position.distanceTo(e.bot.entity.position) <= radius)
         .map(en => describeEntity(e.bot, en)).sort((a, b) => a.distance - b.distance).slice(0, 200);
+    }
+    case 'entities.census': {
+      // Every loaded entity in a few bytes each; entities.nearby stops at 200, which would hide a runaway.
+      const e = get(p);
+      return Object.values(e.bot.entities).filter(en => en !== e.bot.entity && en.type !== 'player')
+        .slice(0, 20000).map(en => [en.id, en.name || 'unknown']);
     }
     case 'player.dig': {
       const e = get(p), block = e.bot.blockAt(position(p));
@@ -184,6 +192,22 @@ async function handle(method, p) {
       return {sent: true};
     }
     case 'player.respawn': { get(p).bot.respawn(); return {requested: true}; }
+    case 'player.drop': {
+      const e = get(p), item = e.bot.heldItem || e.bot.inventory.items()[0];
+      if (!item) throw new Error('Nothing to drop');
+      const count = p.all === true ? item.count : 1;
+      if (p.all === true) await e.bot.tossStack(item); else await e.bot.toss(item.type, null, 1);
+      record('player.drop', {player: p.player, item: item.name, count});
+      return {dropped: item.name, count};
+    }
+    case 'player.interact': {
+      const e = get(p), block = e.bot.blockAt(position(p));
+      if (!block) throw new Error('That block is not loaded');
+      if (block.name === 'air') e.bot.activateItem(); else await e.bot.activateBlock(block);
+      record('player.interact', {player: p.player, block: block.name, item: e.bot.heldItem?.name || null});
+      return {block: block.name, item: e.bot.heldItem?.name || null};
+    }
+    case 'commands.list': return listCommands(get(p).commandTree);
     case 'resourcepack.state': return get(p).resourcePack;
     case 'resourcepack.respond': {
       const e = get(p);
@@ -220,7 +244,8 @@ async function handle(method, p) {
     case 'player.command': get(p).bot.chat('/' + p.command.replace(/^\//, '')); return {sent: true};
     case 'player.messages': { const e = get(p); const messages = e.messages; e.messages = []; return messages; }
     case 'player.state': { const e = get(p); return {connected: e.connected, health: e.bot.health, food: e.bot.food,
-      position: e.bot.entity?.position, gameMode: e.bot.game?.gameMode, kick: e.kick ? {reason: e.kick.reason} : null, signEditorOpen: e.signEditor != null}; }
+      position: e.bot.entity?.position, gameMode: e.bot.game?.gameMode, kick: e.kick ? {reason: e.kick.reason} : null, signEditorOpen: e.signEditor != null,
+      worldAge: e.bot.time?.age ?? null}; }
     case 'inventory.snapshot': return snapshot(get(p));
     case 'inventory.click': {
       const e = get(p), modes = {PICKUP: 0, QUICK_MOVE: 1, SWAP: 2, CLONE: 3, THROW: 4, QUICK_CRAFT: 5, PICKUP_ALL: 6};
