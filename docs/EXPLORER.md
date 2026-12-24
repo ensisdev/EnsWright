@@ -123,14 +123,15 @@ adım sayısına sınır koyun. Gerçek sunucuda zamanlama değiştiği için so
 | Örnek eklenti | Beklenen | Sonuç |
 |---|---|---|
 | BrokenAltar (uzak bir sunakta çoğalan yarasalar) | sorun | 5/5 |
-| RefundTrade (iptal edilen takasta çift iade) | sorun | 5/5 |
+| RefundTrade (takas sırasında çıkınca karşılıksız iade) | sorun | 4/5 (16 tohumda 15) |
 | OpenBank (eksi tutarda havale) | sorun | 5/5 |
 | LeakyMenu (menüden alınabilen simge, hata veren düğme) | sorun | 5/5 |
 | HeavyScan (her tick'i tıkayan görev) | sorun | 5/5 |
 | MobInvasion (kendi kendine biten istila) | sorun değil | 5/5 |
 | FairMarket (dürüst market, bekleme süreli ödül) | sorun değil | 5/5 |
 
-Bu örnekleri ve kuralları aynı kişi yazdı; tanınmayan bir eklentide başarı oranı **daha düşük olacaktır**.
+Kaçırılan tohum, 400 adımda hatayı hiç bulamadı: önemli sunucularda birkaç farklı `--seed` ve daha çok
+`--steps` kullanın. Bu örnekleri ve kuralları aynı kişi yazdı; tanınmayan bir eklentide başarı oranı **daha düşük olacaktır**.
 
 Bağımsız bir sınama: projenin daha eski `EnsWright-Reference-Faulty.jar` eklentisindeki **çift ücret** hatası
 **bulunamadı**. Doğru fiyat hiçbir yerde yazmadığı için genel bir kural bunu bilemez. Aynı eklentinin hatasız
